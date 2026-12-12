@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GovData municipal</title>
+<meta name="claude:search" content="Plataforma de gobierno abierto para seguir las alcaldías de Colombia: presupuesto 2026, eficacia del plan de desarrollo, contratación SECOP, radar de contratistas y contraste de noticias con datos. Incluye perfil y servicios de un consultor, simulador de bot de WhatsApp ciudadano, políticas públicas y generador de certificados. Diseño en azules con buscador de municipio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f8fd,#071a2e);--bg2:light-dark(#ffffff,#0d2744);--bg3:light-dark(#e3effb,#14365c);--ink:light-dark(#0b2540,#eaf4ff);--mut:light-dark(#4a6582,#9fbbd8);--deep:#0a3a6b;--blue:#1673e6;--sky:#3ab7f0;--aqua:#14c3b0;--warn:#e8505b;--line:light-dark(#d5e4f3,#1d4570)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.08;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+h3{font-size:18px;font-weight:700;line-height:1.3}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:2px;overflow-x:auto;padding:8px 16px;box-shadow:0 2px 12px #0a3a6b33}
+nav a{flex:none;color:#cfe6ff;text-decoration:none;padding:10px 14px;border-radius:10px;font-size:15px}
+nav a.on{background:#ffffff1f;color:#fff}
+nav b{flex:none;font-family:Manrope;font-weight:800;font-size:19px;padding:9px 16px 9px 0;color:#fff}
+nav b i{font-style:normal;color:var(--sky)}
+.band{background:linear-gradient(135deg,var(--deep),#0f5fb0 60%,#1889d6);color:#fff;margin:-28px -16px 28px;padding:44px 16px}
+.band .mut,.band .small{color:#cfe6ff}
+.band .card{background:#ffffff;color:#0b2540}
+.band .card .small,.band .card .mut{color:#4a6582}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 64px}
+section{display:none}section.on{display:block}
+.mut{color:var(--mut)}.small{font-size:13px;color:var(--mut)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--bg2);border-radius:16px;padding:20px;box-shadow:0 1px 2px #0a3a6b14,0 6px 20px #0a3a6b0f;border:1px solid var(--line)}
+.big{font-family:Manrope;font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1;color:var(--blue)}
+.up{color:var(--aqua)}.down{color:var(--warn)!important}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;min-height:46vh}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.track{background:var(--bg3);border-radius:99px;height:20px;position:relative;overflow:hidden}
+.band .track{background:#e3effb}
+.fill{height:100%;background:#9fd3f5;border-radius:99px}
+.fill.ex{position:absolute;top:0;left:0;background:var(--blue)}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg3);color:var(--mut)}
+.band .tag{background:#ffffff26;color:#fff}
+.tag.r{background:#fde3e5;color:#a3212b}.tag.g{background:#d8f6f1;color:#0b6b5f}.tag.y{background:#fff1d1;color:#7a5600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.n,.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.band .btn{background:#fff;color:var(--deep)}
+button.ghost,.btn.ghost{background:var(--bg3);color:var(--ink)}
+.band .btn.ghost{background:#ffffff26;color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.phone{max-width:420px;background:#e9f6f2;border-radius:28px;padding:14px;border:8px solid #0b2540}
+.chat{height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px}
+.msg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:15px;white-space:pre-line;color:#0b2540}
+.msg.b{background:#fff;align-self:flex-start}.msg.u{background:#cdf3dc;align-self:flex-end}
+.phone input{background:#fff;color:#0b2540}
+.cert{background:#fff;color:#1a1a1a;border-radius:8px;padding:36px;font:15px/1.7 Georgia,serif;white-space:pre-line;border:1px solid var(--line)}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.steps div{flex:1 1 180px;background:var(--bg3);border-radius:12px;padding:14px;border-top:3px solid var(--sky)}
+.note{border-left:3px solid var(--sky);padding:6px 12px;margin:14px 0;color:var(--mut);font-size:14px;background:var(--bg2);border-radius:0 10px 10px 0}
+.flag{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--aqua)}.dot.y{background:#f0b429}.dot.r{background:var(--warn)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .track{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .6s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav id="nav"><b>Gov<i>Data</i></b>
+<a href="#inicio">Perfil</a><a href="#municipio">¿Cómo va mi municipio?</a><a href="#plan">Plan de desarrollo</a><a href="#contratistas">Radar de contratistas</a><a href="#verdad">Datos vs. noticias</a><a href="#whatsapp">Bot WhatsApp</a><a href="#politicas">Políticas públicas</a><a href="https://claude.ai/artifact/GqsCxpx4aDavB7aNcyYRX2" target="_blank" rel="noopener">Visor de políticas ↗</a><a href="#certificados">Certificados</a><a href="#fuentes">Fuentes</a>
+</nav>
+<main>
+
+<section id="inicio">
+<div class="band"><div class="hero" style="max-width:1240px;margin:0 auto">
+<div>
+<p class="tag">Consultoría en gestión pública · Investigación · Datos abiertos</p>
+<h1>José Gregorio Acosta Quintana</h1>
+<p class="mut" style="font-size:18px;max-width:60ch">Administrador público (ESAP), magíster en Administración Pública, especialista en Gerencia Estratégica y estudiante de Doctorado en Administración y Política Pública (Universidad Nacional de Córdoba). Formulador de políticas públicas de patrimonio cultural y cultura ciudadana en Villavicencio. GovData pone en un solo lugar el presupuesto, el plan de desarrollo, la contratación y las alertas de control de cada alcaldía, y los contrasta con lo que dicen los medios.</p>
+<div class="row" style="margin-top:18px"><a class="btn" href="#municipio">Ver un municipio</a><a href="#servicios" class="btn ghost">Servicios</a></div>
+</div>
+<div class="card">
+<p class="small" style="margin:0">Villavicencio · plan de desarrollo 2024–2027</p>
+<div class="big" id="heroPct">83,2</div>
+<p class="mut" style="margin:.3em 0 1em">de 100 en eficacia 2025. Puesto <b id="heroRk">128</b> entre 1.103 entidades.</p>
+<div id="heroBars"></div>
+<p class="small">Avance físico 2026 por sector, a septiembre. Fuente: DNP SisPT.</p>
+</div>
+</div></div>
+<h2 id="servicios" style="margin-top:36px">Servicios</h2>
+<div class="grid" id="srv"></div>
+<h2 style="margin-top:36px">Trayectoria</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<div class="card"><h3>Experiencia</h3><div id="exp"></div></div>
+<div class="card"><h3>Formación</h3><div id="edu"></div>
+<h3 style="margin-top:18px">Contacto</h3><p style="margin:0">WhatsApp: +57 320 436 44 11<br>Correo: josekkosta@gmail.com · jose.acosta@esap.edu.co</p>
+<p class="small">Herramientas: Power BI y tableros de seguimiento a planes e indicadores. Idioma: francés.</p></div>
+</div>
+</section>
+
+<section id="municipio">
+<div class="band" style="margin-bottom:24px"><div style="max-width:1240px;margin:0 auto">
+<p class="tag">Datos reales · DNP, CUIPO y SECOP · 1.102 municipios</p>
+<h2 id="mh" style="color:#fff">¿Cómo va mi municipio?</h2>
+<div class="row"><div style="flex:1 1 320px"><label for="ms" style="color:#cfe6ff">Escribe tu municipio</label><input id="ms" list="mlist" value="Villavicencio (Meta)" autocomplete="off"><datalist id="mlist"></datalist></div></div>
+<p id="mload" class="small">Cargando datos…</p>
+<div class="grid" id="mk" style="margin-top:18px"></div>
+</div></div>
+<div id="mflag"></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+<div class="card"><h3>En qué va a invertir: presupuesto 2026 por sector</h3><p class="small">Apropiación definitiva de inversión, en millones de pesos · CUIPO, corte 1 de septiembre de 2026</p><div id="msec"></div></div>
+<div class="card"><h3 id="mdh">Eficacia del plan de desarrollo en el departamento</h3><p class="small">Índice de Eficacia DNP 2025, de 0 a 100</p><div id="mdep" style="max-height:520px;overflow-y:auto"></div></div>
+</div>
+<div class="note">Presupuesto: CUIPO (Contraloría y Contaduría) en datos.gov.co. Eficacia: DNP, SisPT, corte diciembre 2025. Contratación: SECOP Integrado, contratos firmados por la alcaldía en 2026 hasta el 12 de diciembre. SECOP no separa bien algunas ciudades y trae valores mal digitados; la app los marca cuando no cuadran con el presupuesto.</div>
+</section>
+
+<section id="plan">
+<h2 id="ph">Villavicencio: 83 de 100 en eficacia del plan de desarrollo, puesto 128 de 1.103</h2>
+<p class="small">Plan "Villavo Somos Todos 2024–2027" · DNP SisPT: Índice de Eficacia 2025 y seguimiento por indicador con corte a septiembre de 2026.</p>
+<div class="grid" id="pk" style="margin:16px 0"></div>
+<div class="card"><h3>Avance por sector</h3><div class="scroll"><table class="stack"><thead><tr><th>Sector</th><th>Eficacia 2025</th><th>Indicadores 2026</th><th>Cumplidos a sep.</th><th>Avance físico</th><th>Presupuesto 2026</th></tr></thead><tbody id="psec"></tbody></table></div></div>
+<div class="card" style="margin-top:16px"><h3>Los 29 municipios del Meta</h3><p class="small">Índice de Eficacia 2025</p><div id="pmeta2"></div></div>
+<p class="small">Por ahora el detalle por sector está para Villavicencio. Para los demás municipios se mostrará cuando el servidor actualice SisPT a diario.</p>
+</section>
+
+<section id="contratistas">
+<h2>Radar de contratistas</h2>
+<p class="mut" style="max-width:72ch">Busca a una persona o empresa por cédula, NIT o nombre y ve todo lo que ha contratado con el Estado: cuánto suma, con qué entidades, cuántos años y qué señales conviene revisar. Las señales son datos verificables con su fuente, nunca una acusación.</p>
+<div class="card">
+<div class="row"><div style="flex:1 1 260px"><label for="cq">Cédula, NIT o nombre</label><input id="cq" value="José Gregorio Acosta Quintana"></div><button id="cgo">Buscar en SECOP</button></div>
+<p class="small">Demostración con datos reales de SECOP Integrado (consultados el 12 de diciembre de 2026), usando tus propios contratos como ejemplo. En la app publicada puedes buscar a cualquier persona o empresa en vivo.</p>
+</div>
+<div id="cres" style="margin-top:16px"></div>
+</section>
+<section id="verdad">
+<h2>Datos vs. noticias</h2>
+<p class="mut" style="max-width:70ch">Pega un titular o una afirmación de un medio o red social. La app la ubica en el tema correspondiente y la contrasta con las cifras oficiales del municipio.</p>
+<div class="card">
+<label for="claim">Afirmación o titular</label>
+<textarea id="claim" rows="2">"La alcaldía ya ejecutó casi todo el presupuesto de salud"</textarea>
+<div class="row" style="margin-top:10px"><button id="chk">Contrastar con datos</button><button class="ghost" id="ex2">Otro ejemplo</button></div>
+<div id="verdict" style="margin-top:16px"></div>
+</div>
+<div class="note">Esta es una revisión automática por palabras clave sobre datos reales de Villavicencio (DNP). La versión final debe citar la fuente, la fecha de corte y dejar la conclusión a un analista.</div>
+</section>
+
+<section id="whatsapp">
+<div class="hero" style="min-height:0;align-items:start">
+<div class="phone">
+<p style="margin:4px 8px 10px;font-weight:600">GovData · ¿En qué se gasta la plata tu alcalde?</p>
+<div class="chat" id="chat"></div>
+<form id="wf" class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="wi" placeholder="Escribe: salud, vías, contratos, plan…" autocomplete="off"><button>Enviar</button></form>
+</div>
+<div>
+<h2>Así respondería el bot</h2>
+<p class="mut">Simulador con datos reales de 1.100 municipios. El ciudadano escribe su pregunta y recibe cifras cortas con el enlace a la fuente.</p>
+<div class="steps"><div><b>1. Pregunta</b><br><span class="small">El ciudadano escribe al número de WhatsApp Business.</span></div><div><b>2. Municipio</b><br><span class="small">El bot pide o recuerda su municipio.</span></div><div><b>3. Consulta</b><br><span class="small">Busca en la base que alimentan CHIP, SECOP y el plan.</span></div><div><b>4. Respuesta</b><br><span class="small">Cifra, comparación y enlace a la fuente oficial.</span></div></div>
+<p class="small">Para la versión real se necesita: número dedicado, cuenta de WhatsApp Business Platform (Meta) y un servidor que reciba los mensajes.</p>
+</div>
+</div>
+</section>
+
+<section id="politicas">
+<h2>Políticas públicas formuladas</h2>
+<p class="mut" style="max-width:70ch">Tres políticas formuladas o acompañadas, con su objetivo, sus ejes y las metas del plan de acción. Fuente: documentos finales de cada política.</p>
+<div id="pol"></div>
+<h3 style="margin-top:28px">Metas clave del plan de acción · Patrimonio Cultural 2026–2035</h3>
+<p class="small">Meta total a 2035 y lo previsto para el primer tramo (2026–2027). El avance se llenará con los reportes de seguimiento de CORCUMVI.</p>
+<div class="card"><div id="pmeta"></div></div>
+<details class="card" style="margin-top:16px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Agregar otra política</summary>
+<div class="grid"><div><label for="pn">Nombre de la política</label><input id="pn"></div><div><label for="pt">Territorio / entidad</label><input id="pt"></div><div><label for="py">Año</label><input id="py" inputmode="numeric"></div><div><label for="pa">Acto administrativo</label><input id="pa"></div></div>
+<label for="pr">Tu rol y resultado principal</label><textarea id="pr" rows="2"></textarea>
+<div class="row" style="margin-top:10px"><button id="padd">Agregar política</button></div>
+<div id="plist" class="grid" style="margin-top:16px"></div></details>
+</section>
+
+<section id="certificados">
+<h2>Certificados laborales</h2>
+<p class="mut">Genera certificados de tu firma para personas que trabajaron o contrataron contigo. Copia el texto y pégalo en tu hoja membretada.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<div class="card">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+<div><label for="c1">Empresa</label><input id="c1" value="GovData Consultores S.A.S."></div>
+<div><label for="c2">NIT</label><input id="c2"></div>
+<div><label for="c3">Nombre del trabajador</label><input id="c3"></div>
+<div><label for="c4">Cédula</label><input id="c4"></div>
+<div><label for="c5">Cargo u objeto</label><input id="c5"></div>
+<div><label for="c6">Tipo de vínculo</label><select id="c6"><option>contrato de prestación de servicios</option><option>contrato laboral a término fijo</option><option>contrato laboral a término indefinido</option><option>contrato de obra o labor</option></select></div>
+<div><label for="c7">Fecha de inicio</label><input id="c7" type="date"></div>
+<div><label for="c8">Fecha de terminación</label><input id="c8" type="date"></div>
+<div><label for="c9">Honorarios / salario mensual</label><input id="c9" inputmode="numeric"></div>
+<div><label for="c10">Firma (nombre y cargo)</label><input id="c10" value="José Gregorio Acosta Quintana, Representante legal"></div>
+<div><label for="c11">Ciudad</label><input id="c11"></div>
+</div>
+<div class="row" style="margin-top:12px"><button id="ccopy">Copiar texto</button><span id="cmsg" class="small"></span></div>
+</div>
+<div class="cert" id="cert"></div>
+</div>
+<p class="small">Úsalo solo para vínculos reales de tu firma. Los certificados de entidades públicas los expide cada entidad.</p>
+</section>
+
+<section id="fuentes">
+<h2>Fuentes oficiales que alimentarán GovData</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Fuente</th><th>Qué aporta</th><th>Cómo se conecta</th><th>Enlace</th></tr></thead><tbody id="src"></tbody></table></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cop=n=>'$'+(n/1e3).toLocaleString('es-CO',{maximumFractionDigits:1})+' mil M';
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
+
+const SRC=[["CHIP – Contaduría (FUT / CUIPO)","Presupuesto de ingresos y gastos, ejecución por trimestre","Descarga de reportes por entidad y periodo; carga programada a la base","https://www.chip.gov.co"],["SECOP II – datos.gov.co","Contratos, procesos, contratistas, adiciones","API abierta (Socrata), consulta por entidad","https://www.datos.gov.co"],["TerriData – DNP","Indicadores sociales, fiscales y de desempeño por municipio","Descarga de fichas y series","https://terridata.dnp.gov.co"],["SisPT – DNP","Índice de Eficacia de planes de desarrollo y seguimiento por indicador","Tablero de eficacia y reportes por entidad","https://sispt.dnp.gov.co"],["SIGEP – Función Pública","Hojas de vida y cargos de servidores públicos","Consulta pública por nombre","https://www.funcionpublica.gov.co/web/sigep2"],["KPT / Plan de desarrollo – DNP","Metas y seguimiento del plan territorial","Plan indicativo y reportes de la alcaldía","https://portalterritorial.dnp.gov.co"],["PACO – Secretaría de Transparencia","Alertas de riesgo de corrupción, sanciones, contratos","Consulta y descarga de bases","https://portal.paco.gov.co"],["SIA Observa – Auditoría General","Rendición de cuentas contractual y presupuestal de entes territoriales","Consulta pública por entidad","https://www.siaobserva.auditoria.gov.co"],["Datos abiertos Colombia","Otras bases sectoriales (salud, educación, seguridad)","API abierta","https://www.datos.gov.co"]];
+const SV=[["Seguimiento a planes de desarrollo","Tableros en Power BI, informes de gestión y alertas para alcaldías y concejos."],["MIPG y control interno","Implementación del Modelo Integrado de Planeación y Gestión y planeación estratégica."],["Formulación de políticas públicas","Diagnóstico, participación, plan de acción e indicadores."],["Análisis presupuestal y fiscal","Lectura de CHIP/CUIPO, desempeño fiscal y escenarios de inversión."],["Observatorio ciudadano","Datos verificables para veedurías, medios y ciudadanía."],["Investigación aplicada","Estudios con enfoque estadístico y evidencia territorial."]];
+$('#srv').innerHTML=SV.map(s=>`<div class="card"><h3>${esc(s[0])}</h3><p class="mut" style="margin:0">${esc(s[1])}</p></div>`).join('');
+$('#src').innerHTML=SRC.map(s=>`<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td><td><a href="${s[3]}" target="_blank" rel="noopener">${esc(s[3].replace('https://',''))}</a></td></tr>`).join('');
+const mm=n=>{n=+n||0;return n>=1e6?'$'+(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:2})+' billones':n>=1e3?'$'+(n/1e3).toLocaleString('es-CO',{maximumFractionDigits:1})+' mil millones':'$'+Math.round(n).toLocaleString('es-CO')+' millones'};
+const nf=n=>(+n).toLocaleString('es-CO',{maximumFractionDigits:1});
+const card=k=>`<div class="card"><p class="small" style="margin:0">${esc(k[0])}</p><div class="big ${k[3]||''}">${esc(k[1])}</div><p class="small" style="margin:.4em 0 0">${esc(k[2])}</p></div>`;
+const bars=(rows,max,fmtv,cls='ex')=>rows.map(r=>`<div class="bar" style="grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em"><span>${esc(r[0])}</span><div class="track"><div class="fill ${cls}" style="width:${Math.max(0,Math.min(100,r[1]/max*100))}%"></div></div><span class="n">${esc(fmtv(r[1]))}</span></div>`).join('');
+let MU=[],VV=null,CUR=null;
+
+// Villavicencio (DNP SisPT) para inicio, plan y contraste
+const drawVV=()=>{if(!VV)return;const e=VV.eficacia_2025,s=VV.seguimiento_2026_sep,S=VV.sectores;
+ $('#heroPct').textContent=nf(e.total);$('#heroRk').textContent=e.puesto_nacional;
+ const top=S.slice().sort((a,b)=>b.presupuesto_definitivo_2026_mm-a.presupuesto_definitivo_2026_mm).slice(0,4);
+ $('#heroBars').innerHTML=bars(top.map(x=>[x.sector.split(' y ')[0],x.avance_fisico_2026_sep_pct]),100,v=>Math.round(v)+'%');
+ $('#pk').innerHTML=[["Eficacia 2025",nf(e.total),"de 100 · puesto "+e.puesto_nacional+" de "+e.de],["Indicadores cumplidos 2026",s.indicadores_cumplidos+" de "+s.indicadores_programados,s.indicadores_reportados+" reportados a septiembre"],["Avance físico promedio 2025",nf(e.avance_fisico_promedio_pct)+"%",e.indicadores_con_meta+" indicadores con meta"],["Presupuesto 2026",mm(VV.presupuesto_2026_mm.total_definitivo),"aprobado: "+mm(VV.presupuesto_2026_mm.total_inicial)]].map(card).join('');
+ $('#psec').innerHTML=S.slice().sort((a,b)=>b.presupuesto_definitivo_2026_mm-a.presupuesto_definitivo_2026_mm).map(x=>{const p=x.avance_fisico_2026_sep_pct,t=p==null?'':p<40?'r':p<75?'y':'g';return `<tr><td>${esc(x.sector)}</td><td class="n">${x.eficacia_2025==null?'—':nf(x.eficacia_2025)}</td><td class="n">${x.indicadores_2026??'—'}</td><td class="n">${x.indicadores_cumplidos_2026_sep??'—'}</td><td>${p==null?'—':`<span class="tag ${t}">${nf(p)}%</span>`}</td><td class="n">${mm(x.presupuesto_definitivo_2026_mm)}</td></tr>`}).join('');
+ const mt=VV.meta_municipios_eficacia_2025.slice().sort((a,b)=>b.eficacia_total_2025-a.eficacia_total_2025);
+ $('#pmeta2').innerHTML=bars(mt.map(x=>[x.municipio,x.eficacia_total_2025]),100,v=>nf(v));
+ $('#chk').click();
+};
+
+// Municipios
+const key=r=>r.m+' ('+r.dep+')';
+const nrm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const showM=()=>{if(!MU.length)return;const q=nrm($('#ms').value);const r=MU.find(x=>nrm(key(x))===q)||MU.find(x=>nrm(key(x)).startsWith(q))||MU.find(x=>nrm(x.m).startsWith(q.split(' (')[0]));if(!r)return;CUR=r;
+ const c=r.c||[0,0,0,0,0,0],bad=r.pf&&(c[1]>r.pf*1.5||c[5]>r.pf*1.5);
+ $('#mh').textContent=r.ef!=null?`${r.m}: ${nf(r.ef)} de 100 en eficacia de su plan de desarrollo`:`${r.m}, ${r.dep}`;
+ $('#mk').innerHTML=[["Presupuesto 2026",r.pf?mm(r.pf):'Sin reporte',r.pi?'aprobado por el concejo: '+mm(r.pi):'CUIPO sin dato'],["Inversión",r.pf?Math.round(r.if/r.pf*100)+'%':'—',r.fi!=null&&r.pi?'funcionamiento: '+Math.round(r.fi/r.pi*100)+'% del aprobado':''],["Eficacia del plan 2025",r.ef!=null?nf(r.ef):'—',r.rk?'puesto '+r.rk+' de '+MUn.toLocaleString('es-CO'):''],["Contratos SECOP 2026",c[0].toLocaleString('es-CO'),bad?'valores con posible error de registro':c[1]?mm(c[1])+' · directa: '+Math.round(c[3]/c[1]*100)+'% del valor':'sin contratos registrados']].map(card).join('');
+ $('#mflag').innerHTML=bad?`<div class="note" style="border-color:var(--warn)">El valor contratado que reporta SECOP para ${esc(r.m)} supera en más de 50% su presupuesto anual. Suele ser un error de digitación en un contrato; hay que revisarlo antes de citar la cifra.</div>`:'';
+ const s=r.s||[];$('#msec').innerHTML=s.length?bars(s,s[0][1],mm):'<p class="mut">Sin reporte de inversión por sector en CUIPO.</p>';
+ const dep=MU.filter(x=>x.dep===r.dep&&x.ef!=null).sort((a,b)=>b.ef-a.ef);$('#mdh').textContent='Eficacia del plan de desarrollo en '+r.dep;
+ $('#mdep').innerHTML=dep.map(x=>`<div class="bar" style="grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em${x===r?';font-weight:700':''}"><span>${esc(x.m)}</span><div class="track"><div class="fill ${x===r?'ex':''}" style="width:${x.ef}%"></div></div><span class="n">${nf(x.ef)}</span></div>`).join('');
+ try{localStorage.setItem('gd-mun',key(r))}catch(e){}
+};
+let MUn=0;
+$('#ms').addEventListener('change',showM);$('#ms').addEventListener('input',()=>{if(MU.some(x=>key(x)===$('#ms').value))showM()});
+try{const s=localStorage.getItem('gd-mun');if(s)$('#ms').value=s}catch(e){}
+
+// Contraste con datos (Villavicencio, DNP 2025: comprometido / programado por sector)
+const K=[{k:['vía','vias','vías','carretera','transporte','hueco','malla'],s:'Transporte'},{k:['salud','hospital','eps'],s:'Salud'},{k:['educa','colegio','escuela','pae'],s:'Educación'},{k:['agua','acueducto','alcantarill','vivienda'],s:'Vivienda'},{k:['social','pobre','subsid','inclusi'],s:'Inclusión'},{k:['segur','policía','convivencia','justicia'],s:'Justicia'},{k:['deporte'],s:'Deporte'},{k:['cultura','patrimonio'],s:'Cultura'},{k:['ambiente','árbol','arbol'],s:'Ambiente'},{k:['gobierno','burocracia','funcionamiento'],s:'Gobierno'}];
+const find=t=>{t=t.toLowerCase();const k=K.find(x=>x.k.some(w=>t.includes(w)));if(!k||!VV)return null;return VV.sectores.find(x=>x.sector.startsWith(k.s))||null};
+const EX=['"La alcaldía ya ejecutó casi todo el presupuesto de salud"','"La plata de transporte no se ha movido"','"En Villavicencio se invierte más en cultura que en educación"','"El plan de vías va muy atrasado"'];let ei=0;
+$('#ex2').onclick=()=>{ei=(ei+1)%EX.length;$('#claim').value=EX[ei];$('#chk').click()};
+$('#chk').onclick=()=>{const t=$('#claim').value,s=find(t),v=$('#verdict'),lw=t.toLowerCase();
+ if(!s){v.innerHTML='<p class="mut">No encontré un sector en el texto. Prueba con salud, educación, transporte, vivienda, cultura o gobierno.</p>';return}
+ const p=s.comprometido_2025_mm/s.programado_2025_mm;let tag,msg;
+ if(/casi todo|ya ejecut|100|total/.test(lw)){tag=p>.85?['g','Coincide con los datos']:['r','Los datos no lo respaldan'];msg=`En 2025 la alcaldía comprometió el ${Math.round(p*100)}% de lo programado en ${s.sector.toLowerCase()}.`}
+ else if(/no se ha movido|nada|cero|paraliz/.test(lw)){tag=p<.2?['g','Coincide con los datos']:['r','Los datos no lo respaldan'];msg=`Sí hubo ejecución: ${Math.round(p*100)}% comprometido en 2025 y ${nf(s.avance_fisico_2026_sep_pct)}% de avance físico a septiembre de 2026.`}
+ else if(/más en|mas en/.test(lw)){const o=find(lw.split(/que en|que/).pop()||'');if(o&&o!==s){const a=s.presupuesto_definitivo_2026_mm,b=o.presupuesto_definitivo_2026_mm;tag=a>b?['g','Coincide con los datos']:['r','Los datos no lo respaldan'];msg=`Presupuesto 2026: ${s.sector} ${mm(a)} frente a ${o.sector} ${mm(b)}.`}else{tag=['y','Falta un segundo sector para comparar'];msg='Escribe "más en X que en Y".'}}
+ else if(/atrasad|lento|no avanza|incumpl/.test(lw)){const a=s.avance_fisico_2026_sep_pct;tag=a<50?['g','Coincide con los datos']:['r','Los datos no lo respaldan'];msg=`El avance físico de ${s.sector.toLowerCase()} a septiembre de 2026 es ${nf(a)}%, con ${s.indicadores_cumplidos_2026_sep} de ${s.indicadores_2026} indicadores cumplidos.`}
+ else{tag=['y','Para revisar con un analista'];msg='La afirmación no trae una cifra verificable directa.'}
+ v.innerHTML=`<span class="tag ${tag[0]}">${tag[1]}</span><p>${esc(msg)}</p><p class="small">Villavicencio · ${esc(s.sector)}: programado 2025 ${mm(s.programado_2025_mm)}, comprometido ${mm(s.comprometido_2025_mm)}; eficacia ${s.eficacia_2025==null?'—':nf(s.eficacia_2025)}. Fuente: DNP SisPT.</p>`};
+
+// Bot
+const chat=$('#chat');
+const say=(t,u)=>{const d=document.createElement('div');d.className='msg '+(u?'u':'b');d.textContent=t;chat.append(d);chat.scrollTop=chat.scrollHeight};
+say('Hola, soy GovData. Te cuento en qué se gasta la plata tu alcaldía, con cifras oficiales.\n\nEscribe tu municipio o un tema: presupuesto, salud, educación, contratos o plan.');
+$('#wf').onsubmit=e=>{e.preventDefault();const t=$('#wi').value.trim();if(!t)return;say(t,1);$('#wi').value='';
+ const l=nrm(t);const hit=MU.find(x=>nrm(x.m)===l);if(hit){CUR=hit;$('#ms').value=key(hit);showM()}
+ const r=CUR;let o;
+ if(!r)o='Aún estoy cargando los datos. Intenta en un momento.';
+ else if(hit)o=`Listo, ${r.m} (${r.dep}).\nPresupuesto 2026: ${r.pf?mm(r.pf):'sin reporte'}.\nEficacia del plan 2025: ${r.ef!=null?nf(r.ef)+' de 100, puesto '+r.rk:'sin dato'}.\nPregunta por salud, educación, contratos o plan.`;
+ else if(/contrat|secop/.test(l)){const c=r.c||[0,0,0,0];o=`${r.m} firmó ${c[0].toLocaleString('es-CO')} contratos en 2026 por ${mm(c[1])}. El ${c[1]?Math.round(c[3]/c[1]*100):0}% del valor fue por contratación directa.\nFuente: SECOP Integrado.`}
+ else if(/plan|meta|promes|eficacia/.test(l))o=`El plan de desarrollo de ${r.m} sacó ${r.ef!=null?nf(r.ef):'—'} de 100 en eficacia 2025 (puesto ${r.rk||'—'} de ${MUn}).\nFuente: DNP.`;
+ else{const s=(r.s||[]).find(x=>l.includes(nrm(x[0]).slice(0,5)));o=s?`${r.m} tiene ${mm(s[1])} para ${s[0].toLowerCase()} en 2026.\nFuente: CUIPO.`:`${r.m}: presupuesto 2026 de ${r.pf?mm(r.pf):'—'}. Lo más grande: ${(r.s||[]).slice(0,3).map(x=>x[0]+' '+mm(x[1])).join(', ')}.\nFuente: CUIPO.`}
+ setTimeout(()=>say(o),350)};
+
+// Carga de datos reales
+Promise.all([fetch('municipios.json').then(r=>r.json()),fetch('villavicencio.json').then(r=>r.json())]).then(([m,v])=>{MU=m.rows;MUn=m.n;VV=v;
+ $('#mlist').innerHTML=MU.map(x=>`<option value="${esc(key(x))}">`).join('');$('#mload').textContent='';drawVV();showM();
+ say('Datos cargados: '+MU.length+' municipios. Escribe el nombre de tu municipio.')}).catch(e=>{$('#mload').textContent='No se pudieron cargar los datos.'});
+
+// Perfil y políticas reales
+const EXP=[["2023 – 2026","ESAP, Subdirección Nacional","Apoyo técnico en administración, control y uso de los sistemas de información de la dependencia."],["Sep – dic 2025","Alcaldía de Villavicencio, CORCUMVI","Recopilación, análisis y tabulación de diagnósticos, mesas y consultas para las políticas de patrimonio cultural y cultura ciudadana."],["2022","Alcaldía de Tena, Cundinamarca","Formulación de políticas públicas y seguimiento al plan de desarrollo municipal."],["2021","Alcaldía de Tena, Secretaría de Planeación","Fortalecimiento de MIPG, control interno y seguimiento al plan de desarrollo."],["2021 – 2023","Fundación Universitaria San Alfonso","Docente de Metodología de las ciencias sociales y Economía y teorías del desarrollo."]];
+const EDU=[["Doctorado en Administración y Política Pública","Universidad Nacional de Córdoba (Argentina), en curso desde 2026"],["Magíster en Administración Pública","ESAP, 2022–2024"],["Especialista en Gerencia Estratégica de Recursos Humanos","UNIMINUTO, 2024"],["Administrador Público","ESAP, 2016–2020"]];
+$('#exp').innerHTML=EXP.map(e=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><p class="small" style="margin:0">${esc(e[0])}</p><b>${esc(e[1])}</b><p class="mut" style="margin:2px 0 0;font-size:15px">${esc(e[2])}</p></div>`).join('');
+$('#edu').innerHTML=EDU.map(e=>`<div style="padding:8px 0"><b>${esc(e[0])}</b><br><span class="small">${esc(e[1])}</span></div>`).join('');
+const POL=[{n:"Política Pública de Patrimonio Cultural 2026–2035",t:"Villavicencio, Meta · CORCUMVI",y:"2025",st:"Proyecto de acuerdo elaborado (versión final 01/12/2025)",o:"Garantizar la protección, salvaguardia, apropiación social y sostenibilidad del patrimonio cultural material e inmaterial de Villavicencio, como eje de desarrollo humano, cohesión social y proyección territorial.",e:["Conocimiento vivo: patrimonio que se investiga y se comparte","Guardianes del patrimonio – Villavicenciudad","Pedagogía del patrimonio 360°"],k:"20 monumentos restaurados, 100 fachadas históricas, museo Crisol de Culturas, 500 vigías del patrimonio y 20 rutas patrimoniales al 2035."},
+{n:"Política Pública de Cultura Ciudadana 2026–2035",t:"Villavicencio, Meta · CORCUMVI",y:"2025",st:"En formulación (versión 2, 08/11/2025)",o:"Promover el respeto voluntario por las normas, la convivencia pacífica y el cuidado del ambiente y de lo público, transformando hábitos, valores y comportamientos ciudadanos.",e:["¡Pilotos del cambio! (la vía es de todos)","Mi llano, mi casa: yo no ensucio aquí","#VillavoEnModoON: hablemos bien de la ciudad","Villavicencio 3.0: la clase es en la calle"],k:"500 jóvenes motociclistas formados, 50 cruces con el Semáforo Ético, 100 puntos limpios y 28 instituciones con la Cátedra del Parche."},
+{n:"Política Pública de Protección y Bienestar Animal 2021–2033",t:"Tena, Cundinamarca",y:"2022",st:"Formulada en el marco del plan de desarrollo «Tena progresa en las mejores manos» 2020–2023",o:"Transformar en Tena las condiciones de bienestar y protección animal, desde la educación hacia una cultura del buen trato y con intervenciones tempranas que mitiguen el sufrimiento animal.",e:["Atención integral a animales domésticos, silvestres y de producción","Desarrollo educativo y cultural para el cuidado y protección animal","Desarrollo educativo y cultural","Desarrollo social y apropiación de la política"],k:"Propuesta de adopción mediante acuerdo municipal, construida con encuesta ciudadana de participación."}];
+$('#pol').innerHTML=POL.map(p=>`<div class="card" style="margin-bottom:16px"><p class="small" style="margin:0">${esc(p.t)} · ${esc(p.y)}</p><h3 style="font-size:22px;margin:6px 0">${esc(p.n)}</h3><span class="tag y">${esc(p.st)}</span><p>${esc(p.o)}</p><div class="steps">${p.e.map(x=>`<div>${esc(x)}</div>`).join('')}</div><p class="mut" style="margin:0"><b style="color:var(--ink)">Metas emblemáticas:</b> ${esc(p.k)}</p></div>`).join('');
+const PM=[["Investigaciones sobre patrimonio material",10,2],["Investigaciones sobre patrimonio inmaterial",10,2],["Estudiantes en semilleros de patrimonio",1000,200],["Encuentros académicos (septiembre, mes del patrimonio)",10,2],["Monumentos y esculturas restaurados",20,5],["Fachadas históricas embellecidas",100,20],["Vigías del patrimonio formados",500,100],["Rutas patrimoniales educativas",20,5],["Personas en cursos de turismo patrimonial",1000,200],["Puntos patrimoniales con acceso digital",30,10]];
+$('#pmeta').innerHTML=PM.map(m=>`<div class="bar" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) 7em"><span>${esc(m[0])}</span><div class="track"><div class="fill" style="width:${m[2]/m[1]*100}%"></div></div><span class="n">${m[2].toLocaleString('es-CO')} de ${m[1].toLocaleString('es-CO')}</span></div>`).join('')+'<p class="small">Barra = meta 2026–2027 sobre la meta total 2035.</p>';
+// Políticas agregadas
+let P=[];try{P=JSON.parse(localStorage.getItem('gd-pol')||'[]')}catch(e){}
+const drawP=()=>{$('#plist').innerHTML=P.length?P.map((p,i)=>`<div class="card"><p class="small" style="margin:0">${esc(p.t)} · ${esc(p.y)}</p><h3 style="margin-top:6px">${esc(p.n)}</h3><p class="mut" style="margin:0">${esc(p.r)}</p><p class="small">${esc(p.a)}</p><button class="ghost" data-i="${i}">Quitar</button></div>`).join(''):'<p class="small">Las políticas que agregues aquí se guardan en este navegador.</p>';
+ for(const b of document.querySelectorAll('#plist button'))b.onclick=()=>{P.splice(+b.dataset.i,1);save()}};
+const save=()=>{try{localStorage.setItem('gd-pol',JSON.stringify(P))}catch(e){}drawP()};
+$('#padd').onclick=()=>{const n=$('#pn').value.trim();if(!n)return $('#pn').focus();P.push({n,t:$('#pt').value,y:$('#py').value,a:$('#pa').value,r:$('#pr').value});['#pn','#pt','#py','#pa','#pr'].forEach(s=>$(s).value='');save()};
+drawP();
+
+// Certificados
+const fd=s=>{if(!s)return '____';const[y,m,d]=s.split('-');return `${+d} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m-1]} de ${y}`};
+const v=i=>$('#c'+i).value.trim()||'____';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const cert=()=>{const sal=$('#c9').value.replace(/\D/g,'');const fin=$('#c8').value;
+ $('#cert').textContent=`${v(1)}
+NIT ${v(2)}
+
+CERTIFICA QUE:
+
+${v(3)}, identificado(a) con cédula de ciudadanía No. ${v(4)}, ${fin?'estuvo vinculado(a)':'se encuentra vinculado(a)'} con esta empresa mediante ${$('#c6').value}, desempeñando el cargo u objeto de ${v(5)}, desde el ${fd($('#c7').value)}${fin?' hasta el '+fd(fin):' hasta la fecha'}${sal?', con una remuneración mensual de '+fmt(+sal):''}.
+
+La presente certificación se expide a solicitud del interesado(a) en ${v(11)}, el ${fd(today())}.
+
+
+
+______________________________
+${v(10)}`};
+document.querySelectorAll('#certificados input,#certificados select').forEach(e=>e.oninput=cert);cert();
+$('#ccopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cert').textContent);$('#cmsg').textContent='Copiado.'}catch(e){$('#cmsg').textContent='No se pudo copiar; selecciona el texto a mano.'}};
+
+
+// Radar de contratistas (SECOP Integrado, consulta 2026-12-12, depurado por proceso)
+const CT=[["2020-12-03","2020-12-07","2020-12-31","ESAP","Bogotá",1767696,"Práctica: diagnóstico de procesos misionales de la Facultad de Investigaciones","CO1.NTC.1591008"],
+["2021-01-15","2021-01-15","2021-06-30","Alcaldía de Tena","Tena",8800000,"Apoyo al seguimiento y formulación de la planeación estratégica (Secretaría de Planeación)","21-12-11550438"],
+["2021-05-19","2021-05-19","2021-12-26","Alcaldía de Tena","Tena",14733333,"Fortalecimiento de MIPG y seguimiento al plan de desarrollo","21-12-12025635"],
+["2022-01-07","2022-01-07","2022-09-07","Alcaldía de Tena","Tena",16800000,"Planeación estratégica, MIPG y seguimiento al plan de desarrollo","22-12-12718258"],
+["2022-09-07","2022-09-07","2022-12-28","Alcaldía de Tena","Tena",7840000,"Apoyo en políticas públicas, MIPG y seguimiento al plan de desarrollo","22-12-13335475"],
+["2023-01-23","2023-01-26","2023-12-30","ESAP","Bogotá",56160000,"Apoyo técnico a la Subdirección Nacional de Investigaciones","CO1.NTC.3826711"],
+["2024-01-17","2024-01-18","2024-12-30","ESAP","Bogotá",70688333,"Administración y seguimiento de sistemas de información de la Subdirección de Investigaciones","CO1.NTC.5451860"],
+["2025-01-29","2025-01-29","2025-03-15","ESAP","Bogotá",13152000,"Administración y seguimiento de sistemas de información","CO1.NTC.7478641"],
+["2025-04-16","2025-04-16","2025-12-31","ESAP","Bogotá",68293467,"Fortalecimiento de la competencia investigativa","CO1.NTC.8005458"],
+["2025-08-30","2025-08-30","2025-11-30","CORCUMVI (Villavicencio)","Villavicencio",19986000,"Insumos para las políticas de patrimonio y cultura ciudadana","CO1.NTC.8689465"],
+["2026-01-15","2026-01-16","2026-08-31","ESAP","Bogotá",62403600,"Fortalecimiento de capacidades investigativas","CO1.NTC.9496151"],
+["2026-07-23","2026-07-23","2026-12-31","Unidad para las Víctimas","Bogotá",41760000,"Apoyo a la Subdirección de Reparación Colectiva","CO1.NTC.10560351"]];
+const CURL=id=>id.startsWith('CO1')?'https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID='+id+'&isFromPublicArea=True&isModal=False':'https://www.contratos.gov.co/consultas/detalleProceso.do?numConstancia='+id;
+const mes=c=>Math.max(.5,(new Date(c[2])-new Date(c[1]))/864e5/30);
+const radar=(CT,quien,dup)=>{
+ if(!CT.length){$('#cres').innerHTML=`<div class="card"><p>No encontré contratos en SECOP para <b>${esc(quien)}</b>. Revisa la cédula o el nombre completo.</p></div>`;return}
+ const tot=CT.reduce((a,c)=>a+c[5],0),ents=[...new Set(CT.map(c=>c[3]))],yrs=[...new Set(CT.map(c=>c[0].slice(0,4)))].sort();
+ const days=CT.reduce((a,c)=>a+Math.max(0,(new Date(c[2])-new Date(c[1]))/864e5),0);
+ const ov=[];for(let i=0;i<CT.length;i++)for(let j=i+1;j<CT.length;j++){const s=Math.max(+new Date(CT[i][1]),+new Date(CT[j][1])),e=Math.min(+new Date(CT[i][2]),+new Date(CT[j][2]));if(e>s)ov.push([CT[i][3],CT[j][3],Math.round((e-s)/864e5),new Date(s).getFullYear()])}
+ const dir=CT.filter(c=>c[8]).length;
+ let jump=null;ents.forEach(e=>{const l=CT.filter(c=>c[3]===e).sort((a,b)=>a[0]<b[0]?-1:1);for(let i=1;i<l.length;i++){const r=(l[i][5]/mes(l[i]))/(l[i-1][5]/mes(l[i-1]))-1;if(!jump||r>jump[0])jump=[r,e,l[i-1][0].slice(0,4),l[i][0].slice(0,4)]}});
+ const byE=ents.map(e=>[e,CT.filter(c=>c[3]===e).reduce((a,c)=>a+c[5],0)]).sort((a,b)=>b[1]-a[1]);
+ const byY=yrs.map(y=>[y,CT.filter(c=>c[0].startsWith(y)).reduce((a,c)=>a+c[5],0)]),my=Math.max(...byY.map(x=>x[1]));
+ const F=[[dir/CT.length>.8?"y":"g",`Contratación directa en ${Math.round(dir/CT.length*100)}% de los contratos`,`${dir} de ${CT.length}. Es normal en prestación de servicios; pesa más si se suma a otras señales.`],
+ [ov.length?"y":"g",`${ov.length} cruces de contratos simultáneos`,ov.length?ov.slice(0,4).map(o=>`${o[0]} y ${o[1]}: ${o[2]} días (${o[3]})`).join('; ')+'. Puede ser legal si no hay cruce de horarios ni de obligaciones.':'Ningún contrato se cruza en el tiempo con otro.'],
+ [jump&&jump[0]>.5?"y":"g",jump&&jump[0]>.5?`Alza de ${Math.round(jump[0]*100)}% en el valor mensual`:"Sin alzas atípicas de valor en una misma entidad",jump?`Mayor alza: ${jump[1]}, ${jump[2]} a ${jump[3]} (${Math.round(jump[0]*100)}%). La regla marca más de 50%.`:'Solo hay un contrato por entidad.'],
+ [ents.length>3?"y":"g",`${ents.length} entidades contratantes`,ents.slice(0,6).join(', ')],
+ [dup?"y":"g",dup?`${dup} registros duplicados depurados`:"Sin duplicados",'SECOP Integrado repite procesos (cuentas de la entidad y modificaciones). Aquí cada proceso cuenta una vez, con su valor mayor.']];
+ $('#cres').innerHTML=`<p class="small">Resultado para <b>${esc(quien)}</b></p><div class="grid">${[["Contratos con el Estado",CT.length,"procesos únicos"],["Valor total",mm(tot/1e6),"pesos colombianos"],["Años con contratos",yrs.length,yrs[0]+"–"+yrs.at(-1)+" · "+Math.round(days/30)+" meses contratados"],["Entidades",ents.length,ents.slice(0,3).join(", ")+(ents.length>3?'…':'')]].map(card).join('')}</div>
+ <div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+ <div class="card"><h3>Señales para revisar</h3>${F.map(f=>`<div class="flag"><span class="dot ${f[0]}"></span><div><b>${esc(f[1])}</b><br><span class="small">${esc(f[2])}</span></div></div>`).join('')}</div>
+ <div class="card"><h3>Valor por entidad</h3>${bars(byE.slice(0,8),byE[0][1],v=>mm(v/1e6))}<h3 style="margin-top:18px">Valor por año</h3>${bars(byY,my,v=>mm(v/1e6))}</div></div>
+ <div class="card" style="margin-top:16px"><h3>Detalle de contratos</h3><div class="scroll"><table class="stack"><thead><tr><th>Firma</th><th>Entidad</th><th>Objeto</th><th>Plazo</th><th>Valor</th><th>Fuente</th></tr></thead><tbody>${CT.slice().sort((a,b)=>a[0]<b[0]?1:-1).map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[3])}</td><td>${esc(c[6])}</td><td>${nf(mes(c))} meses</td><td class="n">${fmt(c[5])}</td><td>${c[7]?`<a href="${esc(c[7])}" target="_blank" rel="noopener">SECOP</a>`:''}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="note">El aporte real a la entidad no está en SECOP: se mide con informes de supervisión y entregables. Los cargos de planta y años de servicio están en SIGEP. Las señales no prueban ninguna irregularidad.</div>`;
+};
+const CTD=CT.map(c=>[c[0],c[1],c[2],c[3],c[4],c[5],c[6],CURL(c[7]),1]);
+const buscar=async()=>{const q=$('#cq').value.trim();if(!q)return;
+ if(nrm(q)===nrm('José Gregorio Acosta Quintana')){radar(CTD,q,5);return}
+ $('#cres').innerHTML='<p class="mut">Buscando en SECOP Integrado…</p>';
+ const digits=q.replace(/\D/g,'');const w=digits.length>=5&&digits.length>=q.replace(/\s/g,'').length-2?`documento_proveedor='${digits}'`:`upper(nom_raz_social_contratista) like '%${nrm(q).toUpperCase().replace(/'/g,"''").replace(/\s+/g,'%')}%'`;
+ const sel='nombre_de_la_entidad,modalidad_de_contrataci_n,objeto_a_contratar,fecha_de_firma_del_contrato,fecha_inicio_ejecuci_n,fecha_fin_ejecuci_n,valor_contrato,url_contrato,nom_raz_social_contratista';
+ try{const r=await fetch('https://www.datos.gov.co/resource/rpmr-utcd.json?'+new URLSearchParams({$select:sel,$where:w,$order:'fecha_de_firma_del_contrato',$limit:'2000'}));if(!r.ok)throw 0;const a=await r.json();
+  const m=new Map();for(const x of a){const k=x.url_contrato||Math.random();const v=+x.valor_contrato||0;const p=m.get(k);if(!p||v>p[5]){const f=(x.fecha_de_firma_del_contrato||'').slice(0,10);m.set(k,[f,(x.fecha_inicio_ejecuci_n||x.fecha_de_firma_del_contrato||'').slice(0,10)||f,(x.fecha_fin_ejecuci_n||'').slice(0,10)||f,x.nombre_de_la_entidad||'',"",v,x.objeto_a_contratar||'',x.url_contrato||'',/directa/i.test(x.modalidad_de_contrataci_n||'')?1:0])}}
+  const names=[...new Set(a.map(x=>x.nom_raz_social_contratista).filter(Boolean))];
+  radar([...m.values()],names.length===1?names[0]:q+(names.length>1?` (${names.length} nombres coinciden)`:''),a.length-m.size)}
+ catch(e){$('#cres').innerHTML='<div class="card"><p>La búsqueda en vivo no está disponible en esta vista. Funciona en la app publicada en tu dominio.</p></div>'}};
+$('#cgo').onclick=buscar;$('#cq').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});radar(CTD,'José Gregorio Acosta Quintana',5);
+
+// Rutas
+const go=()=>{const h=(location.hash||'#inicio').slice(1);const sec=document.getElementById(h)?.closest('section')||$('#inicio');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s===sec));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+sec.id));if(h!==sec.id)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+}
+</script>
+</body>
+</html>

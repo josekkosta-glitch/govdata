@@ -1,0 +1,50 @@
+import csv,json,unicodedata,re,sys,glob,datetime
+# Uso: python3 etl/construir_municipios.py  (lee lo más reciente de data/ y escribe site/municipios.json)
+D='data/'
+def ult(p):
+    f=sorted(glob.glob(D+p))
+    if not f: raise SystemExit('falta '+p)
+    return f[-1].split('/')[-1]
+DEP={'05':'Antioquia','08':'Atlántico','11':'Bogotá D.C.','13':'Bolívar','15':'Boyacá','17':'Caldas','18':'Caquetá','19':'Cauca','20':'Cesar','23':'Córdoba','25':'Cundinamarca','27':'Chocó','41':'Huila','44':'La Guajira','47':'Magdalena','50':'Meta','52':'Nariño','54':'Norte de Santander','63':'Quindío','66':'Risaralda','68':'Santander','70':'Sucre','73':'Tolima','76':'Valle del Cauca','81':'Arauca','85':'Casanare','86':'Putumayo','88':'San Andrés Providencia y Santa Catalina','91':'Amazonas','94':'Guainía','95':'Guaviare','97':'Vaupés','99':'Vichada'}
+def n(s):
+    s=unicodedata.normalize('NFD',s or '');s=''.join(c for c in s if unicodedata.category(c)!='Mn').lower()
+    s=re.sub(r'\(.*?\)','',s);s=s.split('/')[0];s=re.sub(r'[^a-z ]',' ',s);s=re.sub(r'\b(de|del|la|las|los|el|d c)\b',' ',s);return re.sub(r'\s+',' ',s).strip()
+def rd(f):
+    return list(csv.DictReader(open(D+f,encoding='utf-8-sig'),delimiter=';'))
+M={}
+for r in rd(ult('eficacia_municipios_*.csv')):
+    d=r['dane'].strip()
+    if len(d)!=5:continue
+    M[d]={'d':d,'m':r['entidad'],'dep':DEP.get(d[:2],''),'ef':float(r['eficacia_total'] or 0),'pd':r['plan_desarrollo']}
+for r in rd(ult('presupuesto_municipios_*.csv')):
+    d=r['dane'].strip();x=M.setdefault(d,{'d':d,'m':r['municipio'].split(' - ')[0],'dep':DEP.get(d[:2],'')})
+    x['pi']=round(int(r['total_inicial'] or 0)/1e6);x['pf']=round(int(r['total_definitivo'] or 0)/1e6);x['fi']=round(int(r['funcionamiento_inicial'] or 0)/1e6);x['ii']=round(int(r['inversion_inicial'] or 0)/1e6);x['if']=round(int(r['inversion_definitiva'] or 0)/1e6)
+sec={}
+for r in rd(ult('inversion_sector_municipios_*.csv')):
+    sec.setdefault(r['dane'].strip(),[]).append([r['sector'],round(int(r['inversion_definitiva'] or 0)/1e6)])
+for d,l in sec.items():
+    if d in M: M[d]['s']=sorted(l,key=lambda x:-x[1])[:6]
+# ranking eficacia
+ranked=sorted([x for x in M.values() if 'ef' in x],key=lambda x:-x['ef'])
+for i,x in enumerate(ranked):x['rk']=i+1
+# secop join
+idx={}
+for x in M.values(): idx.setdefault((n(x['dep']),n(x['m'])),x)
+alias={('bogota','bogota'):'11001',('norte santander','cucuta'):'54001',('valle cauca','cali'):'76001'}
+un=[]
+for r in csv.reader(open(D+'secop_municipios.csv',encoding='utf-8'),delimiter=';'):
+    if r[0]=='departamento':continue
+    dep=n(r[0]);mu=n(r[1])
+    if dep.startswith('bogota'):dep='bogota';mu='bogota'
+    if dep.startswith('san andres'):dep=n(DEP['88'])
+    x=idx.get((dep,mu)) or (M.get(alias.get((dep,mu),'')) )
+    if not x:
+        c=[v for k,v in idx.items() if k[0]==dep and (k[1].startswith(mu) or mu.startswith(k[1]))]
+        x=c[0] if len(c)==1 else None
+    if not x: un.append(r[0]+'|'+r[1]);continue
+    v=[int(a) for a in r[2:]];o=x.get('c',[0]*6);x['c']=[a+b for a,b in zip(o,v)]
+print('unmatched',len(un),un[:60],file=sys.stderr)
+out=sorted(M.values(),key=lambda x:(x['dep'],x['m']))
+cor={'secop':datetime.date.today().isoformat(),'cuipo':ult('presupuesto_municipios_*.csv')[-12:-4],'eficacia':ult('eficacia_municipios_*.csv')[-10:-4]}
+json.dump({'corte':cor,'n':len(ranked),'rows':out},open('site/municipios.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+print(len(out),sum(1 for x in out if 'c' in x),sum(1 for x in out if 'pi' in x))
