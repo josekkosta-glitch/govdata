@@ -322,7 +322,7 @@ const showM=()=>{if(!MU.length)return;const q=nrm($('#ms').value);const r=MU.fin
  $('#psel').innerHTML=`<h3>${esc(r.m)} (${esc(r.dep)})</h3><p class="mut" style="margin:0">${r.pd?'Plan: '+esc(r.pd)+'. ':''}Eficacia 2025: <b>${r.ef!=null?nf(r.ef)+' de 100':'sin reporte'}</b>${r.rk?', puesto '+r.rk+' de '+MUn.toLocaleString('es-CO'):''}. Mediana de ${esc(r.dep)}: ${dm!=null?nf(dm):'—'}.</p><p class="small">Cambia el municipio en "¿Cómo va mi municipio?".</p>`;
  $('#vmun').textContent='Municipio seleccionado: '+r.m+' ('+r.dep+'). Las comparaciones entre sectores usan su presupuesto; la ejecución por sector está disponible para Villavicencio.';
  $('#mtop').innerHTML='Consulta en vivo los 10 contratos de mayor valor de la alcaldía de '+esc(r.m)+' este año y los contratistas con más plata.';
- try{localStorage.setItem('gd-mun',key(r))}catch(e){}
+ try{localStorage.setItem('gd-mun',key(r))}catch(e){}if(window.Consola)Consola.consulta(key(r));
 };
 let MUn=0;
 $('#ms').addEventListener('change',showM);$('#ms').addEventListener('input',()=>{if(MU.some(x=>key(x)===$('#ms').value))showM()});
@@ -478,6 +478,18 @@ $('#instalar').onclick=async()=>{if(!pide)return;pide.prompt();await pide.userCh
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#ioshint').hidden=false;
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+</script>
+<!-- Consola de José: aviso de privacidad (solo Aceptar), conteo de visitas e instalaciones, consultas y copia de las políticas agregadas.
+     Solo se activa cuando la app está publicada fuera de Claude (por ejemplo en Netlify). -->
+<script>
+(function(){
+  var CONSOLA='https://consola-jose.netlify.app';
+  if(location.protocol!=='https:'||/(^|\.)claude\.ai$|claudeusercontent\.com$/.test(location.hostname))return;
+  var s=document.createElement('script');s.src=CONSOLA+'/consola.js';s.defer=true;
+  s.dataset.app='govdata';s.dataset.nombre='GovData municipal';s.dataset.sincronizar='gd-pol,gd-mun';
+  s.dataset.responsable='José Gregorio Acosta Quintana';s.dataset.contacto='WhatsApp 320 436 4411';
+  document.body.appendChild(s);
+})();
 </script>
 </body>
 </html>
