@@ -30,7 +30,7 @@ for i,x in enumerate(ranked):x['rk']=i+1
 # secop join
 idx={}
 for x in M.values(): idx.setdefault((n(x['dep']),n(x['m'])),x)
-alias={('bogota','bogota'):'11001',('norte santander','cucuta'):'54001',('valle cauca','cali'):'76001'}
+alias={('bogota','bogota'):'11001',('norte santander','cucuta'):'54001',('norte santander','san jose cucuta'):'54001',('valle cauca','cali'):'76001',('tolima','mariquita'):'73443',('sucre','toluviejo'):'70823',('sucre','tolu viejo'):'70823',('antioquia','don matias'):'05237',('guainia','barranco minas'):'94663',('guainia','barrancominas'):'94663'}
 un=[]
 for r in csv.reader(open(D+'secop_municipios.csv',encoding='utf-8'),delimiter=';'):
     if r[0]=='departamento':continue
@@ -44,6 +44,21 @@ for r in csv.reader(open(D+'secop_municipios.csv',encoding='utf-8'),delimiter=';
     if not x: un.append(r[0]+'|'+r[1]);continue
     v=[int(a) for a in r[2:]];o=x.get('c',[0]*6);x['c']=[a+b for a,b in zip(o,v)]
 print('unmatched',len(un),un[:60],file=sys.stderr)
+MIN={'de','del','la','las','los','el','y','e'}
+def tit(n):
+    w=n.split(' ');return ' '.join(x if (i and x.lower() in MIN) else (x[:1].upper()+x[1:]) for i,x in enumerate(w))
+for x in M.values():
+    x['m']=tit(x['m'])
+    if not x.get('dep') and x['d'][:2] in DEP: x['dep']=DEP[x['d'][:2]]
+    if x['d'] in ('94663',) : x['dep']='Guainía'
+# presupuesto con código CHIP que no coincide con DANE: unir por nombre
+for k,x in list(M.items()):
+    if x.get('dep'): continue
+    c=[y for y in M.values() if y is not x and n(y['m'])==n(x['m']) and y.get('dep')]
+    if len(c)==1:
+        for f in ('pi','pf','fi','ii','if','s'):
+            if f in x and f not in c[0]: c[0][f]=x[f]
+        del M[k]
 out=sorted(M.values(),key=lambda x:(x['dep'],x['m']))
 cor={'secop':datetime.date.today().isoformat(),'cuipo':ult('presupuesto_municipios_*.csv')[-12:-4],'eficacia':ult('eficacia_municipios_*.csv')[-10:-4]}
 json.dump({'corte':cor,'n':len(ranked),'rows':out},open('site/municipios.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))

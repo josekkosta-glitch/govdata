@@ -38,6 +38,14 @@ python3 etl/construir_municipios.py
 - La clasificación de "alcaldía" se hace por el nombre de la entidad contratante (ver `etl/secop_municipios.py`).
 - Las señales del radar de contratistas son datos para revisar, no prueba de irregularidad.
 
-## Próximo paso: bot de WhatsApp
+## Bot de WhatsApp (`netlify/functions/whatsapp.mjs`)
 
-Una función de Netlify recibirá los mensajes de WhatsApp Business Platform (Meta) y responderá con los datos de `municipios.json`. Necesita un número dedicado, una cuenta de Meta Business verificada y el token de acceso como variable de entorno en Netlify.
+Responde con los mismos datos de `site/municipios.json`: presupuesto, contratos SECOP, eficacia del plan y gasto por sector. Ejemplos: "Villavicencio salud", "contratos de Tena", "plan de Pasto".
+
+1. En Meta for Developers crea una app tipo Business y agrega el producto WhatsApp.
+2. En Netlify, Site configuration > Environment variables, crea:
+   - `WA_VERIFY_TOKEN`: una palabra secreta que tú inventas.
+   - `WA_TOKEN`: el token de acceso de WhatsApp (mejor uno permanente de usuario del sistema).
+   - `WA_PHONE_ID`: el Phone number ID que muestra Meta.
+3. En Meta > WhatsApp > Configuration, webhook: `https://TU-SITIO.netlify.app/api/whatsapp`, con el mismo verify token, y suscribe el campo `messages`.
+4. Escríbele al número de prueba. El bot no guarda conversaciones ni datos de quien escribe.
