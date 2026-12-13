@@ -2,14 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GovData municipal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a3a6b"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GovData"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="index,follow"><meta name="keywords" content="presupuesto municipal, alcaldías de Colombia, SECOP, contratos alcaldía, plan de desarrollo, eficacia DNP, CUIPO, datos abiertos, GovData">
+<title>GovData · Cómo va tu municipio: presupuesto, contratos y plan de desarrollo</title>
 <meta name="description" content="Cómo va tu municipio: presupuesto, plan de desarrollo y contratación de las 1.100 alcaldías de Colombia con datos oficiales. Radar de contratistas y contraste de noticias.">
 <meta property="og:title" content="GovData · ¿En qué se gasta la plata tu alcalde?">
 <meta property="og:description" content="Presupuesto, plan de desarrollo y contratos de cada alcaldía de Colombia, con datos oficiales.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230a3a6b%22/%3E%3Cpath d=%22M8 22V14M14 22V9M20 22V12M26 22V6%22 stroke=%22%233ab7f0%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
-<meta name="claude:search" content="Plataforma de gobierno abierto para seguir las alcaldías de Colombia: presupuesto 2026, eficacia del plan de desarrollo, contratación SECOP, radar de contratistas y contraste de noticias con datos. Incluye perfil y servicios de un consultor, simulador de bot de WhatsApp ciudadano, políticas públicas y generador de certificados. Diseño en azules con buscador de municipio.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GovData"><meta property="og:locale" content="es_CO"><meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="govdata-logo.svg"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="claude:search" content="GovData: plataforma colombiana de datos públicos municipales. Presupuesto 2026, eficacia del plan de desarrollo y contratación SECOP de las 1.100 alcaldías, radar de contratistas, contraste de noticias, bot de WhatsApp, quiénes somos, misión, visión y fundador. App instalable en el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +29,7 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:2px;overflow-x:auto;padding:8px 16px;box-shadow:0 2px 12px #0a3a6b33}
 nav a{flex:none;color:#cfe6ff;text-decoration:none;padding:10px 14px;border-radius:10px;font-size:15px}
 nav a.on{background:#ffffff1f;color:#fff}
-nav b{flex:none;font-family:Manrope;font-weight:800;font-size:19px;padding:9px 16px 9px 0;color:#fff}
+nav b{flex:none;font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:19px;padding:9px 16px 9px 0;color:#fff}
 nav b i{font-style:normal;color:var(--sky)}
 .band{background:linear-gradient(135deg,var(--deep),#0f5fb0 60%,#1889d6);color:#fff;margin:-28px -16px 28px;padding:44px 16px}
 .band .mut,.band .small{color:#cfe6ff}
@@ -37,7 +40,7 @@ section{display:none}section.on{display:block}
 .mut{color:var(--mut)}.small{font-size:13px;color:var(--mut)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .card{background:var(--bg2);border-radius:16px;padding:20px;box-shadow:0 1px 2px #0a3a6b14,0 6px 20px #0a3a6b0f;border:1px solid var(--line)}
-.big{font-family:Manrope;font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1;color:var(--blue)}
+.big{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1;color:var(--blue)}
 .up{color:var(--aqua)}.down{color:var(--warn)!important}
 .hero{display:grid;gap:28px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;min-height:46vh}
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -77,21 +80,43 @@ footer{background:var(--deep);color:#cfe6ff;padding:32px 16px;margin-top:40px}fo
 .share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.share a,.share button{font-size:14px;min-height:40px}
 @media print{nav,footer,section:not(#certificados),#certificados>*:not(.grid),#certificados .card,.no-print{display:none!important}#certificados{display:block!important}#certificados .grid{display:block}.cert{border:0;padding:0}body{background:#fff}main{padding:0}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .6s}}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 0!important;background:none!important}.brand img{border-radius:8px;display:block}.brand b{padding:0!important}
+#tabs{display:none}
+@media(max-width:700px){
+body{font-size:16px;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+nav{padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top))}nav a:not(.brand){padding:9px 11px;font-size:14px}
+main{padding:18px 12px 40px}.band{margin:-18px -12px 20px;padding:28px 14px}
+.hero{min-height:0;gap:18px}.hero .row .btn{flex:1 1 100%;justify-content:center}
+h1{font-size:40px}.card{padding:16px;border-radius:14px}
+.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.5em;font-size:14px;gap:8px}
+.phone{max-width:none;border-width:6px}.chat{height:58vh}
+.cert{padding:18px}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;top:auto;left:0;right:0;bottom:0;gap:0;overflow:visible;z-index:6;background:var(--bg2);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0a3a6b1a}
+#tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);text-decoration:none;padding:6px 2px;border-radius:10px;min-height:52px;justify-content:center}
+#tabs a.on{color:var(--blue);background:var(--bg3)}#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
+@media print{#tabs{display:none!important}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+
+
+<!--seo--><link rel="canonical" href="https://govdata.netlify.app/"><meta property="og:url" content="https://govdata.netlify.app/"><meta property="og:image" content="https://govdata.netlify.app/icon-512.png"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "GovData", "url": "https://govdata.netlify.app/", "logo": "https://govdata.netlify.app/icon-512.png", "@id": "https://govdata.netlify.app/#org", "description": "Plataforma colombiana de datos públicos municipales: presupuesto, contratación y plan de desarrollo de cada alcaldía.", "areaServed": "CO", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+57-320-436-4411", "availableLanguage": "es"}}, {"@type": "WebSite", "name": "GovData", "url": "https://govdata.netlify.app/", "inLanguage": "es-CO", "publisher": {"@id": "https://govdata.netlify.app/#org"}}]}</script><!--/seo-->
 </head>
 <body>
-<nav id="nav"><b>Gov<i>Data</i></b>
-<a href="#inicio">Perfil</a><a href="#municipio">¿Cómo va mi municipio?</a><a href="#plan">Plan de desarrollo</a><a href="#contratistas">Radar de contratistas</a><a href="#verdad">Datos vs. noticias</a><a href="#whatsapp">Bot WhatsApp</a><a href="#politicas">Políticas públicas</a><a href="https://claude.ai/artifact/GqsCxpx4aDavB7aNcyYRX2" target="_blank" rel="noopener">Visor de políticas ↗</a><a href="#certificados">Certificados</a><a href="#fuentes">Fuentes</a>
+<nav id="nav"><a href="#inicio" class="brand" aria-label="GovData, inicio"><img src="govdata-logo.svg" alt="" width="30" height="30"><b>Gov<i>Data</i></b></a>
+<a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#municipio">¿Cómo va mi municipio?</a><a href="#plan">Plan de desarrollo</a><a href="#contratistas">Radar de contratistas</a><a href="#verdad">Datos vs. noticias</a><a href="#whatsapp">Bot WhatsApp</a><a href="#politicas">Políticas públicas</a><a href="https://claude.ai/artifact/GqsCxpx4aDavB7aNcyYRX2" target="_blank" rel="noopener">Visor de políticas ↗</a><a href="#certificados">Certificados</a><a href="#fuentes">Fuentes</a>
 </nav>
 <main>
 
 <section id="inicio">
 <div class="band"><div class="hero" style="max-width:1240px;margin:0 auto">
 <div>
-<p class="tag">Consultoría en gestión pública · Investigación · Datos abiertos</p>
-<h1>José Gregorio Acosta Quintana</h1>
-<p class="mut" style="font-size:18px;max-width:60ch">Administrador público (ESAP), magíster en Administración Pública, especialista en Gerencia Estratégica y estudiante de Doctorado en Administración y Política Pública (Universidad Nacional de Córdoba). Formulador de políticas públicas de patrimonio cultural y cultura ciudadana en Villavicencio. GovData pone en un solo lugar el presupuesto, el plan de desarrollo, la contratación y las alertas de control de cada alcaldía, y los contrasta con lo que dicen los medios.</p>
-<div class="row" style="margin-top:18px"><a class="btn" href="#municipio">Ver un municipio</a><a href="#servicios" class="btn ghost">Servicios</a><a href="https://wa.me/573204364411?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20consultor%C3%ADa" class="btn ghost" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div>
+<p class="tag">Datos públicos de los 1.100 municipios de Colombia</p>
+<h1>GovData</h1>
+<p style="font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(20px,3.2vw,26px);margin:.2em 0 .5em">¿En qué se gasta la plata tu alcalde? Aquí lo ves con datos oficiales.</p>
+<p class="mut" style="font-size:18px;max-width:60ch">Presupuesto, plan de desarrollo, contratos y alertas de cada alcaldía en un solo lugar, actualizados todos los días desde SECOP, CUIPO y el DNP, y explicados para que cualquiera los entienda desde el celular.</p>
+<div class="row" style="margin-top:18px"><a class="btn" href="#municipio">Ver mi municipio</a><a href="#nosotros" class="btn ghost">Quiénes somos</a><a href="https://wa.me/573204364411?text=Hola%20GovData%2C%20quiero%20informaci%C3%B3n" class="btn ghost" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><button class="btn ghost" id="instalar" hidden>Instalar la app</button></div>
+<p class="small" id="ioshint" hidden style="margin-top:10px">En iPhone: toca Compartir y luego "Agregar a pantalla de inicio".</p>
 </div>
 <div class="card">
 <p class="small" style="margin:0">Villavicencio · plan de desarrollo 2024–2027</p>
@@ -103,11 +128,22 @@ footer{background:var(--deep);color:#cfe6ff;padding:32px 16px;margin-top:40px}fo
 </div></div>
 <h2 id="servicios" style="margin-top:36px">Servicios</h2>
 <div class="grid" id="srv"></div>
-<h2 style="margin-top:36px">Trayectoria</h2>
+</section>
+
+<section id="nosotros">
+<p class="tag">Quiénes somos</p>
+<h2>Actualizar los municipios de Colombia, con datos</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Quiénes somos</h3><p style="margin:0">GovData es una iniciativa colombiana de datos públicos. Une gestión pública, estadística y tecnología para que la información de cada alcaldía deje de estar dispersa en diez portales y llegue clara a ciudadanos, concejales, periodistas y a las propias administraciones.</p></div>
+<div class="card"><h3>De qué se trata</h3><p style="margin:0">Reunimos el presupuesto (CUIPO), la contratación (SECOP), el avance del plan de desarrollo (DNP) y las alertas de control, los cruzamos y los mostramos por municipio. Además asesoramos a alcaldías en planeación, políticas públicas y MIPG.</p></div>
+<div class="card"><h3>Misión</h3><p style="margin:0">Mantener actualizada y al alcance de cualquier persona la información de los municipios de Colombia: cuánta plata tienen, en qué la gastan, a quién contratan y cuánto avanzan sus planes, con fuentes oficiales verificables.</p></div>
+<div class="card"><h3>Visión</h3><p style="margin:0">Ser en 2030 la referencia nacional para saber cómo va cada municipio de Colombia, desde el celular, y que las decisiones públicas se discutan con datos y no con rumores.</p></div>
+</div>
+<h2 style="margin-top:36px">El fundador</h2>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-<div class="card"><h3>Experiencia</h3><div id="exp"></div></div>
+<div class="card"><h3>Fundador de GovData</h3><p class="mut" style="margin:0 0 8px">Administrador público (ESAP), magíster en Administración Pública y estudiante de Doctorado en Administración y Política Pública. Investigador con paso por la Subdirección de Investigaciones de la ESAP, formulador de políticas públicas municipales y asesor de planeación en alcaldías.</p><h3 style="margin-top:14px">Experiencia</h3><div id="exp"></div></div>
 <div class="card"><h3>Formación</h3><div id="edu"></div>
-<h3 style="margin-top:18px">Contacto</h3><p style="margin:0">WhatsApp: +57 320 436 44 11<br>Correo: josekkosta@gmail.com · jose.acosta@esap.edu.co</p>
+<h3 style="margin-top:18px">Contacto</h3><p style="margin:0"><a href="https://wa.me/573204364411" target="_blank" rel="noopener">WhatsApp +57 320 436 44 11</a><br>Correo: josekkosta@gmail.com</p>
 <p class="small">Herramientas: Power BI y tableros de seguimiento a planes e indicadores. Idioma: francés.</p></div>
 </div>
 </section>
@@ -146,8 +182,8 @@ footer{background:var(--deep);color:#cfe6ff;padding:32px 16px;margin-top:40px}fo
 <h2>Radar de contratistas</h2>
 <p class="mut" style="max-width:72ch">Busca a una persona o empresa por cédula, NIT o nombre y ve todo lo que ha contratado con el Estado: cuánto suma, con qué entidades, cuántos años y qué señales conviene revisar. Las señales son datos verificables con su fuente, nunca una acusación.</p>
 <div class="card">
-<div class="row"><div style="flex:1 1 260px"><label for="cq">Cédula, NIT o nombre</label><input id="cq" value="José Gregorio Acosta Quintana"></div><button id="cgo">Buscar en SECOP</button></div>
-<p class="small">Demostración con datos reales de SECOP Integrado (consultados el 12 de diciembre de 2026), usando tus propios contratos como ejemplo. En la app publicada puedes buscar a cualquier persona o empresa en vivo.</p>
+<div class="row"><div style="flex:1 1 260px"><label for="cq">Cédula, NIT o nombre</label><input id="cq" placeholder="Ej.: 1234567890 o nombre completo" autocomplete="off"></div><button id="cgo">Buscar en SECOP</button><button id="cdemo" class="ghost">Ver un ejemplo</button></div>
+<p class="small">Demostración con datos reales de SECOP Integrado (consultados el 12 de diciembre de 2026), con un contratista de ejemplo. En la app publicada puedes buscar a cualquier persona o empresa en vivo.</p>
 </div>
 <div id="cres" style="margin-top:16px"></div>
 </section>
@@ -210,7 +246,7 @@ footer{background:var(--deep);color:#cfe6ff;padding:32px 16px;margin-top:40px}fo
 <div><label for="c7">Fecha de inicio</label><input id="c7" type="date"></div>
 <div><label for="c8">Fecha de terminación</label><input id="c8" type="date"></div>
 <div><label for="c9">Honorarios / salario mensual</label><input id="c9" inputmode="numeric"></div>
-<div><label for="c10">Firma (nombre y cargo)</label><input id="c10" value="José Gregorio Acosta Quintana, Representante legal"></div>
+<div><label for="c10">Firma (nombre y cargo)</label><input id="c10" value="Representante legal, GovData"></div>
 <div><label for="c11">Ciudad</label><input id="c11"></div>
 </div>
 <div class="row" style="margin-top:12px"><button id="ccopy">Copiar texto</button><button id="cprint" class="ghost">Imprimir o guardar PDF</button><span id="cmsg" class="small"></span></div>
@@ -226,10 +262,11 @@ footer{background:var(--deep);color:#cfe6ff;padding:32px 16px;margin-top:40px}fo
 </section>
 </main>
 <footer><div class="in">
-<div><b style="color:#fff;font-family:Manrope;font-size:20px">GovData</b><p style="margin:.4em 0 0">Datos abiertos para saber en qué se gasta la plata pública en cada municipio de Colombia.</p></div>
-<div><b style="color:#fff">Contacto</b><p style="margin:.4em 0 0">José Gregorio Acosta Quintana<br><a href="https://wa.me/573204364411" target="_blank" rel="noopener">WhatsApp +57 320 436 44 11</a><br>josekkosta@gmail.com</p></div>
+<div><b style="color:#fff;font-family:Manrope,Inter,system-ui,sans-serif;font-size:20px">GovData</b><p style="margin:.4em 0 0">Datos abiertos para saber en qué se gasta la plata pública en cada municipio de Colombia.</p></div>
+<div><b style="color:#fff">Contacto</b><p style="margin:.4em 0 0">GovData<br><a href="https://wa.me/573204364411" target="_blank" rel="noopener">WhatsApp +57 320 436 44 11</a><br>josekkosta@gmail.com</p></div>
 <div><b style="color:#fff">Datos</b><p style="margin:.4em 0 0" id="fcorte">SECOP Integrado, CUIPO, DNP SisPT.</p><p style="margin:.4em 0 0"><a href="#fuentes">Ver fuentes</a></p></div>
 </div></footer>
+<nav id="tabs" aria-label="Accesos rápidos"><a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><a href="#municipio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg>Municipio</a><a href="#contratistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5"/></svg>Contratos</a><a href="#verdad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>Noticias</a><a href="#whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5zM9 10h.01M12 10h.01M15 10h.01"/></svg>Bot</a></nav>
 
 <script>
 {
@@ -334,7 +371,7 @@ $('#mlive').onclick=async()=>{const r=CUR;if(!r)return;const box=$('#mtop');box.
 
 // Carga de datos reales
 Promise.all([fetch('municipios.json').then(r=>r.json()),fetch('villavicencio.json').then(r=>r.json())]).then(([m,v])=>{MU=m.rows;MUn=m.n;VV=v;COR=m.corte||{};YR=+(COR.secop||'').slice(0,4)||YR;$('#mtag').textContent='Datos reales · '+MU.length.toLocaleString('es-CO')+' municipios · SECOP al '+fdate(COR.secop)+' · CUIPO al '+fdate(COR.cuipo)+' · DNP '+fdate(COR.eficacia);$('#fcorte').textContent='SECOP Integrado al '+fdate(COR.secop)+', CUIPO al '+fdate(COR.cuipo)+', eficacia DNP '+fdate(COR.eficacia)+'.';$('#msecs').textContent='Apropiación definitiva de inversión · CUIPO, corte '+fdate(COR.cuipo);
- $('#mlist').innerHTML=MU.map(x=>`<option value="${esc(key(x))}">`).join('');$('#mload').textContent='';drawVV();showM();
+ $('#mlist').innerHTML=MU.map(x=>`<option value="${esc(key(x))}">`).join('');$('#mload').textContent='';{const dq=new URLSearchParams(location.search).get('m');const dr=dq&&MU.find(x=>x.d===dq);if(dr)$('#ms').value=key(dr)}drawVV();showM();
  say('Datos cargados: '+MU.length+' municipios. Escribe el nombre de tu municipio.')}).catch(e=>{$('#mload').textContent='No se pudieron cargar los datos.'});
 
 // Perfil y políticas reales
@@ -422,8 +459,7 @@ const radar=(CT,quien,dup)=>{
 };
 const CTD=CT.map(c=>[c[0],c[1],c[2],c[3],c[4],c[5],c[6],CURL(c[7]),1]);
 const buscar=async()=>{const q=$('#cq').value.trim();if(!q)return;
- if(nrm(q)===nrm('José Gregorio Acosta Quintana')){radar(CTD,q,5);return}
- $('#cres').innerHTML='<p class="mut">Buscando en SECOP Integrado…</p>';
+  $('#cres').innerHTML='<p class="mut">Buscando en SECOP Integrado…</p>';
  const digits=q.replace(/\D/g,'');const w=digits.length>=5&&digits.length>=q.replace(/\s/g,'').length-2?`documento_proveedor='${digits}'`:q.split(/\s+/).filter(x=>x.length>1).map(x=>`upper(nom_raz_social_contratista) like '%${x.toUpperCase().replace(/'/g,"''").replace(/[ÁÉÍÓÚÜÑAEIOUN]/g,c=>/[AEIOUN]/.test(nrm(c).toUpperCase())&&c!==nrm(c).toUpperCase()?'_':c).replace(/[AEIOU]/g,'_')}%'`).join(' AND ');
  const sel='nombre_de_la_entidad,modalidad_de_contrataci_n,objeto_a_contratar,fecha_de_firma_del_contrato,fecha_inicio_ejecuci_n,fecha_fin_ejecuci_n,valor_contrato,url_contrato,nom_raz_social_contratista';
  try{const r=await fetch('https://www.datos.gov.co/resource/rpmr-utcd.json?'+new URLSearchParams({$select:sel,$where:w,$order:'fecha_de_firma_del_contrato',$limit:'2000'}));if(!r.ok)throw 0;const a=await r.json();
@@ -431,11 +467,16 @@ const buscar=async()=>{const q=$('#cq').value.trim();if(!q)return;
   const names=[...new Set(a.map(x=>x.nom_raz_social_contratista).filter(Boolean))];
   radar([...m.values()],names.length===1?names[0]:q+(names.length>1?` (${names.length} nombres coinciden: ${names.slice(0,4).join('; ')}${names.length>4?'…':''})`:''),a.length-m.size);if(a.length>=2000)$('#cres').insertAdjacentHTML('afterbegin','<div class="note">Hay más de 2.000 registros; se muestran los primeros. Busca por cédula o NIT para un resultado exacto.</div>')}
  catch(e){$('#cres').innerHTML='<div class="card"><p>La búsqueda en vivo no está disponible en esta vista. Funciona en la app publicada en tu dominio.</p></div>'}};
-$('#cgo').onclick=buscar;$('#cq').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});radar(CTD,'José Gregorio Acosta Quintana',5);
+$('#cgo').onclick=buscar;$('#cq').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});$('#cdemo').onclick=()=>radar(CTD,'Contratista de ejemplo',5);
 
 // Rutas
-const go=()=>{const h=(location.hash||'#inicio').slice(1);const sec=document.getElementById(h)?.closest('section')||$('#inicio');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s===sec));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+sec.id));if(h!==sec.id)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0)};
+const go=()=>{const h=(location.hash||'#inicio').slice(1);const sec=document.getElementById(h)?.closest('section')||$('#inicio');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s===sec));document.querySelectorAll('nav a:not(.brand)').forEach(a=>a.classList.toggle('on',a.hash==='#'+sec.id));if(h!==sec.id)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0)};
 addEventListener('hashchange',go);go();
+// App instalable
+let pide=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pide=e;$('#instalar').hidden=false});
+$('#instalar').onclick=async()=>{if(!pide)return;pide.prompt();await pide.userChoice;pide=null;$('#instalar').hidden=true};
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#ioshint').hidden=false;
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>

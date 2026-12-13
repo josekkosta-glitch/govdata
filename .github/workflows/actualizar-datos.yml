@@ -27,11 +27,13 @@ jobs:
         working-directory: data
         run: python3 ../etl/actualizar_datos.py "${{ inputs.corte_eficacia || vars.CORTE_EFICACIA || '202512' }}" "${{ inputs.periodo_cuipo || vars.PERIODO_CUIPO || '20260901' }}"
       - name: Construir municipios.json
-        run: python3 etl/construir_municipios.py
+        run: python3 etl/construir_municipios.py && python3 etl/seo.py
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
       - name: Guardar cambios
         run: |
           git config user.name "govdata-bot"
           git config user.email "govdata-bot@users.noreply.github.com"
-          git add data site/municipios.json
+          git add data site
           git diff --cached --quiet || git commit -m "Datos actualizados $(date -u +%F)"
           git push

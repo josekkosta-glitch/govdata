@@ -1,8 +1,19 @@
 [build]
   publish = "site"
-  command = ""
+  # Ajusta las direcciones para Google (canonical, sitemap) al dominio real del sitio.
+  command = "python3 etl/seo.py"
 
 [[headers]]
   for = "/*.json"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

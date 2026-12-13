@@ -38,6 +38,20 @@ python3 etl/construir_municipios.py
 - La clasificación de "alcaldía" se hace por el nombre de la entidad contratante (ver `etl/secop_municipios.py`).
 - Las señales del radar de contratistas son datos para revisar, no prueba de irregularidad.
 
+## App en el celular
+
+GovData se instala como app (PWA): en Android, Chrome muestra "Instalar la app"; en iPhone, Safari > Compartir > "Agregar a pantalla de inicio". Funciona sin señal con la última copia de los datos (`site/sw.js`). Archivos: `site/manifest.webmanifest` e íconos `site/icon-*.png`.
+
+## Aparecer en Google
+
+`etl/seo.py` crea una página por municipio (`site/m/<municipio-departamento>/`), el índice `site/municipios/`, `sitemap.xml`, `robots.txt` y los datos estructurados. Netlify lo corre en cada publicación con la dirección real del sitio; el workflow diario también lo corre (define la variable `SITE_URL` del repositorio con tu dominio).
+
+1. Entra a Google Search Console (search.google.com/search-console) y agrega tu sitio como "Prefijo de URL" con la dirección de Netlify o tu dominio.
+2. Verifica con la opción "Etiqueta HTML": copia la etiqueta `google-site-verification` y pégala en `site/index.html` dentro de `<head>`, o pídesela a Claude.
+3. En Sitemaps, envía `sitemap.xml`.
+4. En Inspección de URL, pide indexar la portada y dos o tres municipios. Google tarda de días a semanas.
+5. Para posicionar más rápido: dominio propio (ej. govdata.com.co), perfil de empresa en Google y enlaces desde tus redes.
+
 ## Bot de WhatsApp (`netlify/functions/whatsapp.mjs`)
 
 Responde con los mismos datos de `site/municipios.json`: presupuesto, contratos SECOP, eficacia del plan y gasto por sector. Ejemplos: "Villavicencio salud", "contratos de Tena", "plan de Pasto".

@@ -1,0 +1,23 @@
+{
+  "name": "GovData · Cómo va tu municipio",
+  "short_name": "GovData",
+  "description": "Presupuesto, contratos y plan de desarrollo de las alcaldías de Colombia, con datos oficiales.",
+  "lang": "es-CO",
+  "start_url": "./?app=1#municipio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f8fd",
+  "theme_color": "#0a3a6b",
+  "categories": ["government", "news", "education"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Mi municipio", "url": "./#municipio"},
+    {"name": "Radar de contratistas", "url": "./#contratistas"},
+    {"name": "Datos vs. noticias", "url": "./#verdad"}
+  ]
+}
