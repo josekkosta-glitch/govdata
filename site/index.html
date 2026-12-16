@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GovData"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="index,follow"><meta name="keywords" content="presupuesto municipal, alcaldías de Colombia, SECOP, contratos alcaldía, plan de desarrollo, eficacia DNP, CUIPO, datos abiertos, GovData">
 <title>GovData · Maneja tu alcaldía desde el celular: presupuesto, contratos y plan de desarrollo</title>
-<meta name="description" content="Cómo va tu municipio: presupuesto, plan de desarrollo y contratación de las 1.100 alcaldías de Colombia con datos oficiales. Radar de contratistas y contraste de noticias.">
+<meta name="description" content="Maneja tu alcaldía desde el celular. GovData innova la administración pública: plan de desarrollo, presupuesto y contratación de los 1.100 municipios de Colombia con datos oficiales.">
 <meta property="og:title" content="GovData · Maneja tu alcaldía desde el celular">
-<meta property="og:description" content="Presupuesto, plan de desarrollo y contratos de cada alcaldía de Colombia, con datos oficiales.">
+<meta property="og:description" content="Innovamos la administración pública: la gestión de tu alcaldía en el celular, con datos oficiales.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="GovData"><meta property="og:locale" content="es_CO"><meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="govdata-logo.svg"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="claude:search" content="GovData: plataforma colombiana de datos públicos municipales. Presupuesto 2026, eficacia del plan de desarrollo y contratación SECOP de las 1.100 alcaldías, radar de contratistas, contraste de noticias, bot de WhatsApp, quiénes somos, misión, visión y fundador. App instalable en el celular.">
@@ -107,7 +107,21 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 #tabs a.on{color:var(--blue);background:var(--bg3)}#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 }
 @media print{#tabs{display:none!important}}
+
+/* Quiénes somos: azul marino, marfil y dorado */
+#nosotros{--ivory:light-dark(#fbf8f1,#10233a);--sand:light-dark(#ece3cf,#2a3f58);--navy:light-dark(#0f2a4a,#e9eef5)}
+#nosotros .shead{background:linear-gradient(135deg,#0b2540,#123f75 70%,#1a4f8a);color:#fff;border:0;border-radius:20px;padding:36px 28px 30px;margin-bottom:28px;position:relative;overflow:hidden}
+#nosotros .shead::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,#c9930f,#f5cf5d,#c9930f)}
+#nosotros .shead h2{color:#fff}#nosotros .shead .lead{color:#d6e2f0;margin-bottom:0}#nosotros .shead .eyebrow{color:#f2c04a}
+#nosotros h2{color:var(--navy)}
+#nosotros .card{background:var(--ivory);border-color:var(--sand);box-shadow:0 1px 2px #0f2a4a0d,0 8px 24px #0f2a4a0a}
+#nosotros .card h3{color:var(--navy)}
+#nosotros .pillars .card{border-top:3px solid #c9930f}
+#nosotros .mv .card{border-left:4px solid #c9930f}
+.steps.hist div{flex:none;border-top-color:#c9930f}
+#nosotros .eyebrow{color:light-dark(#9c6d00,#f2c04a)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
 
 
 
@@ -124,12 +138,12 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 <section id="inicio">
 <div class="band"><div class="hero" style="max-width:1240px;margin:0 auto">
 <div>
-<p class="tag">Datos públicos de los 1.100 municipios de Colombia</p>
+<p class="tag">Innovación pública para los municipios de Colombia</p>
 <h1 class="wm"><span class="sr">GovData</span><img src="marca/govdata-letras.svg" alt="" width="520" height="130"></h1>
 <p class="lema">Maneja tu alcaldía desde el celular</p>
-<p style="font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(18px,2.6vw,22px);margin:.2em 0 .5em">¿En qué se gasta la plata tu alcalde? Aquí lo ves con datos oficiales.</p>
-<p class="mut" style="font-size:18px;max-width:60ch">Presupuesto, plan de desarrollo, contratos y alertas de cada alcaldía en un solo lugar, actualizados todos los días desde SECOP, CUIPO y el DNP, y explicados para que cualquiera los entienda desde el celular.</p>
-<div class="row" style="margin-top:18px"><a class="btn" href="#municipio">Ver mi municipio</a><a href="#nosotros" class="btn ghost">Quiénes somos</a><a href="https://wa.me/573204364411?text=Hola%20GovData%2C%20quiero%20informaci%C3%B3n" class="btn ghost" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><button class="btn ghost" id="instalar" hidden>Instalar la app</button></div>
+<p style="font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(20px,2.8vw,24px);margin:.2em 0 .5em">Innovamos la administración pública.</p>
+<p class="mut" style="font-size:18px;max-width:60ch">Llevamos la gestión municipal a la era digital: plan de desarrollo, presupuesto, contratos y equipo de gobierno en un solo lugar, con datos oficiales actualizados cada día, para que los alcaldes decidan rápido y con información confiable.</p>
+<div class="row" style="margin-top:18px"><a class="btn" href="#municipio">Ver mi municipio</a><a href="#historia" class="btn ghost">Nuestra historia</a><a href="https://wa.me/573204364411?text=Hola%20GovData%2C%20quiero%20informaci%C3%B3n" class="btn ghost" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><button class="btn ghost" id="instalar" hidden>Instalar la app</button></div>
 <p class="small" id="ioshint" hidden style="margin-top:10px">En iPhone: toca Compartir y luego "Agregar a pantalla de inicio".</p>
 </div>
 <div class="heroart"><img src="alcalde.svg" alt="Alcalde municipal revisando su alcaldía en el celular" width="420" height="440">
@@ -141,20 +155,37 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 <p class="small">Avance físico 2026 por sector, a septiembre. Fuente: DNP SisPT.</p>
 </div></div>
 </div></div>
+<div id="historia" style="margin:36px 0 8px;scroll-margin-top:80px">
+<span class="eyebrow">Nuestra historia</span>
+<h2>Cómo nace GovData</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-top:14px">
+<div class="card" style="font-size:17px">
+<p style="margin-top:0">GovData nace de la academia y del territorio. Su fundador se formó como administrador público en la ESAP y trabajó como investigador en su Subdirección de Investigaciones. Desde allí, y luego acompañando a alcaldías, vio un patrón que se repetía en cada municipio: la burocracia sigue su curso con los mismos trámites de hace décadas, la información queda repartida entre informes, hojas de cálculo y plataformas que no se hablan entre sí, y el alcalde conoce tarde lo que pasa en su propia administración.</p>
+<p>El mundo entró a la era digital, pero la gestión municipal sigue esperando su actualización. De ahí surgió una pregunta sencilla: si cualquier persona revisa su banco en el celular, ¿por qué un alcalde no puede ver así el avance de su plan, su presupuesto y sus contratos?</p>
+<p style="margin-bottom:0"><b>GovData es la respuesta.</b> Unimos lo aprendido en la ESAP y el rigor de la investigación con tecnología sencilla, para hacer más eficientes a los alcaldes y fortalecer a los municipios de Colombia.</p>
+</div>
+<div class="steps hist" style="flex-direction:column;margin:0">
+<div><b>Formación</b><br><span class="small">Administración pública en la ESAP, maestría y doctorado en política pública.</span></div>
+<div><b>Investigación</b><br><span class="small">Subdirección de Investigaciones de la ESAP: evidencia sobre cómo funciona el Estado en el territorio.</span></div>
+<div><b>Territorio</b><br><span class="small">Planeación, MIPG y políticas públicas en alcaldías de Cundinamarca y el Meta.</span></div>
+<div><b>GovData, 2026</b><br><span class="small">Una plataforma para modernizar la gestión municipal desde el celular.</span></div>
+</div>
+</div>
+</div>
 <div class="stats">
 <div class="card"><div class="num">1.105</div><div class="small">municipios y distritos con datos cruzados</div></div>
 <div class="card"><div class="num">3</div><div class="small">fuentes oficiales: SECOP, CUIPO y DNP</div></div>
 <div class="card"><div class="num">Diaria</div><div class="small">actualización automática, 6:00 a. m.</div></div>
 <div class="card"><div class="num">100%</div><div class="small">cifras con fuente y fecha de corte</div></div>
 </div>
-<span class="eyebrow">Qué encuentras</span>
-<h2>Todo lo de tu alcaldía, en un solo lugar</h2>
+<span class="eyebrow">Soluciones</span>
+<h2>Tu alcaldía, en un solo lugar</h2>
 <div class="grid" style="margin:16px 0 8px">
-<a class="card feat" href="#municipio"><b>¿Cómo va mi municipio?</b><span class="mut">Presupuesto, inversión por sector, contratación y lectura estadística frente al departamento y al país.</span></a>
+<a class="card feat" href="#municipio"><b>Tablero del municipio</b><span class="mut">Presupuesto, inversión por sector, contratación y lectura estadística frente al departamento y al país.</span></a>
 <a class="card feat" href="#plan"><b>Plan de desarrollo</b><span class="mut">Eficacia oficial del DNP, puesto nacional y avance por sector.</span></a>
-<a class="card feat" href="#contratistas"><b>Radar de contratistas</b><span class="mut">Historial de contratos de una persona o empresa, con señales verificables.</span></a>
-<a class="card feat" href="#verdad"><b>Datos vs. noticias</b><span class="mut">Contraste de titulares y afirmaciones con las cifras oficiales.</span></a>
-<a class="card feat" href="#whatsapp"><b>Bot de WhatsApp</b><span class="mut">Respuestas cortas a "¿en qué se gasta la plata mi alcalde?".</span></a>
+<a class="card feat" href="#contratistas"><b>Gestión de contratistas</b><span class="mut">Historial, plazos y valores de contratación para planear mejor cada vinculación.</span></a>
+<a class="card feat" href="#verdad"><b>Comunicación con datos</b><span class="mut">Responde con cifras oficiales a lo que se dice del municipio en medios y redes.</span></a>
+<a class="card feat" href="#whatsapp"><b>Atención por WhatsApp</b><span class="mut">Respuestas automáticas a la ciudadanía sobre inversión, obras y plan de desarrollo.</span></a>
 <a class="card feat" href="#politicas"><b>Políticas públicas</b><span class="mut">Portafolio de políticas formuladas, con objetivos, ejes y metas.</span></a>
 </div>
 <span class="eyebrow" style="margin-top:36px">Servicios profesionales</span>
@@ -164,9 +195,9 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 
 <section id="nosotros">
 <div class="shead"><span class="eyebrow">Quiénes somos</span>
-<h2>Información pública confiable para gobernar y vigilar mejor</h2>
+<h2>Información pública confiable para gobernar mejor</h2>
 <p class="lead">GovData es una plataforma colombiana de inteligencia de datos públicos municipales. Integramos las fuentes oficiales del Estado, las depuramos y las convertimos en indicadores claros para alcaldes, concejos, organismos de control, medios y ciudadanía.</p></div>
-<div class="grid">
+<div class="grid mv">
 <div class="card"><h3>Misión</h3><p style="margin:0">Mantener actualizada, verificable y al alcance de cualquier persona la información de los municipios de Colombia: cuántos recursos tienen, en qué los invierten, a quién contratan y cuánto avanzan sus planes de desarrollo.</p></div>
 <div class="card"><h3>Visión</h3><p style="margin:0">En 2030, ser la referencia nacional para conocer el desempeño de cada municipio desde el celular, y lograr que las decisiones públicas se discutan con evidencia y no con rumores.</p></div>
 </div>
@@ -175,7 +206,7 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 <div class="pillars" style="margin-top:12px">
 <div class="card"><h3>Transparencia útil</h3><p class="mut" style="margin:0">Que el presupuesto, la contratación y el plan de desarrollo de cada alcaldía se entiendan en menos de un minuto.</p></div>
 <div class="card"><h3>Mejor gestión</h3><p class="mut" style="margin:0">Dar a alcaldes y secretarios alertas tempranas y tableros para cumplir sus metas a tiempo.</p></div>
-<div class="card"><h3>Control ciudadano</h3><p class="mut" style="margin:0">Fortalecer a veedurías, concejales y periodistas con datos oficiales listos para citar.</p></div>
+<div class="card"><h3>Confianza ciudadana</h3><p class="mut" style="margin:0">Rendir cuentas con datos claros que acerquen a la alcaldía y a su comunidad.</p></div>
 <div class="card"><h3>Conocimiento territorial</h3><p class="mut" style="margin:0">Producir investigación aplicada y políticas públicas basadas en la evidencia de cada territorio.</p></div>
 </div>
 <span class="eyebrow" style="margin-top:36px">Nuestros principios</span>
@@ -189,7 +220,7 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 <span class="eyebrow" style="margin-top:36px">Liderazgo</span>
 <h2>El fundador</h2>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-<div class="card"><h3>Fundador y director</h3><p class="mut" style="margin:0 0 8px">Administrador público de la ESAP, magíster en Administración Pública y doctorando en Administración y Política Pública. Investigador con trayectoria en la Subdirección de Investigaciones de la ESAP, formulador de políticas públicas municipales y asesor en planeación, MIPG y seguimiento a planes de desarrollo. Fundó GovData para que la información pública de los municipios llegue clara a quienes toman y vigilan las decisiones.</p><h3 style="margin-top:14px">Experiencia</h3><div id="exp"></div></div>
+<div class="card"><h3>Fundador y director</h3><p class="mut" style="margin:0 0 8px">Administrador público de la ESAP, magíster en Administración Pública y doctorando en Administración y Política Pública. Investigador con trayectoria en la Subdirección de Investigaciones de la ESAP, formulador de políticas públicas municipales y asesor en planeación, MIPG y seguimiento a planes de desarrollo. Fundó GovData para que la información pública de los municipios llegue clara a quienes toman las decisiones.</p><h3 style="margin-top:14px">Experiencia</h3><div id="exp"></div></div>
 <div class="card"><h3>Formación</h3><div id="edu"></div>
 <h3 style="margin-top:18px">Contacto</h3><p style="margin:0"><a href="https://wa.me/573204364411" target="_blank" rel="noopener">WhatsApp +57 320 436 44 11</a><br>Correo: josekkosta@gmail.com</p>
 <p class="small">Herramientas: Power BI y tableros de seguimiento a planes e indicadores. Idioma: francés.</p></div>
@@ -255,7 +286,7 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 <section id="whatsapp">
 <div class="hero" style="min-height:0;align-items:start">
 <div class="phone">
-<p style="margin:4px 8px 10px;font-weight:600">GovData · ¿En qué se gasta la plata tu alcalde?</p>
+<p style="margin:4px 8px 10px;font-weight:600">GovData · Pregúntale a tu municipio</p>
 <div class="chat" id="chat"></div>
 <form id="wf" class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="wi" placeholder="Escribe: salud, vías, contratos, plan…" autocomplete="off"><button>Enviar</button></form>
 </div>
@@ -319,7 +350,7 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 </section>
 </main>
 <footer><div class="in">
-<div><img src="marca/govdata-dorado.svg" alt="GovData" style="height:40px;width:auto"><p style="margin:.4em 0 0">Datos abiertos para saber en qué se gasta la plata pública en cada municipio de Colombia.</p></div>
+<div><img src="marca/govdata-dorado.svg" alt="GovData" style="height:40px;width:auto"><p style="margin:.4em 0 0">Innovamos la administración pública: herramientas digitales y datos oficiales para fortalecer a los municipios de Colombia.</p></div>
 <div><b style="color:#fff">Contacto</b><p style="margin:.4em 0 0">GovData<br><a href="https://wa.me/573204364411" target="_blank" rel="noopener">WhatsApp +57 320 436 44 11</a><br>josekkosta@gmail.com</p></div>
 <div><b style="color:#fff">Datos</b><p style="margin:.4em 0 0" id="fcorte">SECOP Integrado, CUIPO, DNP SisPT.</p><p style="margin:.4em 0 0"><a href="#fuentes">Ver fuentes</a></p></div>
 </div></footer>
@@ -404,7 +435,7 @@ $('#chk').onclick=()=>{const t=$('#claim').value,s=find(t),v=$('#verdict'),lw=t.
 // Bot
 const chat=$('#chat');
 const say=(t,u)=>{const d=document.createElement('div');d.className='msg '+(u?'u':'b');d.textContent=t;chat.append(d);chat.scrollTop=chat.scrollHeight};
-say('Hola, soy GovData. Te cuento en qué se gasta la plata tu alcaldía, con cifras oficiales.\n\nEscribe tu municipio o un tema: presupuesto, salud, educación, contratos o plan.');
+say('Hola, soy GovData. Te cuento cómo invierte tu municipio, con cifras oficiales.\n\nEscribe tu municipio o un tema: presupuesto, salud, educación, contratos o plan.');
 $('#wf').onsubmit=e=>{e.preventDefault();const t=$('#wi').value.trim();if(!t)return;say(t,1);$('#wi').value='';
  const l=nrm(t);const fm=findMun(t),hit=fm&&fm.r;if(fm&&fm.amb){setTimeout(()=>say('Hay varios municipios llamados '+hit.m+': '+MU.filter(x=>nrm(x.m)===nrm(hit.m)).map(x=>x.dep).join(', ')+'. Escríbeme también el departamento.'),300);return}if(hit){CUR=hit;$('#ms').value=key(hit);showM()}
  const r=CUR;let o;
