@@ -20,8 +20,8 @@ def es_alcaldia(nombre):
     if any(w in n for w in ("sena", "agencia", "hospital", "e.s.e", "empresa", "instituto", "personer", "concejo", "contralor")): return False
     return n.startswith("municipio de") or n.startswith("santiago de cali distrito") or n.startswith(("distrito especial", "distrito turistico", "distrito de "))
 
-def q(where, intentos=4):
-    url = BASE + "?" + urllib.parse.urlencode({"$select": SEL, "$where": where, "$group": GRP, "$limit": 50000})
+def q(where, intentos=4, sel=SEL, grp=GRP):
+    url = BASE + "?" + urllib.parse.urlencode({"$select": sel, "$where": where, "$group": grp, "$limit": 50000})
     for i in range(intentos):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "govdata-etl"}), timeout=600) as r:
@@ -51,6 +51,23 @@ def main():
         for x in sorted(m.values(), key=lambda x: (x[0], x[1])):
             if x[2] + x[6] == 0: continue
             w.writerow([x[0], x[1], x[2], round(x[3]), x[4], round(x[5]), x[6], round(x[7])])
+    # Tipos de contrato del año en curso (prestación de servicios, obra, suministro, ...)
+    t, vistos = {}, set()
+    for f in FILTROS:
+        for r in q(f + " AND " + act, sel=SEL.replace("count(*)", "tipo_de_contrato,count(*)"), grp=GRP + ",tipo_de_contrato"):
+            ent, dep, mu = r.get("nombre_de_la_entidad"), r.get("departamento_entidad"), r.get("municipio_entidad")
+            if not es_alcaldia(ent) or not dep or not mu or "no definido" in norm(dep + mu): continue
+            k = (ent, dep, mu, r.get("tipo_de_contrato"))
+            if k in vistos: continue
+            vistos.add(k)
+            if "bogot" in norm(dep): dep = mu = "Bogotá D.C."
+            x = t.setdefault((dep, mu, r.get("tipo_de_contrato") or "Sin tipo"), [0, 0.0])
+            x[0] += int(r["n"]); x[1] += float(r.get("v") or 0) / 1e6
+    with open("data/secop_tipos_municipios.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, delimiter=";")
+        w.writerow(["departamento", "municipio", "tipo_de_contrato", f"contratos_{Y}", f"valor_{Y}_mill"])
+        for (dep, mu, tipo), x in sorted(t.items()):
+            w.writerow([dep, mu, tipo, x[0], round(x[1])])
     print(len(m), "municipios, corte", CORTE)
 
 if __name__ == "__main__":

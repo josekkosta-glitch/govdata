@@ -107,6 +107,7 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 #tabs a.on{color:var(--blue);background:var(--bg3)}#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 }
 @media print{#tabs{display:none!important}}
+@media print{body.pp section#premium{display:block!important}body.pp #certificados{display:none!important}body.pp #premium .row,body.pp #premium .share{display:none!important}}
 
 /* Quiénes somos: azul marino, marfil y dorado */
 #nosotros{--ivory:light-dark(#fbf8f1,#10233a);--sand:light-dark(#ece3cf,#2a3f58);--navy:light-dark(#0f2a4a,#e9eef5)}
@@ -120,7 +121,29 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 #nosotros .mv .card{border-left:4px solid #c9930f}
 .steps.hist div{flex:none;border-top-color:#c9930f}
 #nosotros .eyebrow{color:light-dark(#9c6d00,#f2c04a)}
+
+/* Tableros y premium */
+.btn.oro,button.oro{background:linear-gradient(180deg,#fbe08a,#e2ae2c 55%,#c08a0c);color:#3a2700;font-weight:800;box-shadow:0 2px 10px #c08a0c55;border:1px solid #b07c06}
+.btn.oro:hover,button.oro:hover{filter:brightness(1.05)}
+.prem-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px solid #e2c36b;background:linear-gradient(135deg,light-dark(#fffaf0,#2a2410),light-dark(#fff3d6,#33290c));border-radius:16px;padding:18px 20px;margin:16px 0}
+.prem-cta b{font-family:Manrope,Inter,system-ui,sans-serif;font-size:18px}
+.split{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--bg3);margin:8px 0}.split span{display:block;height:100%}
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.org .top{background:linear-gradient(135deg,#0b2540,#123f75);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700;border-bottom:3px solid #d9a21b;text-align:center}
+.org .tronco{width:2px;height:18px;background:var(--line)}
+.org .hijos{display:grid;gap:10px;width:100%;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));border-top:2px solid var(--line);padding-top:14px}
+.org .dep{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.org .dep b{display:block;font-size:14px;line-height:1.25;margin-bottom:4px}
+.chip{display:inline-block;font-size:12px;background:var(--bg3);color:var(--mut);border-radius:99px;padding:1px 8px;margin:2px 4px 0 0}
+dialog.prem{border:0;border-radius:18px;padding:0;max-width:min(520px,94vw);width:100%;background:var(--bg2);color:var(--ink);box-shadow:0 20px 60px #0008}
+dialog.prem::backdrop{background:#0b2540aa}
+dialog.prem .hd{background:linear-gradient(135deg,#0b2540,#123f75);color:#fff;padding:18px 20px;border-bottom:3px solid #d9a21b}
+dialog.prem .bd{padding:18px 20px}
+#premium .band{background:linear-gradient(135deg,#0b2540,#123f75 70%,#1a4f8a)}#premium .band .big{color:#f2c04a}
+table.dat td,table.dat th{font-size:14px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+
 
 
 
@@ -234,6 +257,7 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 <div class="row"><div style="flex:1 1 320px"><label for="ms" style="color:#cfe6ff">Escribe tu municipio</label><input id="ms" list="mlist" value="Villavicencio (Meta)" autocomplete="off"><datalist id="mlist"></datalist></div></div>
 <p id="mload" class="small">Cargando datos…</p>
 <div class="grid" id="mk" style="margin-top:18px"></div>
+<div class="row" style="margin-top:14px"><button class="oro" id="mprem" type="button">★ Instalar premium</button><span class="small" style="color:#cfe6ff">Panel completo de la alcaldía, solo para alcaldías clientes</span></div>
 <div class="share" id="mshare"></div>
 </div></div>
 <div id="mflag"></div>
@@ -242,8 +266,17 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 <div class="card"><h3>En qué va a invertir: presupuesto por sector</h3><p class="small" id="msecs">Apropiación definitiva de inversión · CUIPO</p><div id="msec"></div></div>
 <div class="card"><h3 id="mdh">Eficacia del plan de desarrollo en el departamento</h3><p class="small">Índice de Eficacia DNP 2025, de 0 a 100</p><div id="mdep" style="max-height:520px;overflow-y:auto"></div></div>
 </div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:16px">
+<div class="card"><h3>Ejecución del presupuesto</h3><p class="small" id="mejes">CUIPO, ejecución de gastos</p><div id="meje"></div></div>
+<div class="card"><h3>Contratos por tipo</h3><p class="small" id="mtips">SECOP Integrado, año en curso</p><div id="mtip"></div></div>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:16px">
+<div class="card"><h3>Personas vinculadas</h3><p class="small" id="mtals">Función Pública, SIGEP II</p><div id="mtal"></div></div>
+<div class="card"><h3>Organigrama de la alcaldía</h3><p class="small" id="morgs">Dependencias con servidores de planta registrados en SIGEP II</p><div id="morg"><p class="mut">Cargando…</p></div></div>
+</div>
+<div class="prem-cta"><div><b>GovData Premium para alcaldías</b><br><span class="mut">Ejecución por programa, todos los contratos con sus contratistas, metas del plan de desarrollo indicador por indicador, talento humano y descargas en Excel y PDF. Acceso con código, solo para el equipo de la alcaldía cliente.</span></div><button class="oro" id="mprem2" type="button">★ Instalar premium</button></div>
 <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Contratos más grandes y contratistas que más reciben</h3><button id="mlive" class="ghost">Consultar en SECOP</button></div><div id="mtop" class="small" style="margin-top:8px">Consulta en vivo los 10 contratos de mayor valor de la alcaldía este año y los contratistas con más plata.</div></div>
-<div class="note">Presupuesto: CUIPO (Contraloría y Contaduría) en datos.gov.co. Eficacia: DNP, SisPT. Contratación: SECOP Integrado, contratos firmados por la alcaldía en el año en curso. SECOP no separa bien algunas ciudades y trae valores mal digitados; la app los marca cuando no cuadran con el presupuesto.</div>
+<div class="note">Presupuesto y ejecución: CUIPO (Contraloría y Contaduría) en datos.gov.co. Eficacia: DNP, SisPT. Contratación: SECOP Integrado, contratos firmados por la alcaldía en el año en curso. Personas vinculadas y organigrama: Función Pública, SIGEP II (solo planta registrada; los contratistas se cuentan en SECOP). SECOP no separa bien algunas ciudades y trae valores mal digitados; la app los marca cuando no cuadran con el presupuesto.</div>
 </section>
 
 <section id="plan">
@@ -341,6 +374,18 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 <p class="small">Solo para vínculos reales con GovData. Los certificados de entidades públicas los expide cada entidad.</p>
 </section>
 
+<section id="premium">
+<div class="band" style="margin-bottom:20px"><div style="max-width:1240px;margin:0 auto">
+<span class="eyebrow">GovData Premium</span>
+<h2 id="prh" style="color:#fff">Panel de la alcaldía</h2>
+<p class="small" id="prsub" style="color:#cfe6ff"></p>
+<div class="grid" id="prk" style="margin-top:14px"></div>
+<div class="row" style="margin-top:14px"><button class="oro" id="prdl">Descargar todo (Excel)</button><button class="ghost" id="prpdf">Imprimir o guardar PDF</button><button class="ghost" id="prinst" hidden>Instalar la app en este celular</button><button class="ghost" id="prsal">Cerrar sesión</button></div>
+</div></div>
+<div id="prbody"></div>
+</section>
+<dialog class="prem" id="pdlg"><div class="hd"><b style="font-family:Manrope,Inter,system-ui,sans-serif;font-size:20px">★ GovData Premium</b><div class="small" style="color:#cfe6ff" id="pdmun"></div></div><div class="bd" id="pdbd"></div></dialog>
+
 <section id="fuentes">
 <div class="shead"><span class="eyebrow">Metodología</span>
 <h2>Fuentes oficiales y método</h2>
@@ -410,7 +455,25 @@ const showM=()=>{if(!MU.length)return;const q=nrm($('#ms').value);const r=MU.fin
  $('#psel').innerHTML=`<h3>${esc(r.m)} (${esc(r.dep)})</h3><p class="mut" style="margin:0">${r.pd?'Plan: '+esc(r.pd)+'. ':''}Eficacia 2025: <b>${r.ef!=null?nf(r.ef)+' de 100':'sin reporte'}</b>${r.rk?', puesto '+r.rk+' de '+MUn.toLocaleString('es-CO'):''}. Mediana de ${esc(r.dep)}: ${dm!=null?nf(dm):'—'}.</p><p class="small">Cambia el municipio en "¿Cómo va mi municipio?".</p>`;
  $('#vmun').textContent='Municipio seleccionado: '+r.m+' ('+r.dep+'). Las comparaciones entre sectores usan su presupuesto; la ejecución por sector está disponible para Villavicencio.';
  $('#mtop').innerHTML='Consulta en vivo los 10 contratos de mayor valor de la alcaldía de '+esc(r.m)+' este año y los contratistas con más plata.';
+ tableros(r);
  try{localStorage.setItem('gd-mun',key(r))}catch(e){}if(window.Consola)Consola.consulta(key(r));
+};
+// Tableros: ejecución, tipos de contrato, personas vinculadas y organigrama
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+let ORG=null;
+const tableros=r=>{
+ const e=r.ex;$('#mejes').textContent='CUIPO, ejecución de gastos de la vigencia'+(COR.ejecucion?' con corte al '+fdate(COR.ejecucion):'');
+ $('#meje').innerHTML=e&&r.pf?`<div class="grid" style="grid-template-columns:repeat(3,1fr)">${[["Comprometido",pct(e[0],r.pf)+'%',mm(e[0])],["Obligado",pct(e[1],r.pf)+'%',mm(e[1])],["Pagado",pct(e[2],r.pf)+'%',mm(e[2])]].map(card).join('')}</div>`+bars([["Presupuesto definitivo",r.pf],["Comprometido",e[0]],["Obligado",e[1]],["Pagado",e[2]]],r.pf,mm)+`<p class="small">Porcentajes sobre el presupuesto definitivo de ${mm(r.pf)}. Comprometido: contratos y obligaciones firmadas; pagado: giros hechos.</p>`:'<p class="mut">Sin reporte de ejecución en CUIPO para este corte.</p>';
+ const t=r.t||[],tv=t.reduce((a,x)=>a+x[2],0),tn=t.reduce((a,x)=>a+x[1],0);
+ $('#mtips').textContent=`SECOP Integrado, contratos firmados en ${YR} por la alcaldía`;
+ $('#mtip').innerHTML=t.length?bars(t.slice(0,8).map(x=>[x[0]+' ('+x[1].toLocaleString('es-CO')+')',x[2]]),t[0][2],mm)+`<p class="small">${tn.toLocaleString('es-CO')} contratos por ${mm(tv)}. Entre paréntesis, el número de contratos de cada tipo.</p>`:'<p class="mut">Sin contratos con tipo registrado este año.</p>';
+ const pl=r.pl,ps=t.find(x=>/prestaci/i.test(x[0]));
+ $('#mtals').textContent='Planta: Función Pública, SIGEP II'+(COR.sigep?' ('+fdate(COR.sigep.replace('-',''))+')':'')+' · Contratistas: SECOP '+YR;
+ $('#mtal').innerHTML=pl?`<div class="grid" style="grid-template-columns:repeat(2,1fr)">${[["Servidores de planta",pl[0].toLocaleString('es-CO'),'salario promedio: $'+pl[3].toLocaleString('es-CO')],["Contratos de prestación de servicios",ps?ps[1].toLocaleString('es-CO'):'—',ps?'en '+YR+' por '+mm(ps[2]):'sin registro en SECOP']].map(card).join('')}</div>
+ <p class="small" style="margin:12px 0 0">Mujeres ${pl[2]} · Hombres ${pl[1]}</p><div class="split"><span style="width:${pct(pl[2],pl[0])}%;background:#d9a21b"></span><span style="width:${pct(pl[1],pl[0])}%;background:var(--blue)"></span></div>
+ ${r.ed?bars(['Primaria','Secundaria','Técnica o tecnológica','Profesional','Especialización','Maestría','Doctorado'].map((k,i)=>[k,r.ed[i]]).filter(x=>x[1]),Math.max(...r.ed),v=>v+' personas'):''}`:'<p class="mut">La alcaldía no tiene planta registrada en SIGEP II para este corte.</p>';
+ const pinta=()=>{const o=ORG&&ORG.org[r.d];$('#morg').innerHTML=o&&o.length?`<div class="org"><div class="top">Alcaldía de ${esc(r.m)}<br><span style="font-weight:400;font-size:13px">Despacho del alcalde</span></div><div class="tronco"></div><div class="hijos">${o.map(d=>`<div class="dep"><b>${esc(d[0].charAt(0)+d[0].slice(1).toLowerCase())}</b>${d[1]} ${d[1]==1?'servidor':'servidores'}<br>${Object.entries(d[2]).map(([k,v])=>`<span class="chip">${esc(k)} ${v}</span>`).join('')}</div>`).join('')}</div></div><p class="small">Reconstruido con las dependencias donde SIGEP II registra servidores de planta. Puede no mostrar oficinas sin personal registrado.</p>`:'<p class="mut">Sin dependencias registradas en SIGEP II para esta alcaldía.</p>'};
+ if(ORG)pinta();else fetch('organigramas.json').then(x=>x.json()).then(d=>{ORG=d;if(CUR===r)pinta()}).catch(()=>{$('#morg').innerHTML='<p class="mut">No se pudo cargar el organigrama.</p>'});
 };
 let MUn=0;
 $('#ms').addEventListener('change',showM);$('#ms').addEventListener('input',()=>{if(MU.some(x=>key(x)===$('#ms').value))showM()});
@@ -556,6 +619,96 @@ const buscar=async()=>{const q=$('#cq').value.trim();if(!q)return;
   radar([...m.values()],names.length===1?names[0]:q+(names.length>1?` (${names.length} nombres coinciden: ${names.slice(0,4).join('; ')}${names.length>4?'…':''})`:''),a.length-m.size);if(a.length>=2000)$('#cres').insertAdjacentHTML('afterbegin','<div class="note">Hay más de 2.000 registros; se muestran los primeros. Busca por cédula o NIT para un resultado exacto.</div>')}
  catch(e){$('#cres').innerHTML='<div class="card"><p>La búsqueda en vivo no está disponible en esta vista. Funciona en la app publicada en tu dominio.</p></div>'}};
 $('#cgo').onclick=buscar;$('#cq').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});$('#cdemo').onclick=()=>radar(CTD,'Contratista de ejemplo',5);
+
+// ===== GovData Premium: acceso con código (Supabase, el mismo ingreso de la app del equipo) =====
+const PREMIUM={url:'https://xskmalugkcqkwkabzdxz.supabase.co',key:'sb_publishable_X60_gdEOM68rRwazKWd6fg_xSpPLcqX',clientes:{'25797':'Tena'}};
+let SB=null,PQ=null,pcorreo='';
+const cargaSB=()=>(SB?Promise.resolve(SB):new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>SB=supabase.createClient(PREMIUM.url,PREMIUM.key)));
+const pdlg=$('#pdlg'),pbd=$('#pdbd');
+const pmsg=(t,mal)=>`<p class="small" style="color:${mal?'var(--warn)':'var(--mut)'}">${esc(t)}</p>`;
+const INCLUYE=['Ejecución del presupuesto por programa y fuente de financiación','Todos los contratos de los últimos tres años, con contratista, tipo, plazo y enlace a SECOP','Metas del plan de desarrollo indicador por indicador (DNP SisPT)','Talento humano y organigrama','Descarga en Excel y PDF, e instalación como app en el celular'];
+const abrirPrem=async()=>{
+ const r=CUR;$('#pdmun').textContent=r?`Alcaldía de ${r.m} (${r.dep})`:'';
+ const wa=`https://wa.me/573204364411?text=${encodeURIComponent('Hola GovData, quiero el plan premium para la Alcaldía de '+(r?r.m+' ('+r.dep+')':'mi municipio'))}`;
+ if(!r||!PREMIUM.clientes[r.d]){
+  pbd.innerHTML=`<p style="margin-top:0">El plan premium le da al alcalde y a su equipo el panel completo de su alcaldía:</p><ul>${INCLUYE.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mut">${r?esc(r.m)+' todavía no tiene el plan activo.':''} Cada alcaldía solo puede ver y descargar su propia información.</p><div class="row"><a class="btn oro" href="${wa}" target="_blank" rel="noopener">Solicitar el plan premium</a><button class="ghost" id="pcer">Cerrar</button></div>`;
+  $('#pcer').onclick=()=>pdlg.close();pdlg.showModal();return}
+ pbd.innerHTML=pmsg('Conectando…');pdlg.showModal();
+ try{await cargaSB()}catch(e){pbd.innerHTML=pmsg('El acceso premium funciona en la app publicada de GovData. En esta vista previa no se puede conectar.',1)+'<button class="ghost" id="pcer">Cerrar</button>';$('#pcer').onclick=()=>pdlg.close();return}
+ const {data:{session}}=await SB.auth.getSession();
+ if(session)return entrarPrem();
+ pbd.innerHTML=`<p style="margin-top:0">Ingresa con el correo que la alcaldía autorizó. Te enviaremos un código de 6 dígitos.</p><label for="pmail">Correo autorizado</label><input id="pmail" type="email" autocomplete="email" placeholder="nombre@tena-cundinamarca.gov.co"><div class="row" style="margin-top:12px"><button class="oro" id="penv">Enviarme el código</button><button class="ghost" id="pcer">Cancelar</button></div><div id="pest"></div>`;
+ $('#pcer').onclick=()=>pdlg.close();
+ $('#penv').onclick=async()=>{pcorreo=$('#pmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(pcorreo)){$('#pest').innerHTML=pmsg('Escribe un correo válido.',1);return}
+  $('#pest').innerHTML=pmsg('Enviando…');const {error}=await SB.auth.signInWithOtp({email:pcorreo,options:{emailRedirectTo:location.origin+location.pathname+'#premium'}});
+  if(error){$('#pest').innerHTML=pmsg('No se pudo enviar el código: '+error.message,1);return}
+  pbd.innerHTML=`<p style="margin-top:0">Te enviamos un código a <b>${esc(pcorreo)}</b>. Escríbelo aquí:</p><label for="pcod">Código de acceso</label><input id="pcod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" style="font-size:24px;letter-spacing:.3em;text-align:center"><div class="row" style="margin-top:12px"><button class="oro" id="pver">Entrar al panel</button><button class="ghost" id="pcer">Cancelar</button></div><div id="pest"></div>`;
+  $('#pcer').onclick=()=>pdlg.close();$('#pcod').focus();
+  $('#pver').onclick=async()=>{$('#pest').innerHTML=pmsg('Verificando…');const {error}=await SB.auth.verifyOtp({email:pcorreo,token:$('#pcod').value.trim(),type:'email'});
+   if(error){$('#pest').innerHTML=pmsg('El código no es válido o ya venció. Pide uno nuevo.',1);return}entrarPrem()}};
+};
+const entrarPrem=async()=>{
+ pbd.innerHTML=pmsg('Abriendo el panel de tu alcaldía…');
+ const {data:mi,error:e1}=await SB.rpc('vincular_cuenta');
+ if(e1||!mi){await SB.auth.signOut();pbd.innerHTML=pmsg('Este correo no está autorizado por ninguna alcaldía cliente. Pide al administrador de tu alcaldía que te invite.',1)+'<button class="ghost" id="pcer">Cerrar</button>';$('#pcer').onclick=()=>pdlg.close();return}
+ const {data,error}=await SB.from('paquetes_premium').select('datos,actualizado').maybeSingle();
+ if(error||!data){pbd.innerHTML=pmsg('Tu alcaldía aún no tiene el paquete premium cargado. Escríbenos y lo activamos.',1)+'<button class="ghost" id="pcer">Cerrar</button>';$('#pcer').onclick=()=>pdlg.close();return}
+ PQ=data.datos;PQ._act=data.actualizado;pdlg.close();pintaPrem(PQ);location.hash='#premium';
+};
+const tabla=(cab,filas,num=[])=>`<div class="scroll"><table class="dat stack"><thead><tr>${cab.map((c,i)=>`<th${num.includes(i)?' class="n"':''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(f=>`<tr>${f.map((v,i)=>`<td${num.includes(i)?' class="n"':''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const pesos=v=>mm((+v||0)/1e6);
+const pintaPrem=P=>{
+ const b=P.presupuesto,c=P.contratos||[],Y=String(new Date().getFullYear()),cy=c.filter(x=>x.fecha.startsWith(Y)),r=P.resumen||{},t=P.talento||{};
+ $('#prh').textContent='Panel premium · Alcaldía de '+P.municipio;
+ $('#prsub').textContent=`${P.departamento} · actualizado el ${fdate((P.generado||'').replace(/-/g,''))} · presupuesto CUIPO ${fdate(b.periodo)} · plan DNP SisPT corte ${fdate(P.plan.corte_seguimiento)}`;
+ $('#prk').innerHTML=[["Presupuesto definitivo",pesos(b.definitiva),'aprobado: '+pesos(b.inicial)],["Comprometido",pct(b.compromisos,b.definitiva)+'%',pesos(b.compromisos)],["Pagado",pct(b.pagos,b.definitiva)+'%',pesos(b.pagos)],["Contratos "+Y,cy.length.toLocaleString('es-CO'),pesos(cy.reduce((a,x)=>a+x.valor,0))],["Eficacia del plan",r.ef!=null?nf(r.ef):'—',r.rk?'puesto '+r.rk+' nacional':''],["Servidores de planta",t.pl??'—','SIGEP II '+(t.corte||'')]].map(card).join('');
+ const prog=[...b.programas].sort((x,y)=>y.definitiva-x.definitiva).map(x=>[esc(x.programa.charAt(0).toUpperCase()+x.programa.slice(1)),pesos(x.definitiva),pesos(x.compromisos),`<span class="tag ${pct(x.compromisos,x.definitiva)<40?'r':pct(x.compromisos,x.definitiva)<75?'y':'g'}">${pct(x.compromisos,x.definitiva)}%</span>`,pesos(x.pagos)]);
+ const secs=[...new Set(P.plan.indicadores.map(x=>x.nombreSector))].sort();
+ const tipos=[...new Set(c.map(x=>x.tipo))].sort(),anios=[...new Set(c.map(x=>x.fecha.slice(0,4)))].sort().reverse();
+ $('#prbody').innerHTML=`
+ <div class="card"><h3>Ejecución por programa de inversión</h3><p class="small">CUIPO, corte ${fdate(b.periodo)}. Semáforo: rojo menos de 40% comprometido, amarillo menos de 75%.</p><div id="pprog"></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:16px">
+ <div class="card"><h3>Fuentes de financiación</h3><p class="small">Compromisos por fuente</p>${bars(b.fuentes.slice(0,8).map(x=>[x[0].charAt(0)+x[0].slice(1).toLowerCase(),x[1]/1e6]),b.fuentes[0]?b.fuentes[0][1]/1e6:1,mm)}</div>
+ <div class="card"><h3>Plan de desarrollo por sector</h3><p class="small">${esc(P.plan.nombre)} · eficacia DNP corte ${fdate(P.plan.corte_eficacia)}</p>${(()=>{const v=Math.max(1,Math.min(4,+String(P.plan.corte_eficacia).slice(0,4)-2023)),a=2023+v;return tabla(['Sector','Productos','Programado '+a,'Comprometido '+a,'% del programado'],P.plan.sectores.map(s=>[esc(s.nombreSector),s.cantidadProductos,pesos(s['totalProgramadoVigencia'+v]),pesos(s['compromisosVigencia'+v]),s['compromisoPorcentajeVigencia'+v]!=null?nf(s['compromisoPorcentajeVigencia'+v])+'%':'—']),[1,2,3,4])})()}</div></div>
+ <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Metas del plan, indicador por indicador</h3><select id="pisec" style="max-width:320px"><option value="">Todos los sectores (${P.plan.indicadores.length})</option>${secs.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div id="pind" style="margin-top:10px"></div></div>
+ <div class="card" style="margin-top:16px"><h3>Contratos de la alcaldía</h3><p class="small">${esc(P.fuentes.contratos)}</p>
+ <div class="row"><div style="flex:1 1 220px"><label for="pcq">Buscar objeto o contratista</label><input id="pcq" autocomplete="off"></div><div><label for="pca">Año</label><select id="pca"><option value="">Todos</option>${anios.map(a=>`<option>${a}</option>`).join('')}</select></div><div><label for="pct">Tipo</label><select id="pct"><option value="">Todos</option>${tipos.map(a=>`<option>${esc(a)}</option>`).join('')}</select></div></div>
+ <div id="pcres" style="margin-top:12px"></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:16px">
+ <div class="card"><h3>Talento humano</h3><div id="ptal"></div></div><div class="card"><h3>Organigrama</h3><div id="porg"></div></div></div>
+ <p class="small">Información pública oficial reunida y depurada por GovData para uso de la administración. Fuentes: ${esc(Object.values(P.fuentes).join(' · '))}.</p>`;
+ let piN=15,pcN=20;const mas=(n,tot,id)=>tot>n?`<button class="ghost" id="${id}" style="margin-top:10px">Ver ${Math.min(tot-n,50)} más (de ${tot})</button>`:'';
+ const pi=()=>{const s=$('#pisec').value,l0=P.plan.indicadores.filter(x=>!s||x.nombreSector===s),l=l0.slice(0,piN);$('#pind').innerHTML=tabla(['Sector','Indicador','Meta 2026','Ejecutado','Avance'],l.map(x=>[esc(x.nombreSector),esc(x.nombreIndicadorProducto)+`<br><span class="small">${esc(x.nombreProducto)}</span>`,x.metaProgramada??'—',x.metaEjecutada??'—',x.avanceFisico!=null?`<span class="tag ${x.avanceFisico<40?'r':x.avanceFisico<75?'y':'g'}">${nf(x.avanceFisico)}%</span>`:'<span class="small">sin reporte</span>']),[2,3,4])+mas(piN,l0.length,'pimas');const b2=$('#pimas');if(b2)b2.onclick=()=>{piN+=50;pi()}};
+ $('#pisec').onchange=()=>{piN=15;pi()};pi();
+ let ppN=10;const pp=()=>{$('#pprog').innerHTML=tabla(['Programa','Presupuesto','Comprometido','%','Pagado'],prog.slice(0,ppN),[1,2,3,4])+(prog.length>ppN?`<button class="ghost" id="ppm" style="margin-top:10px">Ver los ${prog.length} programas</button>`:'');const m=$('#ppm');if(m)m.onclick=()=>{ppN=prog.length;pp()}};pp();
+ const pc=()=>{const q=nrm($('#pcq').value),a=$('#pca').value,ti=$('#pct').value;const l=c.filter(x=>(!a||x.fecha.startsWith(a))&&(!ti||x.tipo===ti)&&(!q||nrm((x.objeto||'')+' '+(x.contratista||'')).includes(q)));
+  const tot=l.reduce((s,x)=>s+x.valor,0),byC={};l.forEach(x=>{const k=x.contratista||'Sin contratista';byC[k]=(byC[k]||0)+x.valor});const top=Object.entries(byC).sort((x,y)=>y[1]-x[1]).slice(0,8);
+  $('#pcres').innerHTML=`<p><b>${l.length.toLocaleString('es-CO')}</b> contratos por <b>${pesos(tot)}</b></p>${top.length?'<h3 style="font-size:16px">Contratistas con mayor valor</h3>'+bars(top.map(x=>[x[0],x[1]/1e6]),top[0][1]/1e6||1,mm):''}${tabla(['Firma','Tipo','Objeto','Contratista','Valor','SECOP'],l.slice(0,pcN).map(x=>[x.fecha,esc(x.tipo||''),esc((x.objeto||'').slice(0,160)),esc(x.contratista||''),pesos(x.valor),x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">ver</a>`:'']),[4])}${mas(pcN,l.length,'pcmas')}`;const b3=$('#pcmas');if(b3)b3.onclick=()=>{pcN+=50;pc()}};
+ ['pcq','pca','pct'].forEach(i=>$('#'+i).addEventListener('input',()=>{pcN=20;pc()}));pc();
+ $('#ptal').innerHTML=t.pl?`<div class="grid" style="grid-template-columns:repeat(2,1fr)">${[["Servidores de planta",t.pl,'mujeres '+t.m+' · hombres '+t.h],["Salario promedio",'$'+(t.sal||0).toLocaleString('es-CO'),'mensual, SIGEP II']].map(card).join('')}</div>${bars(Object.entries(t.edu||{}).filter(x=>x[1]),Math.max(...Object.values(t.edu||{0:1})),v=>v+' personas')}`:'<p class="mut">Sin planta registrada en SIGEP II.</p>';
+ const og=Object.entries(t.org||{}).map(([k,v])=>[k,Object.values(v).reduce((a,b)=>a+b,0),v]).sort((a,b)=>b[1]-a[1]);
+ $('#porg').innerHTML=og.length?`<div class="org"><div class="top">Alcaldía de ${esc(P.municipio)}</div><div class="tronco"></div><div class="hijos">${og.map(d=>`<div class="dep"><b>${esc(d[0].charAt(0)+d[0].slice(1).toLowerCase())}</b>${d[1]} servidores<br>${Object.entries(d[2]).map(([k,v])=>`<span class="chip">${esc(k)} ${v}</span>`).join('')}</div>`).join('')}</div></div>`:'<p class="mut">Sin dependencias registradas.</p>';
+ $('#prinst').hidden=!(typeof pide!=='undefined'&&pide);
+};
+// Excel (XML Spreadsheet 2003: abre en Excel, LibreOffice y Google Sheets) con una hoja por tema
+const xlsx=P=>{const x=s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+ const hoja=(n,cab,f)=>`<Worksheet ss:Name="${x(n)}"><Table><Row>${cab.map(c=>`<Cell ss:StyleID="h"><Data ss:Type="String">${x(c)}</Data></Cell>`).join('')}</Row>${f.map(r=>`<Row>${r.map(v=>typeof v==='number'?`<Cell><Data ss:Type="Number">${v}</Data></Cell>`:`<Cell><Data ss:Type="String">${x(v)}</Data></Cell>`).join('')}</Row>`).join('')}</Table></Worksheet>`;
+ const b=P.presupuesto,t=P.talento||{};
+ return `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Font ss:Bold="1"/><Interior ss:Color="#F2C04A" ss:Pattern="Solid"/></Style></Styles>`+
+ hoja('Resumen',['Concepto','Valor'],[['Alcaldía',P.municipio+' ('+P.departamento+')'],['Generado',P.generado],['Presupuesto inicial',b.inicial],['Presupuesto definitivo',b.definitiva],['Funcionamiento',b.funcionamiento],['Servicio de la deuda',b.deuda],['Inversión',b.inversion],['Compromisos',b.compromisos],['Obligaciones',b.obligaciones],['Pagos',b.pagos],['Servidores de planta',t.pl||0],['Contratos (3 años)',P.contratos.length]].concat(Object.entries(P.fuentes).map(([k,v])=>['Fuente '+k,v])))+
+ hoja('Programas',['Código MGA','Programa','Apropiación inicial','Apropiación definitiva','Compromisos','Pagos'],b.programas.map(p=>[p.codigo,p.programa,p.inicial,p.definitiva,p.compromisos,p.pagos]))+
+ hoja('Ejecución por cuenta',['Cuenta','Nombre','Compromisos','Obligaciones','Pagos'],Object.entries(b.ejecucion_por_cuenta).map(([k,v])=>[k,v.nombre||'',v.compromisos,v.obligaciones,v.pagos]))+
+ hoja('Fuentes',['Fuente de financiación','Compromisos'],b.fuentes)+
+ hoja('Plan sectores',['Sector','Productos','Programado 2024','Comprometido 2024','Programado 2025','Comprometido 2025','Programado 2026','Comprometido 2026'],P.plan.sectores.map(s=>[s.nombreSector,s.cantidadProductos,s.totalProgramadoVigencia1||0,s.compromisosVigencia1||0,s.totalProgramadoVigencia2||0,s.compromisosVigencia2||0,s.totalProgramadoVigencia3||0,s.compromisosVigencia3||0]))+
+ hoja('Plan indicadores',['Vigencia','Sector','Programa','Producto','Indicador','Unidad','Meta cuatrienio','Meta programada','Meta ejecutada','Avance %','BPIN'],P.plan.indicadores.map(i=>[i.vigencia,i.nombreSector,i.nombrePrograma,i.nombreProducto,i.nombreIndicadorProducto,i.unidadMedida,i.metaCuatrenio??'',i.metaProgramada??'',i.metaEjecutada??'',i.avanceFisico??'',i.bpinConsolidado||'']))+
+ hoja('Contratos',['Firma','Inicio','Fin','Tipo','Modalidad','Estado','Objeto','Contratista','Valor','Enlace SECOP'],P.contratos.map(c=>[c.fecha,c.inicio,c.fin,c.tipo||'',c.modalidad||'',c.estado||'',c.objeto||'',c.contratista||'',c.valor,c.url||'']))+
+ hoja('Talento humano',['Dependencia','Nivel','Servidores'],Object.entries(t.org||{}).flatMap(([d,v])=>Object.entries(v).map(([n,k])=>[d,n,k])))+'</Workbook>'};
+$('#prdl').onclick=()=>{if(!PQ)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xlsx(PQ)],{type:'application/vnd.ms-excel'}));a.download=`GovData_${PQ.municipio}_${PQ.generado}.xls`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$('#prpdf').onclick=()=>{document.body.classList.add('pp');print();setTimeout(()=>document.body.classList.remove('pp'),500)};
+$('#prinst').onclick=()=>$('#instalar').click();
+$('#prsal').onclick=async()=>{if(SB)await SB.auth.signOut();PQ=null;$('#prbody').innerHTML='';$('#prk').innerHTML='';location.hash='#municipio'};
+$('#mprem').onclick=abrirPrem;$('#mprem2').onclick=abrirPrem;
+$('#prbody').innerHTML='<div class="card"><p>Para ver el panel premium, elige tu municipio en "¿Cómo va mi municipio?" y toca <b>★ Instalar premium</b>.</p></div>';
 
 // Rutas
 const go=()=>{const h=(location.hash||'#inicio').slice(1);const sec=document.getElementById(h)?.closest('section')||$('#inicio');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s===sec));document.querySelectorAll('nav a:not(.brand)').forEach(a=>a.classList.toggle('on',a.hash==='#'+sec.id));if(h!==sec.id)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0)};

@@ -26,6 +26,10 @@ jobs:
       - name: Presupuesto CUIPO y eficacia DNP
         working-directory: data
         run: python3 ../etl/actualizar_datos.py "${{ inputs.corte_eficacia || vars.CORTE_EFICACIA || '202512' }}" "${{ inputs.periodo_cuipo || vars.PERIODO_CUIPO || '20260901' }}"
+      - name: Ejecución CUIPO y talento humano SIGEP
+        run: |
+          python3 etl/ejecucion_municipios.py "${{ inputs.periodo_cuipo || vars.PERIODO_CUIPO || '20260901' }}"
+          python3 etl/talento_municipios.py
       - name: Construir municipios.json
         run: python3 etl/construir_municipios.py && python3 etl/seo.py
         env:
