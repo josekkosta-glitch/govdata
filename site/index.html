@@ -623,7 +623,7 @@ $('#cgo').onclick=buscar;$('#cq').addEventListener('keydown',e=>{if(e.key==='Ent
 // ===== GovData Premium: acceso con código (Supabase, el mismo ingreso de la app del equipo) =====
 const PREMIUM={url:'https://xskmalugkcqkwkabzdxz.supabase.co',key:'sb_publishable_X60_gdEOM68rRwazKWd6fg_xSpPLcqX',clientes:{'25797':'Tena'}};
 let SB=null,PQ=null,pcorreo='';
-const cargaSB=()=>(SB?Promise.resolve(SB):new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>SB=supabase.createClient(PREMIUM.url,PREMIUM.key)));
+const cargaSB=()=>(SB?Promise.resolve(SB):new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';s.integrity='sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ';s.crossOrigin='anonymous';s.referrerPolicy='no-referrer';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>SB=supabase.createClient(PREMIUM.url,PREMIUM.key)));
 const pdlg=$('#pdlg'),pbd=$('#pdbd');
 const pmsg=(t,mal)=>`<p class="small" style="color:${mal?'var(--warn)':'var(--mut)'}">${esc(t)}</p>`;
 const INCLUYE=['Ejecución del presupuesto por programa y fuente de financiación','Todos los contratos de los últimos tres años, con contratista, tipo, plazo y enlace a SECOP','Metas del plan de desarrollo indicador por indicador (DNP SisPT)','Talento humano y organigrama','Descarga en Excel y PDF, e instalación como app en el celular'];
