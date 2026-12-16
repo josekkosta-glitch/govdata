@@ -143,7 +143,7 @@ def main():
         {"@type": "WebSite", "name": "GovData", "url": BASE + "/", "inLanguage": "es-CO", "publisher": {"@id": BASE + "/#org"}}]}
     bloque = (f'<!--seo--><link rel="canonical" href="{BASE}/"><meta property="og:url" content="{BASE}/"><meta property="og:image" content="{BASE}/icon-512.png">'
               f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><!--/seo-->')
-    h = re.sub(r"<!--seo-->.*?<!--/seo-->", "", h, flags=re.S)
+    h = re.sub(r"\n*<!--seo-->.*?<!--/seo-->\n*", "\n", h, flags=re.S)
     h = re.sub(r'<meta property="og:image" content="[^"]*">', "", h)
     h = h.replace("</head>", bloque + "\n</head>", 1)
     ix.write_text(h, encoding="utf-8")
