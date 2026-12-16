@@ -146,7 +146,7 @@ table.dat td,table.dat th{font-size:14px}
 </head>
 <body>
 <nav id="nav"><a href="#inicio" class="brand" aria-label="GovData, inicio"><img src="marca/govdata-dorado.svg" alt="GovData" height="34" style="height:34px;width:auto;border-radius:0"></a>
-<a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#municipio">¿Cómo va mi municipio?</a><a href="#plan">Plan de desarrollo</a><a href="#contratistas">Radar de contratistas</a><a href="#verdad">Datos vs. noticias</a><a href="#whatsapp">Bot WhatsApp</a><a href="#politicas">Políticas públicas</a><a href="https://claude.ai/artifact/GqsCxpx4aDavB7aNcyYRX2" target="_blank" rel="noopener">Visor de políticas ↗</a><a href="#certificados">Certificados</a><a href="#fuentes">Fuentes</a>
+<a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#municipio">¿Cómo va mi municipio?</a><a href="#plan">Plan de desarrollo</a><a href="#contratistas">Radar de contratistas</a><a href="#verdad">Datos vs. noticias</a><a href="#whatsapp">Bot WhatsApp</a><a href="#politicas">Políticas públicas</a><a href="https://claude.ai/artifact/GqsCxpx4aDavB7aNcyYRX2" target="_blank" rel="noopener">Visor de políticas ↗</a><a href="#certificados">Certificados</a><a href="#fuentes">Fuentes</a><a href="#ingresar" id="ingnav">★ Ingresar</a>
 </nav>
 <main>
 
@@ -158,7 +158,7 @@ table.dat td,table.dat th{font-size:14px}
 <p class="lema">Maneja tu alcaldía desde el celular</p>
 <p style="font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(20px,2.8vw,24px);margin:.2em 0 .5em">Innovamos la administración pública.</p>
 <p class="mut" style="font-size:18px;max-width:60ch">Llevamos la gestión municipal a la era digital: plan de desarrollo, presupuesto, contratos y equipo de gobierno en un solo lugar, con datos oficiales actualizados cada día, para que los alcaldes decidan rápido y con información confiable.</p>
-<div class="row" style="margin-top:18px"><a class="btn" href="#municipio">Ver mi municipio</a><a href="#historia" class="btn ghost">Nuestra historia</a><a href="https://wa.me/573204364411?text=Hola%20GovData%2C%20quiero%20informaci%C3%B3n" class="btn ghost" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><button class="btn ghost" id="instalar" hidden>Instalar la app</button></div>
+<div class="row" style="margin-top:18px"><button class="btn oro" id="ingresar" type="button">★ Ingresar alcaldías</button><a class="btn" href="#municipio">Ver mi municipio</a><a href="#historia" class="btn ghost">Nuestra historia</a><a href="https://wa.me/573204364411?text=Hola%20GovData%2C%20quiero%20informaci%C3%B3n" class="btn ghost" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><button class="btn ghost" id="instalar" hidden>Instalar la app</button></div>
 <p class="small" id="ioshint" hidden style="margin-top:10px">En iPhone: toca Compartir y luego "Agregar a pantalla de inicio".</p>
 </div>
 <div class="heroart"><img src="alcalde.svg" alt="Alcalde municipal revisando su alcaldía en el celular" width="420" height="440">
@@ -715,6 +715,8 @@ $('#prdl').onclick=()=>{if(!PQ)return;const a=document.createElement('a');a.href
 $('#prpdf').onclick=()=>{document.body.classList.add('pp');print();setTimeout(()=>document.body.classList.remove('pp'),500)};
 $('#prinst').onclick=()=>$('#instalar').click();
 $('#prsal').onclick=async()=>{if(SB)await SB.auth.signOut();PQ=null;$('#prbody').innerHTML='';$('#prk').innerHTML='';location.hash='#municipio'};
+const abrirIngreso=e=>{if(e)e.preventDefault();$('#pdmun').textContent='Ingreso para alcaldías';pbd.innerHTML='<p style="margin-top:0">Usuario: el nombre de su municipio. Contraseña: la que le entregó GovData.</p>'+formM().replace('<b>¿Ya tiene usuario de GovData?</b>','')+'<div class="row" style="margin-top:10px"><button class="ghost" id="pcer" type="button">Cerrar</button></div>';$('#pmf').style.borderTop='0';$('#pmf').style.marginTop='0';$('#pcer').onclick=()=>pdlg.close();bindM();pdlg.showModal();$('#pmu').focus()};
+$('#ingresar').onclick=abrirIngreso;$('#ingnav').onclick=abrirIngreso;
 $('#mprem').onclick=abrirPrem;$('#mprem2').onclick=abrirPrem;
 $('#prbody').innerHTML='<div class="card"><p>Para ver el panel premium, elige tu municipio en "¿Cómo va mi municipio?" y toca <b>★ Instalar premium</b>.</p></div>';
 
