@@ -63,7 +63,7 @@ def pagina(titulo, desc, url, cuerpo, ld, h1, sub):
 <meta property="og:image" content="{BASE}/icon-512.png"><meta property="og:type" content="article"><meta property="og:site_name" content="GovData"><meta property="og:locale" content="es_CO">
 <meta name="theme-color" content="#0a3a6b"><link rel="icon" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><link rel="stylesheet" href="/municipio.css"></head>
-<body><header><div class="in"><a class="brand" href="/"><img src="/govdata-logo.svg" alt="" width="30" height="30"><span>Gov<i>Data</i></span></a>
+<body><header><div class="in"><a class="brand" href="/"><img src="/marca/govdata-dorado.svg" alt="GovData" height="34" style="height:34px;width:auto"></a>
 <h1>{e(h1)}</h1><p>{e(sub)}</p></div></header><main>{cuerpo}</main>
 <footer><div style="max-width:900px;margin:0 auto">GovData · Datos públicos de los municipios de Colombia · <a href="/municipios/">Todos los municipios</a> · <a href="/#nosotros">Quiénes somos</a></div></footer>
 </body></html>"""
