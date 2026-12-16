@@ -461,7 +461,7 @@ const tableros=r=>{
  $('#mtip').innerHTML=t.length?bars(t.slice(0,8).map(x=>[x[0]+' ('+x[1].toLocaleString('es-CO')+')',x[2]]),t[0][2],mm)+`<p class="small">${tn.toLocaleString('es-CO')} contratos por ${mm(tv)}. Entre paréntesis, el número de contratos de cada tipo.</p>`:'<p class="mut">Sin contratos con tipo registrado este año.</p>';
  const pl=r.pl,ps=t.find(x=>/prestaci/i.test(x[0]));
  $('#mtals').textContent='Planta: Función Pública, SIGEP II'+(COR.sigep?' ('+fdate(COR.sigep.replace('-',''))+')':'')+' · Contratistas: SECOP '+YR;
- $('#mtal').innerHTML=pl?`<div class="grid" style="grid-template-columns:repeat(2,1fr)">${[["Servidores de planta",pl[0].toLocaleString('es-CO'),'salario promedio: $'+pl[3].toLocaleString('es-CO')],["Contratos de prestación de servicios",ps?ps[1].toLocaleString('es-CO'):'—',ps?'en '+YR+' por '+mm(ps[2]):'sin registro en SECOP']].map(card).join('')}</div>
+ $('#mtal').innerHTML=pl?`<div class="grid" style="grid-template-columns:repeat(2,1fr)">${[["Servidores de planta",(+pl[0]).toLocaleString('es-CO'),'salario promedio: $'+pl[3].toLocaleString('es-CO')],["Contratos de prestación de servicios",ps?ps[1].toLocaleString('es-CO'):'—',ps?'en '+YR+' por '+mm(ps[2]):'sin registro en SECOP']].map(card).join('')}</div>
  <p class="small" style="margin:12px 0 0">Mujeres ${pl[2]} · Hombres ${pl[1]}</p><div class="split"><span style="width:${pct(pl[2],pl[0])}%;background:#d9a21b"></span><span style="width:${pct(pl[1],pl[0])}%;background:var(--blue)"></span></div>
  ${r.ed?bars(['Primaria','Secundaria','Técnica o tecnológica','Profesional','Especialización','Maestría','Doctorado'].map((k,i)=>[k,r.ed[i]]).filter(x=>x[1]),Math.max(...r.ed),v=>v+' personas'):''}`:'<p class="mut">La alcaldía no tiene planta registrada en SIGEP II para este corte.</p>';
  const pinta=()=>{const o=ORG&&ORG.org[r.d];$('#morg').innerHTML=o&&o.length?`<div class="org"><div class="top">Alcaldía de ${esc(r.m)}<br><span style="font-weight:400;font-size:13px">Despacho del alcalde</span></div><div class="tronco"></div><div class="hijos">${o.map(d=>`<div class="dep"><b>${esc(d[0].charAt(0)+d[0].slice(1).toLowerCase())}</b>${d[1]} ${d[1]==1?'servidor':'servidores'}<br>${Object.entries(d[2]).map(([k,v])=>`<span class="chip">${esc(k)} ${v}</span>`).join('')}</div>`).join('')}</div></div><p class="small">Reconstruido con las dependencias donde SIGEP II registra servidores de planta. Puede no mostrar oficinas sin personal registrado.</p>`:'<p class="mut">Sin dependencias registradas en SIGEP II para esta alcaldía.</p>'};
@@ -619,18 +619,34 @@ const cargaSB=()=>(SB?Promise.resolve(SB):new Promise((ok,no)=>{if(window.supaba
 const pdlg=$('#pdlg'),pbd=$('#pdbd');
 const pmsg=(t,mal)=>`<p class="small" style="color:${mal?'var(--warn)':'var(--mut)'}">${esc(t)}</p>`;
 const INCLUYE=['Ejecución del presupuesto por programa y fuente de financiación','Todos los contratos de los últimos tres años, con contratista, tipo, plazo y enlace a SECOP','Metas del plan de desarrollo indicador por indicador (DNP SisPT)','Talento humano y organigrama','Descarga en Excel y PDF, e instalación como app en el celular'];
+// Muestras premium (maquetas de venta): usuario = nombre de la alcaldía, clave compartida.
+// Los archivos van cifrados (AES-GCM, llave PBKDF2 de "usuario|clave"); sin la clave no se pueden leer.
+const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const abrirMuestra=async(u,k)=>{
+ const te=new TextEncoder(),n=hx(await crypto.subtle.digest('SHA-256',te.encode('govdata-muestra|'+u))).slice(0,20);
+ const r=await fetch('premium-muestra/'+n+'.json',{cache:'no-store'});if(!r.ok)throw 0;const E=await r.json();
+ const base=await crypto.subtle.importKey('raw',te.encode(u+'|'+k),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(E.s),iterations:E.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(E.iv)},key,ub(E.d));
+ return JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+};
+const formM=()=>`<form id="pmf" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><b>¿Ya tiene usuario de GovData?</b><div class="row" style="margin-top:8px"><div style="flex:1 1 160px"><label for="pmu">Usuario</label><input id="pmu" autocomplete="username" placeholder="Nombre de la alcaldía"></div><div style="flex:1 1 160px"><label for="pmk">Contraseña</label><input id="pmk" type="password" autocomplete="current-password"></div></div><div class="row" style="margin-top:10px"><button class="oro" type="submit">Entrar</button></div><div id="pmest"></div></form>`;
+const bindM=()=>{const f=$('#pmf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();let u=$('#pmu').value.trim();u=u.charAt(0).toUpperCase()+u.slice(1).toLowerCase();const k=$('#pmk').value;if(!u||!k)return;
+ $('#pmest').innerHTML=pmsg('Verificando…');
+ try{const P=await abrirMuestra(u,k);PQ=P;pdlg.close();pintaPrem(P);location.hash='#premium'}catch(_){$('#pmest').innerHTML=pmsg('Usuario o contraseña incorrectos.',1)}}};
 const abrirPrem=async()=>{
  const r=CUR;$('#pdmun').textContent=r?`Alcaldía de ${r.m} (${r.dep})`:'';
  const wa=`https://wa.me/573204364411?text=${encodeURIComponent('Hola GovData, quiero el plan premium para la Alcaldía de '+(r?r.m+' ('+r.dep+')':'mi municipio'))}`;
  if(!r||!PREMIUM.clientes[r.d]){
-  pbd.innerHTML=`<p style="margin-top:0">El plan premium le da al alcalde y a su equipo el panel completo de su alcaldía:</p><ul>${INCLUYE.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mut">${r?esc(r.m)+' todavía no tiene el plan activo.':''} Cada alcaldía solo puede ver y descargar su propia información.</p><div class="row"><a class="btn oro" href="${wa}" target="_blank" rel="noopener">Solicitar el plan premium</a><button class="ghost" id="pcer">Cerrar</button></div>`;
-  $('#pcer').onclick=()=>pdlg.close();pdlg.showModal();return}
+  pbd.innerHTML=`<p style="margin-top:0">El plan premium le da al alcalde y a su equipo el panel completo de su alcaldía:</p><ul>${INCLUYE.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mut">${r?esc(r.m)+' todavía no tiene el plan activo.':''} Cada alcaldía solo puede ver y descargar su propia información.</p><div class="row"><a class="btn oro" href="${wa}" target="_blank" rel="noopener">Solicitar el plan premium</a><button class="ghost" id="pcer">Cerrar</button></div>${formM()}`;
+  $('#pcer').onclick=()=>pdlg.close();bindM();pdlg.showModal();$('#pmu').value=r?r.m:'';return}
  pbd.innerHTML=pmsg('Conectando…');pdlg.showModal();
- try{await cargaSB()}catch(e){pbd.innerHTML=pmsg('El acceso premium funciona en la app publicada de GovData. En esta vista previa no se puede conectar.',1)+'<button class="ghost" id="pcer">Cerrar</button>';$('#pcer').onclick=()=>pdlg.close();return}
+ try{await cargaSB()}catch(e){pbd.innerHTML=pmsg('El acceso con correo funciona en la app publicada de GovData.',1)+'<button class="ghost" id="pcer">Cerrar</button>'+formM();$('#pcer').onclick=()=>pdlg.close();bindM();$('#pmu').value=CUR?CUR.m:'';return}
  const {data:{session}}=await SB.auth.getSession();
  if(session)return entrarPrem();
- pbd.innerHTML=`<p style="margin-top:0">Ingresa con el correo que la alcaldía autorizó. Te enviaremos un código de 6 dígitos.</p><label for="pmail">Correo autorizado</label><input id="pmail" type="email" autocomplete="email" placeholder="nombre@tena-cundinamarca.gov.co"><div class="row" style="margin-top:12px"><button class="oro" id="penv">Enviarme el código</button><button class="ghost" id="pcer">Cancelar</button></div><div id="pest"></div>`;
- $('#pcer').onclick=()=>pdlg.close();
+ pbd.innerHTML=`<p style="margin-top:0">Ingresa con el correo que la alcaldía autorizó. Te enviaremos un código de 6 dígitos.</p><label for="pmail">Correo autorizado</label><input id="pmail" type="email" autocomplete="email" placeholder="nombre@tena-cundinamarca.gov.co"><div class="row" style="margin-top:12px"><button class="oro" id="penv">Enviarme el código</button><button class="ghost" id="pcer">Cancelar</button></div><div id="pest"></div>${formM()}`;
+ $('#pcer').onclick=()=>pdlg.close();bindM();$('#pmu').value=CUR?CUR.m:'';
  $('#penv').onclick=async()=>{pcorreo=$('#pmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(pcorreo)){$('#pest').innerHTML=pmsg('Escribe un correo válido.',1);return}
   $('#pest').innerHTML=pmsg('Enviando…');const {error}=await SB.auth.signInWithOtp({email:pcorreo,options:{emailRedirectTo:location.origin+location.pathname+'#premium'}});
   if(error){$('#pest').innerHTML=pmsg('No se pudo enviar el código: '+error.message,1);return}
@@ -651,9 +667,9 @@ const tabla=(cab,filas,num=[])=>`<div class="scroll"><table class="dat stack"><t
 const pesos=v=>mm((+v||0)/1e6);
 const pintaPrem=P=>{
  const b=P.presupuesto,c=P.contratos||[],Y=String(new Date().getFullYear()),cy=c.filter(x=>x.fecha.startsWith(Y)),r=P.resumen||{},t=P.talento||{};
- $('#prh').textContent='Panel premium · Alcaldía de '+P.municipio;
+ $('#prh').textContent='Panel premium · Alcaldía de '+P.municipio;$('#prsal').textContent=P.muestra?'Salir':'Cerrar sesión';
  $('#prsub').textContent=`${P.departamento} · actualizado el ${fdate((P.generado||'').replace(/-/g,''))} · presupuesto CUIPO ${fdate(b.periodo)} · plan DNP SisPT corte ${fdate(P.plan.corte_seguimiento)}`;
- $('#prk').innerHTML=[["Presupuesto definitivo",pesos(b.definitiva),'aprobado: '+pesos(b.inicial)],["Comprometido",pct(b.compromisos,b.definitiva)+'%',pesos(b.compromisos)],["Pagado",pct(b.pagos,b.definitiva)+'%',pesos(b.pagos)],["Contratos "+Y,cy.length.toLocaleString('es-CO'),pesos(cy.reduce((a,x)=>a+x.valor,0))+' · sin duplicados de SECOP'],["Eficacia del plan",r.ef!=null?nf(r.ef):'—',r.rk?'puesto '+r.rk+' nacional':''],["Servidores de planta",t.pl??'—','SIGEP II '+(t.corte||'')]].map(card).join('');
+ $('#prk').innerHTML=[["Presupuesto definitivo",pesos(b.definitiva),'aprobado: '+pesos(b.inicial)],["Comprometido",pct(b.compromisos,b.definitiva)+'%',pesos(b.compromisos)],["Pagado",pct(b.pagos,b.definitiva)+'%',pesos(b.pagos)],["Contratos "+Y,cy.length.toLocaleString('es-CO'),pesos(cy.reduce((a,x)=>a+x.valor,0))+' · sin duplicados de SECOP'],["Eficacia del plan",r.ef!=null?nf(r.ef):'—',r.rk?'puesto '+r.rk+' nacional':''],["Servidores de planta",t.pl!=null?t.pl.toLocaleString('es-CO'):'—','SIGEP II '+(t.corte||'')]].map(card).join('');
  const prog=[...b.programas].sort((x,y)=>y.definitiva-x.definitiva).map(x=>[esc(x.programa.charAt(0).toUpperCase()+x.programa.slice(1)),pesos(x.definitiva),pesos(x.compromisos),`<span class="tag ${pct(x.compromisos,x.definitiva)<40?'r':pct(x.compromisos,x.definitiva)<75?'y':'g'}">${pct(x.compromisos,x.definitiva)}%</span>`,pesos(x.pagos)]);
  const secs=[...new Set(P.plan.indicadores.map(x=>x.nombreSector))].sort();
  const tipos=[...new Set(c.map(x=>x.tipo))].sort(),anios=[...new Set(c.map(x=>x.fecha.slice(0,4)))].sort().reverse();
@@ -677,7 +693,7 @@ const pintaPrem=P=>{
   const tot=l.reduce((s,x)=>s+x.valor,0),byC={};l.forEach(x=>{const k=x.contratista||'Sin contratista';byC[k]=(byC[k]||0)+x.valor});const top=Object.entries(byC).sort((x,y)=>y[1]-x[1]).slice(0,8);
   $('#pcres').innerHTML=`<p><b>${l.length.toLocaleString('es-CO')}</b> contratos por <b>${pesos(tot)}</b></p>${top.length?'<h3 style="font-size:16px">Contratistas con mayor valor</h3>'+bars(top.map(x=>[x[0],x[1]/1e6]),top[0][1]/1e6||1,mm):''}${tabla(['Firma','Tipo','Objeto','Contratista','Valor','SECOP'],l.slice(0,pcN).map(x=>[x.fecha,esc(x.tipo||''),esc((x.objeto||'').slice(0,160)),esc(x.contratista||''),pesos(x.valor),x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">ver</a>`:'']),[4])}${mas(pcN,l.length,'pcmas')}`;const b3=$('#pcmas');if(b3)b3.onclick=()=>{pcN+=50;pc()}};
  ['pcq','pca','pct'].forEach(i=>$('#'+i).addEventListener('input',()=>{pcN=20;pc()}));pc();
- $('#ptal').innerHTML=t.pl?`<div class="grid" style="grid-template-columns:repeat(2,1fr)">${[["Servidores de planta",t.pl,'mujeres '+t.m+' · hombres '+t.h],["Salario promedio",'$'+(t.sal||0).toLocaleString('es-CO'),'mensual, SIGEP II']].map(card).join('')}</div>${bars(Object.entries(t.edu||{}).filter(x=>x[1]),Math.max(...Object.values(t.edu||{0:1})),v=>v+' personas')}`:'<p class="mut">Sin planta registrada en SIGEP II.</p>';
+ $('#ptal').innerHTML=t.pl?`<div class="grid" style="grid-template-columns:repeat(2,1fr)">${[["Servidores de planta",t.pl.toLocaleString('es-CO'),'mujeres '+t.m+' · hombres '+t.h],["Salario promedio",'$'+(t.sal||0).toLocaleString('es-CO'),'mensual, SIGEP II']].map(card).join('')}</div>${bars(Object.entries(t.edu||{}).filter(x=>x[1]),Math.max(...Object.values(t.edu||{0:1})),v=>v+' personas')}`:'<p class="mut">Sin planta registrada en SIGEP II.</p>';
  const og=Object.entries(t.org||{}).map(([k,v])=>[k,Object.values(v).reduce((a,b)=>a+b,0),v]).sort((a,b)=>b[1]-a[1]);
  $('#porg').innerHTML=og.length?`<div class="org"><div class="top">Alcaldía de ${esc(P.municipio)}</div><div class="tronco"></div><div class="hijos">${og.map(d=>`<div class="dep"><b>${esc(d[0].charAt(0)+d[0].slice(1).toLowerCase())}</b>${d[1]} servidores<br>${Object.entries(d[2]).map(([k,v])=>`<span class="chip">${esc(k)} ${v}</span>`).join('')}</div>`).join('')}</div></div>`:'<p class="mut">Sin dependencias registradas.</p>';
  $('#prinst').hidden=!(typeof pide!=='undefined'&&pide);
