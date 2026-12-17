@@ -80,6 +80,14 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .msg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:15px;white-space:pre-line;color:#0b2540}
 .msg.b{background:#fff;align-self:flex-start}.msg.u{background:#cdf3dc;align-self:flex-end}
 .phone input{background:#fff;color:#0b2540}
+.ojg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.ojc{border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--card);padding:14px 16px;box-shadow:0 8px 22px -16px rgba(10,30,60,.35)}
+.ojc h4{margin:8px 0 4px;font-size:16px}.ojh{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ojtag{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--c);color:#fff}.ojtag.ej{background:var(--bg3);color:var(--mut)}
+.ojd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.ojd div{background:var(--bg3);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column}.ojd b{font-size:14px}.ojd small{font-size:11px;color:var(--mut)}
+.ojkp.w{border-color:#d64545;box-shadow:0 0 0 2px #d6454533}.ojkp.w .big{color:#d64545}
+.ojb{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#d64545;color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
 .cert{background:#fff;color:#1a1a1a;border-radius:8px;padding:36px;font:15px/1.7 Georgia,serif;white-space:pre-line;border:1px solid var(--line)}
 .steps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .steps div{flex:1 1 180px;background:var(--bg3);border-radius:12px;padding:14px;border-top:3px solid var(--sky)}
@@ -265,14 +273,6 @@ dialog.prem .hd{background:linear-gradient(135deg,#0b2540,#123f75);color:#fff;pa
 dialog.prem .bd{padding:18px 20px}
 #premium .band{background:linear-gradient(135deg,#0b2540,#123f75 70%,#1a4f8a)}#premium .band .big{color:#f2c04a}
 table.dat td,table.dat th{font-size:14px}
-.ojg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.ojc{border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--card);padding:14px 16px;box-shadow:0 8px 22px -16px rgba(10,30,60,.35)}
-.ojc h4{margin:8px 0 4px;font-size:16px}.ojh{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ojtag{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--c);color:#fff}.ojtag.ej{background:var(--bg3);color:var(--mut)}
-.ojd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.ojd div{background:var(--bg3);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column}.ojd b{font-size:14px}.ojd small{font-size:11px;color:var(--mut)}
-.ojkp.w{border-color:#d64545;box-shadow:0 0 0 2px #d6454533}.ojkp.w .big{color:#d64545}
-.ojb{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#d64545;color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center}
-.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <!--seo--><link rel="canonical" href="https://govdata.netlify.app/"><meta property="og:url" content="https://govdata.netlify.app/"><meta property="og:image" content="https://govdata.netlify.app/icon-512.png"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "GovData", "url": "https://govdata.netlify.app/", "logo": "https://govdata.netlify.app/icon-512.png", "@id": "https://govdata.netlify.app/#org", "description": "Plataforma colombiana de datos públicos municipales: presupuesto, contratación y plan de desarrollo de cada alcaldía.", "areaServed": "CO", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+57-320-436-4411", "availableLanguage": "es"}}, {"@type": "WebSite", "name": "GovData", "url": "https://govdata.netlify.app/", "inLanguage": "es-CO", "publisher": {"@id": "https://govdata.netlify.app/#org"}}]}</script><!--/seo-->
 </head>
