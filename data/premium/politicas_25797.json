@@ -19,10 +19,445 @@
  ],
  "politicas": [
   {
+   "id": "san",
+   "nombre": "Política Pública de Seguridad Alimentaria, Nutricional y Derecho a la Alimentación 2026–2036",
+   "nivel": 3,
+   "estado": "Adoptada por el Acuerdo 011 de 2026. El plan de acción 2025 corresponde a la política anterior",
+   "lider": "Secretaría de Desarrollo Social (nutricionista, salud y protección social)",
+   "claves": [
+    "alimentari",
+    "nutric",
+    "alimentacion",
+    "desnutric"
+   ],
+   "url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-no-011-del-12-de-junio-de-2026",
+   "acto": "Acuerdo Municipal 011 del 12 de junio de 2026",
+   "acto_url": "https://tenacundinamarca.micolombiadigital.gov.co/sites/tenacundinamarca/content/files/001912/95580_acuerdo-municipal-011-de-2026.pdf",
+   "fuente": "Sitio oficial de la Alcaldía de Tena: Normatividad y Planes (Plan de Acción de Políticas 2025)",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2026,
+   "fin": 2036,
+   "seguimiento": {
+    "vigencia": 2025,
+    "url": "https://tenacundinamarca.micolombiadigital.gov.co/sites/tenacundinamarca/content/files/001637/81807_plan_accion_san.pdf",
+    "cumplimiento": 50,
+    "calculado": false,
+    "meta": "Actualizar la politica publica de seguridad alimentaria y nutricional e implementar el plan de acción.",
+    "acciones": [
+     {
+      "accion": "Apoyar al comité municipal de SAN para la articulación intersectorial e interinstitucional que garantice las acciones de política pública municipal en Seguridad Alimentaria y Nutricional y la formulación, implementación, seguimiento o evaluación de la política SAN, según la fase en la que se encuentre en el municipio (Agenda Pública, la fase de formulación de la Política SAN de acuerdo a los lineamientos de la SSC)",
+      "responsable": "Nutricionista",
+      "pct": 44,
+      "evidencia": "Se realizo mesas de trabajo para actualización de politica SAN, Agenda Pública, la fase de formulación de la Política SAN de acuerdo a los lineamientos de la SSC,avance en NTECEDENTES Introducción Definiciones Principios orientadores Marco normativo internacional Marco normativo nacional Marco norma"
+     },
+     {
+      "accion": "Coordinar sesiones técnicas en el comité municipal de SAN o consejos de articulación intersectorial e interinstitucional en desarrollar la fase de la Agenda Pública, la fase de formulación de la Política SAN de acuerdo a los lineamientos de la SSC, con participación activa en las asistencias técnicas.",
+      "responsable": "Nutricionista",
+      "pct": 25,
+      "evidencia": "Se convoco y liderar el comité de seguridad alimentaria para establecer plan de trabajo de atualización de la Politica seguridad alimentaria nutricional | Acta, soporte de firmas y registro fotográfico"
+     },
+     {
+      "accion": "Elaborar los diferentes informes para entidades de control e instancias de la administración municipal sobre el avance en la implementación de la Política de Seguridad Alimentaria y Nutricional Municipal, cuando se requieran.",
+      "responsable": "Nutricionista",
+      "pct": 33,
+      "evidencia": "Serealizo informes deajustes deestado del arte y plan deacción de Politica anteriro acuerdo 014 de 2013 . Elaboración de plna de trabajo | Acta, soporte de firmas y registro fotográfico"
+     },
+     {
+      "accion": "Elaborado el proyecto de ACUERDO MUNICIPALy la exposición de motivos, se remiten los documentos de la política pública a la instancia de participación a través de correo electronico y se cita para socilización de los mismos dentro de los diez días hábiles siguientes.",
+      "responsable": "Nutricionista",
+      "pct": 33,
+      "evidencia": "En ejecución"
+     },
+     {
+      "accion": "Elaborar documento anual del estado de seguridad alimentaria y nutricional del municipio, SAN según línea técnica de la SSC - DSAN",
+      "responsable": "Nutricionista",
+      "pct": 100,
+      "evidencia": "Se realizo el documento infografia anual con idncadores nutricionales y presentación en espacio COVE | Documento PDF, soprote de socilización en espacio COVE"
+     },
+     {
+      "accion": "Realizar cada 2 meses mesas de trabajo con las EAPB en COVE Municipal que hacen presencia para la presentación de indicadores nutricionales y mesa política de construcción de la política SAN",
+      "responsable": "Nutricionista",
+      "pct": 50,
+      "evidencia": "Se realizo dos mesas de trabajo , además de la mesa política de construcción de la política SAN la presentación y análisis comparativo de los indicadores nutricionales desde el año 2018 al año 2024 , reflejando un creciente incremento de malnutrición por exceso en población gestante, un descenso en "
+     },
+     {
+      "accion": "Participar en el comité de alimentación escolar con el fin de implementar la estrategia de entornos alimentarios saludables y el decreto Departamental 373 de 2022",
+      "responsable": "Nutricionista",
+      "pct": 67,
+      "evidencia": "Se realizo visitas de asistencia técnica trimestral con planes de mejoramiento en la implementación capacitación y elaboración de plan de transición de veta de alimentos permitdos y no permitods en las 2 IED"
+     }
+    ]
+   }
+  },
+  {
+   "id": "vejez",
+   "nombre": "Política Pública de Envejecimiento y Vejez",
+   "nivel": 3,
+   "estado": "Actualizada por el Acuerdo 002 de 2022 (adoptada por el Acuerdo 011 de 2015)",
+   "lider": "Secretaría de Desarrollo Social (programa Adulto Mayor)",
+   "claves": [
+    "adulto mayor",
+    "vejez",
+    "persona mayor",
+    "centro dia",
+    "envejec"
+   ],
+   "url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-no-002-del-19-de-febrero-de-2022",
+   "acto": "Acuerdo Municipal 002 del 19 de febrero de 2022",
+   "acto_url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-no-002-del-19-de-febrero-de-2022",
+   "fuente": "Sitio oficial de la Alcaldía de Tena: Normatividad y Planes",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2022,
+   "fin": null,
+   "seguimiento": {
+    "vigencia": 2025,
+    "url": "https://tenacundinamarca.micolombiadigital.gov.co/sites/tenacundinamarca/content/files/001637/81808_plan_accion_adulto-mayor.pdf",
+    "cumplimiento": 81,
+    "calculado": false,
+    "meta": "Implementar un Plan de Acción Anual de la Política Pública Adulto Mayor",
+    "acciones": [
+     {
+      "accion": "Sensibilizar a familiares y/o Cuidadores en el respeto integral a la población Adulto Mayor",
+      "responsable": "Adulto Mayor",
+      "pct": 60,
+      "evidencia": "listado de asistencia, talleres,videos informativos y charlas."
+     },
+     {
+      "accion": "Informar a la comunidad en general acerca de corresponsabilidad y normatividad que protege, garantiza y restablece la protección del Adulto Mayor.",
+      "responsable": "Comisaria",
+      "pct": 100,
+      "evidencia": "listado de asistencia y socialización."
+     },
+     {
+      "accion": "Socializacion de mecanismos de denuncia y restitución para los casos de vulneración del derecho de las personas mayores.",
+      "responsable": "Comisaria",
+      "pct": 100,
+      "evidencia": "socialización de RUTA DE ATENCIÓN"
+     },
+     {
+      "accion": "Garantizar la participación de la Población Adulta Mayor en espacios de recreación, Deportes y Cultura.",
+      "responsable": "Cultura Y Deportes / Adulto Mayor",
+      "pct": 100,
+      "evidencia": "informe de actividades realizadas, fotografias y asistencia."
+     },
+     {
+      "accion": "Garantizar el funcionamiento del Centro Dia para el Adulto Mayor.",
+      "responsable": "Desarrollo Social",
+      "pct": 100,
+      "evidencia": "Contrato de prestación de servicios alimentarios y recreativos a población adulto mayor"
+     },
+     {
+      "accion": "Reinado de la abuela",
+      "responsable": "Desarrollo Social",
+      "pct": 100,
+      "evidencia": "fotos y contrato"
+     },
+     {
+      "accion": "Garantizar la continuidad de los adultos mayores del Municipio que se encuentran en la Beneficencia de Cundinamarca y los procesos contractuales que se deriven de la contratación con la Beneficencia de Cundinamarca.",
+      "responsable": "Adulto Mayor",
+      "pct": 100,
+      "evidencia": "contrato de beneficia, evidencias y/o soportes del mismo."
+     },
+     {
+      "accion": "Garantizar la vinculación al Sistema de Seguridad Social en Salud.",
+      "responsable": "Pic Y Adulto Mayor- Enlace",
+      "pct": 100,
+      "evidencia": "informe de actividade realizada y soporte s de afiliacion"
+     },
+     {
+      "accion": "Priorizar a los adultos mayores en extrema Pobreza para el ingreso a programas subsidio Monetario Gobernación Cundinamarca",
+      "responsable": "Adulto Mayor",
+      "pct": 100,
+      "evidencia": "Reporte Bimensual de los beneficiarios"
+     },
+     {
+      "accion": "Garantizar el acceso a una alimentacion saludable para la población Adulta Mayor vulnerable a través de la vinculación al centro dia.",
+      "responsable": "Adulto Mayor",
+      "pct": 100,
+      "evidencia": "Registros de asistencia de Adulto mayor atendidos en centro Dia."
+     },
+     {
+      "accion": "Fortalecimiento de la red de servicios destinados a la atención de la población adulta mayor a través del equipo Interdisciplinario PIC.",
+      "responsable": "Pic",
+      "pct": 75,
+      "evidencia": "listado de asistencia a talleres/actividades en salud oral, nutición, psicologia."
+     },
+     {
+      "accion": "Garantizar la atención de 1150 adultos mayores en el centro dia del municipio de tena.",
+      "responsable": "Adulto Mayor- Enlace",
+      "pct": 100,
+      "evidencia": "planillas de asistencia centro dia"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mujer",
+   "nombre": "Política Pública de Mujer, Equidad de Género e Igualdad de Oportunidades",
+   "nivel": 3,
+   "estado": "Actualizada por el Acuerdo 004 de 2023 (adoptada por el Acuerdo 025 de 2013, ajustada en 2018)",
+   "lider": "Secretaría de Desarrollo Social y Comisaría de Familia",
+   "claves": [
+    "mujer",
+    "genero",
+    "equidad",
+    "violencia intrafamiliar"
+   ],
+   "url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-no-004-de-18-de-mayo-de-2023",
+   "acto": "Acuerdo Municipal 004 del 18 de mayo de 2023",
+   "acto_url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-no-004-de-18-de-mayo-de-2023",
+   "fuente": "Sitio oficial de la Alcaldía de Tena: Normatividad y Planes",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2023,
+   "fin": null,
+   "seguimiento": {
+    "vigencia": 2025,
+    "url": "https://tenacundinamarca.micolombiadigital.gov.co/sites/tenacundinamarca/content/files/001637/81804_plan_accion_mujer-y-genero.pdf",
+    "cumplimiento": 94,
+    "calculado": true,
+    "meta": "",
+    "acciones": [
+     {
+      "accion": "Programar actividades de prevención en violencias de genero en colegios.",
+      "responsable": "Comisaria De Familia Y Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "Informe de la actividad realizada con fotografias y asistencias."
+     },
+     {
+      "accion": "Dar a conocer la ruta de atención contra la violencia de genero a la población femenina del municipio.",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "pieza publicitaria en redes sociales y/o soporte de entrega de la pieza en fisico."
+     },
+     {
+      "accion": "Conmemoración dia de la no violencia",
+      "responsable": "Comisaria De Familia Y Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "Informe de la actividad realizada con fotografias y asistencias."
+     },
+     {
+      "accion": "Seguimiento a medidas de protección.",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "Diligenciamiento de formato de seguimiento."
+     },
+     {
+      "accion": "Conmemoración Dia de la Mujer",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "Informe de la actividad realizada con fotografias y asistencias."
+     },
+     {
+      "accion": "Conmemoración Dia de la Madre",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "Informe de la actividad realizada con fotografias y asistencias."
+     },
+     {
+      "accion": "Actualización base de datos población femenina",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "Bases de datos de mujeres del municipio."
+     },
+     {
+      "accion": "Garantizar el servicio de salud a la población femenina",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer Y Jefatura De Salud)",
+      "pct": 100,
+      "evidencia": "Requerimiento mensual de Mujeres del municipio afiliadas al regimen subsidiado y respuesta al mismo."
+     },
+     {
+      "accion": "Efectuar seguimiento a programas sobre salud sexual y reproductiva.",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer Y Jefatura De Salud)",
+      "pct": 100,
+      "evidencia": "Seguimiento a las charlas realizadas."
+     },
+     {
+      "accion": "Programar charlas sobre educación sexual y metodos anticoceptivos",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 0,
+      "evidencia": "Informe de la actividad realizada con fotografias y asistencias."
+     },
+     {
+      "accion": "Capacitaciones con efoque de genero, igualdad y equidad",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "Informe de la actividad realizada con fotografias y asistencias."
+     },
+     {
+      "accion": "Monitoreo de deserción escolar de niñas y adolescentes",
+      "responsable": "Comisaria De Familia Y Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "requerimiento mensual de deserción a instituciones educartivas del municipio. Mujeres del municipio afiliadas al regimen subsidiado y respuesta al mismo."
+     },
+     {
+      "accion": "Capacitaciones en formación complementaria SENA",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 319,
+      "evidencia": "Asistencia a los cursos complementarios."
+     },
+     {
+      "accion": "Realizar campañas de promoción a programas de alfabetización a mujeres.",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer Y Enlace Educación)",
+      "pct": 300,
+      "evidencia": "requerimiento a instituciones educartivas del municipio y el SENA de Mujeres asistentes a sabatinos y progrmas de validación."
+     },
+     {
+      "accion": "Activar consejo consultivo",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 75,
+      "evidencia": "Capacitaciones, conformación y reunión del consejo consultivo de la mujer"
+     },
+     {
+      "accion": "Capacitaciones sobre liderazgo y participación ciudadana",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 133,
+      "evidencia": "Asistencia a curso y registro fotografico"
+     },
+     {
+      "accion": "Capacitaciones de asociatividad",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 100,
+      "evidencia": "Informe de la actividad realizada con fotografias y asistencias."
+     },
+     {
+      "accion": "Investigar y difundir alternativas o estrategias para la promoción de productos elaborados por Mujeres.",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer)",
+      "pct": 300,
+      "evidencia": "Elaboración de catálogo \"casa social de la Mujer \" para ser difundido en las redes sociales."
+     },
+     {
+      "accion": "Fortalecer emprendimientos unipersonales",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer) Y Samade",
+      "pct": 267,
+      "evidencia": "Informe de la actividad realizada con fotografias y asistencias."
+     },
+     {
+      "accion": "Fortalecimiento de asociaciones en producción y comercialización de sus productos",
+      "responsable": "Secretaria Desarrollo Social (Casa De La Mujer) Y",
+      "pct": 133,
+      "evidencia": "Informe de la actividad realizada con fotografias y asistencias."
+     }
+    ]
+   }
+  },
+  {
+   "id": "infancia",
+   "nombre": "Política Pública de Primera Infancia, Infancia y Adolescencia",
+   "nivel": 1,
+   "estado": "Documento de la política publicado en 2022. El sitio no muestra el acuerdo que la adopta",
+   "lider": "Secretaría de Desarrollo Social, salud (PIC) y Gobierno",
+   "claves": [
+    "primera infancia",
+    "infancia",
+    "adolescen",
+    "niñ",
+    "niños"
+   ],
+   "url": "https://www.tena-cundinamarca.gov.co/normatividad/politica-publica-municipal-de-primera-infancia-y-adolescencia",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Sitio oficial de la Alcaldía de Tena: Normatividad (categoría Políticas) y Planes",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2022,
+   "fin": null,
+   "seguimiento": {
+    "vigencia": 2025,
+    "url": "https://tenacundinamarca.micolombiadigital.gov.co/sites/tenacundinamarca/content/files/001637/81806_plan_accion_primera-infancia-y-adolecencia.pdf",
+    "cumplimiento": 90,
+    "calculado": false,
+    "meta": "ARealizar acciones para disminuir y/o erradicar las problemáticas que afectan y vulneran los derechos de todos los niños, niñas y adolescentes del municipio, generando una atención oportuna que garantice su bienestar.",
+    "acciones": [
+     {
+      "accion": "Asegurar un ambiente familiar que brinde a todos los niños y niñas de primera infancia, la posibilidad de satisfacer y dar soporte a las necesidades específicas para el crecimiento y desarrollo psicológico, físico, emocional y social, a través de la acción transversal de todas las dependencias de la administración municipal y demás entidades privadas, sociales y cívicas que existan en el municipio, por medio de charlas, capacitaciones, seguimientos y todas las demás acciones que se requieran",
+      "responsable": "PIC y GESTION SALUD",
+      "pct": 67,
+      "evidencia": "Brindar atencion integral en salud en el contexto comunitario, a los niños y niñas del municipio, por medio de los equipos extramurales PIC- APS Y EQUIPOS BASICOS en articulación con la E.S.E Hospital Pedro León Alvaréz Diaz. En relacion al cuidado fisico, emocional y especial de la poblacion objeto"
+     },
+     {
+      "accion": "Garantizar un ambiente familiar que promueva relaciones basadas en la confianza y el respeto, para que los niños y niñas crezcan de manera adecuada y desarrollando los roles adecuados para su edad, para esto los padres y madres de familia se comprometen a buscar orientación ante los entes competentes del municipio, quienes a su vez tendrán capacidad de respuesta ante esa solicitud.",
+      "responsable": "PIC- Centro de escucha",
+      "pct": 67,
+      "evidencia": "Por medio del programa centro escucha, se han atendido varios casos de padres de familia, que presentan dificultades en la formacion de sus hijos. | Se a realizado 6 capacitaciones en el contexto institucional educativo en temas relacionados a salud mental 66 atenciones desde centro escucha, desde l"
+     },
+     {
+      "accion": "La Administración Municipal deberá promover los esquemas completos de vacunación, tanto en madres gestantes y lactantes como en los niños y niñas de primera infancia, para ello realizará jornadas en todos los sectores, tanto en el urbano, como en el rural del municipio, involucrando a EPS, IPS, y las JAC.",
+      "responsable": "Salud",
+      "pct": 70,
+      "evidencia": "Promover una estrategia de vacunación de niños y niñas con el esquema completo de vacunacion desde su nacimiento y hasta los cinco años de edad, con los programa | Se han vacunado a 356 niños y niñas, por parte de las 2 vacunadoras extramurales. Y se han intervenido 4 jardines escolares, realizando "
+     },
+     {
+      "accion": "Generar campañas permanentes de lactancia materna exclusiva hasta los tres meses como mínimo, a través de todos los medios de comunicación disponibles en el municipio, favoreciendo los intercambios y experiencias significativas en este campo.",
+      "responsable": "PIC y AGRICULTURA.",
+      "pct": 100,
+      "evidencia": "Fomentar campaña de lactancia materna exclusiva hasta los seis meses y complementaria hasta el primer año de vida como mínimo. | Se realizar la celebración del dia de la lactancia materna, en el mes de agosto con madres gestantes, puerperas y niños de 0 a 2 años. Con presencia de un aproximado de 90"
+     },
+     {
+      "accion": "Acompañar y asesorar a las madres y cuidadores en el tema de complementación alimentaria, con el fin de disminuir enfermedades producidas por la desnutrición; es así que la Red del buen trato y la Comisaría de Familia estarán atentas a los casos de denuncia que presenten desnutrición y se le hará seguimiento con apoyo de la red prestadora de salud.",
+      "responsable": "PIC y AGRICULTURA.",
+      "pct": 78,
+      "evidencia": "Brindar un acompañamiento y asesoria a las madres y cuidadores en el tema de complementación alimentaria en el hogar, con el fin de disminuir enfermedades producidas por la desnutrición. | Se han realizado 7 entregas de bonos alimentarios mendiante el programa góticas nutriendo vida."
+     },
+     {
+      "accion": "Los niños y niñas de infancia que tengan alguna discapacidad o limitación no podrán ser apartados del proceso de educación formal, para ello la red del buen trato y la red de Psicoorientadores, guiarán y apoyarán a nivel pedagógico, psicosocial a los docentes, familias y niñez, con el fin de generar espacios de inclusión real y efectiva en nuestro municipio. En ese sentido la Secretaría de Desarrollo Social, y de Hacienda, proveerán el material, los recursos didácticos, materiales de adaptación y las ayudas pedagógicas necesarias para el proceso de enseñanza- aprendizaje.",
+      "responsable": "Infancia - Discapacidad",
+      "pct": 100,
+      "evidencia": "Promover la inclusión de niños y niñas de primera infancia infancia y adolescencia con limitaciones y/o discapacidad física, sensorial y cognitiva en la educación inicial. | Fotografias, listados de asistencia"
+     },
+     {
+      "accion": "Capacitar de manera permanente a los docentes de los centros educativos, para detectar y denunciar situaciones de abuso, negligencia, trabajo infantil, explotación, matoneo, tráfico de drogas, y cualquier otra forma que atente contra la integridad de los niños y niñas de infancia. Para ello se harán jornadas trimestrales, en donde a través de videos, música, charlas y talleres se replique a la población de 6 a 11 años",
+      "responsable": "Secretaria De Gobierno",
+      "pct": 150,
+      "evidencia": "Fortalecer desde la primera infancia campañas para prevenir cualquier forma de trabajo infantil, explotación, abuso y violencia. | en las instituciones educativas se han logrado realizar actividesde de prevencion en cuanto violencia escolar y proyecto de vida, y publicaciones del trabajo infantil . "
+     }
+    ]
+   }
+  },
+  {
+   "id": "discapacidad",
+   "nombre": "Política Pública para la Población con Discapacidad",
+   "nivel": 3,
+   "estado": "Adoptada por el Acuerdo 032 de 2021 (deroga el Acuerdo 015 de 2015). Plan de acción no publicado en el sitio",
+   "lider": "Secretaría de Desarrollo Social",
+   "claves": [
+    "discapacidad"
+   ],
+   "url": "https://www.tena-cundinamarca.gov.co/normatividad/politica-publica-discapacidad",
+   "acto": "Acuerdo Municipal 032 del 23 de diciembre de 2021",
+   "acto_url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-no-032-del-23-de-diciembre-de-2021",
+   "fuente": "Sitio oficial de la Alcaldía de Tena: Normatividad",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2021,
+   "fin": null
+  },
+  {
+   "id": "juventud",
+   "nombre": "Política Pública de Juventudes",
+   "nivel": 3,
+   "estado": "Adoptada por el Acuerdo 006 de 2017. Plan de acción no publicado en el sitio",
+   "lider": "Secretaría de Desarrollo Social",
+   "claves": [
+    "juventud",
+    "joven"
+   ],
+   "url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-006-del-06-de-marzo-de-2017",
+   "acto": "Acuerdo Municipal 006 del 6 de marzo de 2017",
+   "acto_url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-006-del-06-de-marzo-de-2017",
+   "fuente": "Sitio oficial de la Alcaldía de Tena: Normatividad",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2017,
+   "fin": null
+  },
+  {
    "id": "animal",
    "nombre": "Política Pública Municipal de Protección y Bienestar Animal 2021–2033",
-   "estado": "Formulada: documento técnico con plan de acción. Acto de adopción por confirmar",
-   "nivel": 1,
+   "estado": "Adoptada por el Acuerdo 029 de 2022, con plan de acción por ejes",
+   "nivel": 3,
    "lider": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico",
    "periodos": [
     [
@@ -417,7 +852,13 @@
      ],
      "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
     }
-   ]
+   ],
+   "acto": "Acuerdo Municipal 029 del 6 de diciembre de 2022",
+   "acto_url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-no-029-de-06-de-diciembre-de-2022",
+   "url": "https://www.tena-cundinamarca.gov.co/normatividad/acuerdo-municipal-no-029-de-06-de-diciembre-de-2022",
+   "inicio": 2021,
+   "fin": 2033
   }
- ]
+ ],
+ "fuente_inventario": "Revisión del sitio oficial tena-cundinamarca.gov.co (Normatividad, búsqueda \"política pública\", y Planes > Plan de Acción de Políticas), 17 de diciembre de 2026. Las políticas institucionales de MIPG no se incluyen."
 }
