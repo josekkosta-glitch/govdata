@@ -187,6 +187,16 @@ def main():
 
 def guardar(raiz, paq, r):
     os.makedirs(os.path.join(raiz, "data/premium"), exist_ok=True)
+    # Conserva lo que agregan otros scripts (premium_seguimiento.py y el organigrama oficial)
+    prev = os.path.join(raiz, f"data/premium/{DANE}.json")
+    if os.path.exists(prev):
+        viejo = json.load(open(prev, encoding="utf-8"))
+        for k in ("seguimiento", "organigrama"):
+            if k in viejo and k not in paq:
+                paq[k] = viejo[k]
+    org = os.path.join(raiz, f"data/premium/org_{DANE}.json")
+    if "organigrama" not in paq and os.path.exists(org):
+        paq["organigrama"] = json.load(open(org, encoding="utf-8"))
     s = json.dumps(paq, ensure_ascii=False)
     open(os.path.join(raiz, f"data/premium/{DANE}.json"), "w", encoding="utf-8").write(s)
     tag = "$govdata$"
