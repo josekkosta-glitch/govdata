@@ -1,0 +1,23 @@
+name: Revisión del sitio
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  sintaxis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Revisar la sintaxis del JavaScript de index.html
+        run: |
+          node -e "
+          const s=require('fs').readFileSync('site/index.html','utf8');
+          const re=/<script(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g;let m,n=0,bad=0;
+          while(m=re.exec(s)){n++;try{new Function(m[1])}catch(e){bad++;console.error('script',n,e.message)}}
+          console.log('scripts revisados:',n);process.exit(bad?1:0)"
+      - name: Revisar que los JSON del sitio sean válidos
+        run: |
+          for f in site/*.json site/geo/*.json site/manifest.webmanifest; do python3 -m json.tool "$f" >/dev/null || { echo "JSON inválido: $f"; exit 1; }; done
