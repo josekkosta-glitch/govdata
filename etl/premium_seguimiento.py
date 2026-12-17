@@ -12,7 +12,9 @@ from premium_paquete import soda, f  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOY = datetime.date.today()
-ENT = {"25797": {"secop1": "225797011", "nit": "800004574"}, "50001": {"secop1": None, "nit": "892099324"}}
+ENT = {"25797": {"secop1": "225797011", "nit": "800004574"}, "50001": {"secop1": None, "nit": "892099324"},
+       "25596": {"secop1": None, "nit": "899999431"}, "25245": {"secop1": None, "nit": "890680162"}, "25035": {"secop1": None, "nit": "890680097"},
+       "25269": {"secop1": None, "nit": "899999328"}, "25151": {"secop1": None, "nit": "899999462"}}
 
 
 def d(x):
@@ -41,7 +43,7 @@ def main():
                       "dias_adicionados": int(f(r.get("tiempo_adiciones_en_dias")) + 30 * f(r.get("tiempo_adiciones_en_meses"))),
                       "supervisor": None, "bpin": r.get("codigo_bpin") if (r.get("codigo_bpin") or "").isdigit() else None,
                       "destino": r.get("destino_gasto"), "url": u.get("url") if isinstance(u, dict) else u}
-    for r in soda("jbjy-vk9h", **{"$where": f"nit_entidad='{e['nit']}' AND fecha_de_firma >= '{Y}-01-01'"}):
+    for r in ([] if not e['nit'] else soda("jbjy-vk9h", **{"$where": f"nit_entidad='{e['nit']}' AND fecha_de_firma >= '{Y}-01-01'"})):
         k = r.get("id_contrato")
         u = r.get("urlproceso") or {}
         sup = r.get("nombre_supervisor")
