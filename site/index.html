@@ -133,6 +133,14 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 #pnav button:focus-visible{outline:2px solid #1889d6}
 @media (max-width:820px){.pwrap{grid-template-columns:1fr}.pside{top:72px;z-index:5;padding:10px;flex-direction:row;flex-wrap:wrap;align-items:center}.pside select{width:auto;flex:1}#pnav{flex-direction:row;overflow-x:auto;width:100%;margin:0;scrollbar-width:none}#pnav button{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:8px 10px;font-size:14px}#pnav button.on{border-bottom-color:#d4a12a}}
 @media print{body.pp .psec{display:block!important}body.pp .pside{display:none!important}body.pp .pwrap{display:block}}
+.ingpill{display:inline-flex!important;align-items:center;gap:8px;background:linear-gradient(135deg,#ffe39a,#e2b23c 55%,#b98418);color:#2b1d00!important;font-weight:800;padding:4px 14px 4px 4px!important;border-radius:999px!important;margin:0 6px;box-shadow:0 2px 10px #e2b23c55}
+.ingpill img{border-radius:50%;width:30px;height:30px}
+.asesor{all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;max-width:520px;margin:0 0 18px;padding:10px 18px 10px 10px;border-radius:999px;background:linear-gradient(135deg,#fff8e1,#fde7a6);border:2px solid #e2b23c;box-shadow:0 6px 24px #e2b23c40;color:#2b1d00;transition:transform .15s}
+.asesor:hover{transform:translateY(-2px)}.asesor:focus-visible{outline:3px solid #1889d6;outline-offset:3px}
+.asesor img{width:64px;height:64px;border-radius:50%;flex:none;animation:asesorpulso 2.4s ease-in-out infinite}
+.asesor span{display:flex;flex-direction:column;gap:2px}.asesor small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a6410;font-weight:700}.asesor b{font-family:Manrope,Inter,system-ui,sans-serif;font-size:17px}.asesor i{font-style:normal;font-weight:800;color:#0a3a6b}
+@keyframes asesorpulso{0%,100%{box-shadow:0 0 0 0 #e2b23c80}50%{box-shadow:0 0 0 8px #e2b23c00}}
+@media (prefers-reduced-motion:reduce){.asesor img{animation:none}}
 .prem-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px solid #e2c36b;background:linear-gradient(135deg,light-dark(#fffaf0,#2a2410),light-dark(#fff3d6,#33290c));border-radius:16px;padding:18px 20px;margin:16px 0}
 .prem-cta b{font-family:Manrope,Inter,system-ui,sans-serif;font-size:18px}
 .split{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--bg3);margin:8px 0}.split span{display:block;height:100%}
@@ -153,20 +161,21 @@ table.dat td,table.dat th{font-size:14px}
 <!--seo--><link rel="canonical" href="https://govdata.netlify.app/"><meta property="og:url" content="https://govdata.netlify.app/"><meta property="og:image" content="https://govdata.netlify.app/icon-512.png"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "GovData", "url": "https://govdata.netlify.app/", "logo": "https://govdata.netlify.app/icon-512.png", "@id": "https://govdata.netlify.app/#org", "description": "Plataforma colombiana de datos públicos municipales: presupuesto, contratación y plan de desarrollo de cada alcaldía.", "areaServed": "CO", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+57-320-436-4411", "availableLanguage": "es"}}, {"@type": "WebSite", "name": "GovData", "url": "https://govdata.netlify.app/", "inLanguage": "es-CO", "publisher": {"@id": "https://govdata.netlify.app/#org"}}]}</script><!--/seo-->
 </head>
 <body>
-<nav id="nav"><a href="#inicio" class="brand" aria-label="GovData, inicio"><img src="marca/govdata-dorado.svg" alt="GovData" height="34" style="height:34px;width:auto;border-radius:0"></a>
-<a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#municipio">¿Cómo va mi municipio?</a><a href="#plan">Plan de desarrollo</a><a href="#contratistas">Radar de contratistas</a><a href="#verdad">Datos vs. noticias</a><a href="#whatsapp">Bot WhatsApp</a><a href="#politicas">Políticas públicas</a><a href="https://claude.ai/artifact/GqsCxpx4aDavB7aNcyYRX2" target="_blank" rel="noopener">Visor de políticas ↗</a><a href="#certificados">Certificados</a><a href="#fuentes">Fuentes</a><a href="#ingresar" id="ingnav">★ Ingresar</a>
+<nav id="nav"><a href="#inicio" class="brand" aria-label="GovData, inicio"><img src="marca/govdata-dorado.svg" alt="GovData" height="34" style="height:34px;width:auto;border-radius:0"></a><a href="#ingresar" id="ingnav" class="ingpill" aria-label="Ingreso para alcaldías"><img src="marca/avatar-gafas.svg" alt="" width="30" height="30">Mi alcaldía</a>
+<a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#municipio">¿Cómo va mi municipio?</a><a href="#plan">Plan de desarrollo</a><a href="#contratistas">Radar de contratistas</a><a href="#verdad">Datos vs. noticias</a><a href="#whatsapp">Bot WhatsApp</a><a href="#politicas">Políticas públicas</a><a href="https://claude.ai/artifact/GqsCxpx4aDavB7aNcyYRX2" target="_blank" rel="noopener">Visor de políticas ↗</a><a href="#certificados">Certificados</a><a href="#fuentes">Fuentes</a>
 </nav>
 <main>
 
 <section id="inicio">
 <div class="band"><div class="hero" style="max-width:1240px;margin:0 auto">
 <div>
+<button type="button" id="ingresar" class="asesor"><img src="marca/avatar-gafas.svg" alt="" width="64" height="64"><span><small>Asesor GovData</small><b>¿Es alcalde o del equipo? Entre a su panel</b><i>Ingresar a mi alcaldía →</i></span></button>
 <p class="tag">Innovación pública para los municipios de Colombia</p>
 <h1 class="wm"><span class="sr">GovData</span><img src="marca/govdata-letras.svg" alt="" width="520" height="130"></h1>
 <p class="lema">Maneja tu alcaldía desde el celular</p>
 <p style="font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(20px,2.8vw,24px);margin:.2em 0 .5em">Innovamos la administración pública.</p>
 <p class="mut" style="font-size:18px;max-width:60ch">Llevamos la gestión municipal a la era digital: plan de desarrollo, presupuesto, contratos y equipo de gobierno en un solo lugar, con datos oficiales actualizados cada día, para que los alcaldes decidan rápido y con información confiable.</p>
-<div class="row" style="margin-top:18px"><button class="btn oro" id="ingresar" type="button">★ Ingresar alcaldías</button><a class="btn" href="#municipio">Ver mi municipio</a><a href="#historia" class="btn ghost">Nuestra historia</a><a href="https://wa.me/573204364411?text=Hola%20GovData%2C%20quiero%20informaci%C3%B3n" class="btn ghost" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><button class="btn ghost" id="instalar" hidden>Instalar la app</button></div>
+<div class="row" style="margin-top:18px"><a class="btn" href="#municipio">Ver mi municipio</a><a href="#historia" class="btn ghost">Nuestra historia</a><a href="https://wa.me/573204364411?text=Hola%20GovData%2C%20quiero%20informaci%C3%B3n" class="btn ghost" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><button class="btn ghost" id="instalar" hidden>Instalar la app</button></div>
 <p class="small" id="ioshint" hidden style="margin-top:10px">En iPhone: toca Compartir y luego "Agregar a pantalla de inicio".</p>
 </div>
 <div class="heroart"><img src="alcalde.svg" alt="Alcalde municipal revisando su alcaldía en el celular" width="420" height="440">
