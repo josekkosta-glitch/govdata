@@ -1,0 +1,423 @@
+{
+ "documentos_plan": [
+  [
+   "Plan de Desarrollo \"Tena será diferente\" 2024–2027",
+   "https://www.tena-cundinamarca.gov.co/planes/plan-de-desarrollo-municipal-tena-sera-diferente2024"
+  ],
+  [
+   "Plan indicativo del plan de desarrollo",
+   "https://www.tena-cundinamarca.gov.co/planes/plan-indicativo-plan-de-desarrollo-tena-sera-diferente"
+  ],
+  [
+   "Evaluación del plan de desarrollo 2024",
+   "https://www.tena-cundinamarca.gov.co/planes/evaluacion-plan-de-desarrollo-tena-sera-diferente-2024"
+  ],
+  [
+   "Seguimiento oficial en SisPT (DNP)",
+   "https://sispt.dnp.gov.co/"
+  ]
+ ],
+ "politicas": [
+  {
+   "id": "animal",
+   "nombre": "Política Pública Municipal de Protección y Bienestar Animal 2021–2033",
+   "estado": "Formulada: documento técnico con plan de acción. Acto de adopción por confirmar",
+   "nivel": 1,
+   "lider": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico",
+   "periodos": [
+    [
+     "Inmediato",
+     2022,
+     2023
+    ],
+    [
+     "Corto plazo",
+     2024,
+     2027
+    ],
+    [
+     "Mediano plazo",
+     2028,
+     2031
+    ],
+    [
+     "Largo plazo",
+     2032,
+     2033
+    ]
+   ],
+   "claves": [
+    "animal",
+    "fauna",
+    "mascota",
+    "canino",
+    "felino",
+    "zoonos",
+    "esteriliz"
+   ],
+   "fuente": "Documento técnico de la política (POLITICAANIMATENA), plan de acción por ejes",
+   "acciones": [
+    {
+     "eje": "Atención integral a animales domésticos, silvestres y seguimiento a condiciones de producción",
+     "linea": "Contingencias",
+     "accion": "Generar un programa de esterilizar caninos y felinos en territorios de manera masiva, permanente y el gratuita en los sectores más vulnerables (población sisbenizada en el municipio, animales comunitarios, y en condición de calle)",
+     "base": "1305",
+     "indicador": "Número de Caninos y felinos / Número de caninos y felinos Esterilizados",
+     "total": 7200.0,
+     "p": [
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Atención integral a animales domésticos, silvestres y seguimiento a condiciones de producción",
+     "linea": "Contingencias",
+     "accion": "Definir e implementar la aplicación e multas, costos para el victimario brindando atención integral para animales aprehendidos preventivamente por la policía en casos de maltrato animal",
+     "base": "101",
+     "indicador": "Número de denuncias/ Número de multas",
+     "total": 1.0,
+     "p": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Atención integral a animales domésticos, silvestres y seguimiento a condiciones de producción",
+     "linea": "Protocolos y procedimientos de atención",
+     "accion": "Construcción de una ruta estándar que permita definir las responsabilidades de los actores en cada caso. Actualización y adopción de los protocolos y procedimientos que se requieran para brindar apoyo en las atenciones veterinarias primarias para la población vulnerable, que afectan el bienestar animal",
+     "base": "277",
+     "indicador": "Número de protocolos y procedimientos / Número de protocolos realizados",
+     "total": 1.0,
+     "p": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Atención integral a animales domésticos, silvestres y seguimiento a condiciones de producción",
+     "linea": "Verificación de condiciones en predios pecuarios denunciados",
+     "accion": "Realizar visitas y seguimientos a condiciones de bienestar en producción, articulación con inspección de policía. (Incluyendo criaderos caninos, refugios o concentraciones de animales)",
+     "base": "11",
+     "indicador": "Número de solicitudes/ número de seguimientos",
+     "total": 1.0,
+     "p": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo en bienestar animal",
+     "linea": "Bienestar de Mascotas “Protegiendo huellitas”",
+     "accion": "Contar con un centro de urgencias veterinarias.",
+     "base": "0",
+     "indicador": "Número de centros condicionados",
+     "total": 1.0,
+     "p": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo en bienestar animal",
+     "linea": "Bienestar de Mascotas “Protegiendo huellitas”",
+     "accion": "Estrategias para la atención de animales familias de bajos ingresos inscritas a SISBEN.",
+     "base": "227",
+     "indicador": "Número de animales atendidos",
+     "total": 300.0,
+     "p": [
+      300.0,
+      300.0,
+      300.0,
+      300.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo en bienestar animal",
+     "linea": "Bienestar de Mascotas “Protegiendo huellitas”",
+     "accion": "Gestionar adquisición de transporte para la atención de urgencias veterinarias y transporte de animales.",
+     "base": "0",
+     "indicador": "Transportes adquiridos y/o gestionados",
+     "total": 1.0,
+     "p": [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo en bienestar animal",
+     "linea": "Bienestar de Mascotas “Protegiendo huellitas”",
+     "accion": "Gestionar la realización de campañas de vacunación casa a casa o en jornadas masivas.",
+     "base": "76",
+     "indicador": "Campañas y/o jornadas realizadas",
+     "total": 200.0,
+     "p": [
+      50.0,
+      50.0,
+      50.0,
+      50.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo en bienestar animal",
+     "linea": "Bienestar de Mascotas “Protegiendo huellitas”",
+     "accion": "Fortalecimiento de las estrategias preventivas ante situaciones que amenacen la salud pública o el bienestar de los animales.",
+     "base": "0",
+     "indicador": "Estrategias preventivas programadas/ Estrategias preventivas programadas",
+     "total": 32.0,
+     "p": [
+      2.0,
+      10.0,
+      10.0,
+      10.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo en bienestar animal",
+     "linea": "Bienestar de Mascotas “Protegiendo huellitas”",
+     "accion": "Elaborar plan padrino responsable de protección animal en empresas, colegios públicos y privados, entidades para promover el no abandono de caninos y felinos, la tenencia responsable, derechos y deberes, así como la adecuada convivencia ciudadana con animales.",
+     "base": "0",
+     "indicador": "Número de planes elaborados",
+     "total": 13.0,
+     "p": [
+      1.0,
+      4.0,
+      4.0,
+      4.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo en bienestar animal",
+     "linea": "Salvaguardar y Proteger animales silvestres",
+     "accion": "Establecer una ruta de atención y cuidado de los animales silvestres y/o en vía de extensión.",
+     "base": "11",
+     "indicador": "Animales silvestres rescatados en las rutas de atención implementadas",
+     "total": null,
+     "p": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo en bienestar animal",
+     "linea": "Salvaguardar y Proteger animales silvestres",
+     "accion": "Establecer salvaguardas comunitarias para el cuidado y protección de animales silvestres.",
+     "base": "0",
+     "indicador": "Número de salvaguardas comunitarios",
+     "total": 1.0,
+     "p": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Educativo y cultural para el cuidado y protección animal",
+     "linea": "Cultura ciudadana del cuidado para la protección y el bienestar animal",
+     "accion": "Realizar charlas y capacitaciones para incentivar una cultura ciudadana de respeto, protección, convivencia, buen trato y responsabilidad hacia los animales.",
+     "base": "52",
+     "indicador": "Número de charlas y/o capacitaciones realizadas",
+     "total": 380.0,
+     "p": [
+      80.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Educativo y cultural para el cuidado y protección animal",
+     "linea": "Cultura ciudadana del cuidado para la protección y el bienestar animal",
+     "accion": "Elaborar e implementar programa de comunicación masiva en medios, redes sociales, eventos culturales, deportivos, turísticos y cualquiera que se realice en espacios públicos para promover el no abandono de caninos y felinos, la tenencia responsable, derechos y deberes, así como la adecuada convivencia ciudadana con animales.",
+     "base": "0",
+     "indicador": "Programas de comunicación realizados",
+     "total": 15.0,
+     "p": [
+      3.0,
+      4.0,
+      4.0,
+      4.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Educativo y cultural para el cuidado y protección animal",
+     "linea": "Cultura ciudadana del cuidado para la protección y el bienestar animal",
+     "accion": "Acciones educativas que acompañen la gestión institucional, conducentes a generar compromiso ciudadano, buenas prácticas y eficacia de los proyectos misionales con la fauna.",
+     "base": "0",
+     "indicador": "Número de Acciones educativas realizadas",
+     "total": 26.0,
+     "p": [
+      2.0,
+      8.0,
+      8.0,
+      8.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Educativo y cultural para el cuidado y protección animal",
+     "linea": "Gestión del conocimiento para la protección",
+     "accion": "Gestionar o realizar campañas de seguridad vial y no abandono para prevenir accidentes con los animales como víctimas y como victimarios.",
+     "base": "0",
+     "indicador": "Campañas de seguridad vial y abandono realizadas",
+     "total": 52.0,
+     "p": [
+      4.0,
+      16.0,
+      16.0,
+      16.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Educativo y cultural para el cuidado y protección animal",
+     "linea": "y el bienestar animal a través de la educación",
+     "accion": "Gestionar y mantener actualizado en la página web institucional los derechos y deberes de los ciudadanos con animales, normatividad vigente, cartillas, rendición de cuentas, registro de animales, actividades y opción de denuncia anónima para casos de maltrato animal",
+     "base": "0",
+     "indicador": "Actualizaciones de página web realizada",
+     "total": null,
+     "p": [
+      80.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Educativo y cultural para el cuidado y protección animal",
+     "linea": "y el bienestar animal a través de la educación",
+     "accion": "Gestionar la creación y apoyo a 10 grupos de niños y jóvenes guardianes de los animales en colegios, veredas, barrios, que permita brindar espacios para el liderazgo infantil y juvenil a través de actividades culturales, artísticas, deportivas, turísticas y educativas para promover la protección, solidaridad y bienestar animal.",
+     "base": "0",
+     "indicador": "Número de grupos creados",
+     "total": 25.0,
+     "p": [
+      1.0,
+      8.0,
+      8.0,
+      8.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Social y apropiación de la política pública",
+     "linea": "Participación ciudadana por el cuidado y protección animal",
+     "accion": "Gestionar y fortalecer espacios de participación ciudadana a nivel municipal",
+     "base": "0",
+     "indicador": "Número de Espacios fortalecidos",
+     "total": 13.0,
+     "p": [
+      1.0,
+      4.0,
+      4.0,
+      4.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Social y apropiación de la política pública",
+     "linea": "Participación ciudadana por el cuidado y protección animal",
+     "accion": "Gestionar y fortalecer la operatividad de la Junta Defensora de Animales",
+     "base": "1",
+     "indicador": "Fortalecimientos realizados",
+     "total": 13.0,
+     "p": [
+      1.0,
+      4.0,
+      4.0,
+      4.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Social y apropiación de la política pública",
+     "linea": "Participación ciudadana por el cuidado y protección animal",
+     "accion": "Consolidar en Tena la semana de la protección y bienestar animal en la primera semana del mes de octubre que permita fortalecer la presente política pública.",
+     "base": "2",
+     "indicador": "Eventos Realizados",
+     "total": 15.0,
+     "p": [
+      3.0,
+      4.0,
+      4.0,
+      4.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Social y apropiación de la política pública",
+     "linea": "Participación ciudadana por el cuidado y protección animal",
+     "accion": "Utilizar los medios de información de la Alcaldía de Tena (Página web) para dar a conocer las campañas, convocatorias, jornadas y eventos relacionados a la Protección y Bienestar animal",
+     "base": "60",
+     "indicador": "Número campañas de medios utilizados",
+     "total": null,
+     "p": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Social y apropiación de la política pública",
+     "linea": "Participación ciudadana por el cuidado y protección animal",
+     "accion": "Adopción, actualización, consolidación coordinación de sistemas de información institucional que optimicen la gestión sobre los diferentes procesos adelantados con la fauna en el Municipio de Tena. (Por ejemplo, campañas visuales donde prohíbe la caza de animales silvestres)",
+     "base": "0",
+     "indicador": "Campañas programadas / campañas realizadas",
+     "total": 7.0,
+     "p": [
+      1.0,
+      2.0,
+      2.0,
+      2.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    },
+    {
+     "eje": "Desarrollo Social y apropiación de la política pública",
+     "linea": "Fortalecimiento institucional que garantice el bienestar y protección animal",
+     "accion": "Fortalecer red de amigos de la fauna silvestre",
+     "base": "",
+     "indicador": "Red fortalecida",
+     "total": 1.0,
+     "p": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "responsable": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico"
+    }
+   ]
+  }
+ ]
+}

@@ -191,12 +191,16 @@ def guardar(raiz, paq, r):
     prev = os.path.join(raiz, f"data/premium/{DANE}.json")
     if os.path.exists(prev):
         viejo = json.load(open(prev, encoding="utf-8"))
-        for k in ("seguimiento", "organigrama"):
+        for k in ("seguimiento", "organigrama", "politicas", "documentos_plan"):
             if k in viejo and k not in paq:
                 paq[k] = viejo[k]
     org = os.path.join(raiz, f"data/premium/org_{DANE}.json")
     if "organigrama" not in paq and os.path.exists(org):
         paq["organigrama"] = json.load(open(org, encoding="utf-8"))
+    pol = os.path.join(raiz, f"data/premium/politicas_{DANE}.json")
+    if os.path.exists(pol):
+        pp = json.load(open(pol, encoding="utf-8"))
+        paq["politicas"], paq["documentos_plan"] = pp["politicas"], pp["documentos_plan"]
     s = json.dumps(paq, ensure_ascii=False)
     open(os.path.join(raiz, f"data/premium/{DANE}.json"), "w", encoding="utf-8").write(s)
     tag = "$govdata$"

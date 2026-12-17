@@ -1,0 +1,789 @@
+{
+ "documentos_plan": [
+  [
+   "Plan de Desarrollo \"Villavicencio Somos Todos\" 2024–2027",
+   "https://appback.villavicencio.gov.co/download/4035"
+  ],
+  [
+   "Acuerdo 611 de 2024 (adopta el plan)",
+   "https://appback.villavicencio.gov.co/download/4030"
+  ],
+  [
+   "Plan plurianual de inversiones",
+   "https://appback.villavicencio.gov.co/download/4032"
+  ],
+  [
+   "Matriz estratégica",
+   "https://appback.villavicencio.gov.co/download/4631"
+  ],
+  [
+   "Acuerdo 738 de 2026 (modifica el artículo 3)",
+   "https://appback.villavicencio.gov.co/download/127936"
+  ],
+  [
+   "Carpeta de documentos del plan",
+   "https://app.villavicencio.gov.co/documentos/1/215"
+  ],
+  [
+   "Seguimiento oficial en SisPT (DNP)",
+   "https://sispt.dnp.gov.co/"
+  ]
+ ],
+ "politicas": [
+  {
+   "id": "patrimonio",
+   "nombre": "Política Pública de Patrimonio Cultural 2026–2035",
+   "estado": "Proyecto de acuerdo para el Concejo. Sanción por confirmar",
+   "nivel": 2,
+   "lider": "Corporación Cultural Municipal (CORCUMVI)",
+   "periodos": [
+    [
+     "Corto plazo",
+     2026,
+     2027
+    ],
+    [
+     "Mediano plazo",
+     2028,
+     2031
+    ],
+    [
+     "Largo plazo",
+     2032,
+     2035
+    ]
+   ],
+   "claves": [
+    "patrimonio",
+    "bienes de interes cultural",
+    "memoria",
+    "museo",
+    "vigia"
+   ],
+   "fuente": "Plan de acción de la política y proyecto de acuerdo",
+   "acciones": [
+    {
+     "eje": "Eje transversal No. 1 \"Conocimiento Vivo: Patrimonio que se Investiga y se comparte\"",
+     "accion": "Mediante ejercicios participativos de caracterización en el municipio de Villavicencio: desarrollar productos de divulgación y valoración de bienes materiales muebles e inmuebles del patrimonio cultural en el municipio de Villavicencio.",
+     "meta": "Productos de divulgación y valoración publicados entre 2026–2035 de bienes materiales muebles e inmuebles del patrimonio cultural en el municipio de Villavicencio.",
+     "base": "1",
+     "indicador": "Número de productos publicados sobre patrimonio cultural material",
+     "resultado": "% en la producción documental sobre patrimonio cultural material",
+     "total": 10.0,
+     "p": [
+      2.0,
+      4.0,
+      4.0
+     ],
+     "aliados": "Universidades / SENA / Ministerio de Cultura",
+     "responsable": "CORCUMVI"
+    },
+    {
+     "eje": "Eje transversal No. 1 \"Conocimiento Vivo: Patrimonio que se Investiga y se comparte\"",
+     "accion": "Mediante ejercicios participativos: Identificar y caracterizar manifestaciones inmateriales del patrimonio cultural en el municipio de Villavicencio.",
+     "meta": "Productos de divulgación y valoración publicados entre 2026–2035 de patrimonio cultural Inmaterial.",
+     "base": "0",
+     "indicador": "Número de productos publicados sobre patrimonio cultural inmaterial",
+     "resultado": "% en la producción documental sobre patrimonio cultural Inmaterial",
+     "total": 10.0,
+     "p": [
+      2.0,
+      4.0,
+      4.0
+     ],
+     "aliados": "Universidades / SENA / Ministerio de Cultura",
+     "responsable": "CORCUMVI"
+    },
+    {
+     "eje": "Eje transversal No. 1 \"Conocimiento Vivo: Patrimonio que se Investiga y se comparte\"",
+     "accion": "En el marco de los programas de horas sociales, incentivar la investigación en los colegios públicos y privados de Villavicencio, en los niveles de básica secundaria (grados 6° a 9°) y media (grados 10° y 11°), así como de centros de educación técnica, tecnológica y superior, promoviendo la participación estudiantil en semilleros de investigación orientados a la colaboración de inventarios, prácticas de conservación y procesos de reconocimiento del patrimonio cultural material e inmaterial del municipio.",
+     "meta": "Vincular 300 estudiantes a semilleros de investigación patrimonial durante 2026–2035.",
+     "base": "0",
+     "indicador": "Número de estudiantes vinculados en semilleros",
+     "resultado": "% de colegios con semilleros de patrimonio activos/ % porcentajes de colegios existentes",
+     "total": 300.0,
+     "p": [
+      60.0,
+      120.0,
+      120.0
+     ],
+     "aliados": "Colegios públicos y privados / Instituciones técnicas, tecnólogas y de educación superior",
+     "responsable": "Secretaria de Educación / CORCUMVI"
+    },
+    {
+     "eje": "Eje transversal No. 1 \"Conocimiento Vivo: Patrimonio que se Investiga y se comparte\"",
+     "accion": "Diseñar, editar y publicar anualmente cartillas pedagógicas físicas y/o digitales (Villavo: diversidad de culturas) sobre patrimonio material e inmaterial de Villavicencio, orientadas a la sensibilización ciudadana, la apropiación social del conocimiento y el fortalecimiento de la identidad cultural; monumentos, expresiones artísticas, población diferencial, gastronomía, artesanías, talabartería, entre otras.",
+     "meta": "Publicar anualmente una cartilla sobre patrimonio material e inmaterial física y/o digital.",
+     "base": "0",
+     "indicador": "Número de cartillas publicadas (una anual)",
+     "resultado": "% de cartillas publicadas sobre patrimonio material e inmaterial física y/o digital.",
+     "total": 10.0,
+     "p": [
+      2.0,
+      4.0,
+      4.0
+     ],
+     "aliados": "Medios de Comunicación / Instituciones Educativas / Universidades",
+     "responsable": "Secretaria de Educación / CORCUMVI"
+    },
+    {
+     "eje": "Eje transversal No. 1 \"Conocimiento Vivo: Patrimonio que se Investiga y se comparte\"",
+     "accion": "Promover encuentros académicos y comunitarios (foros, conversatorios, congresos, simposios, etc.) sobre patrimonio cultural.",
+     "meta": "Encuentros académicos y comunitarios realizados (En septiembre como mes del patrimonio).",
+     "base": "0",
+     "indicador": "Número de encuentros académicos realizados",
+     "resultado": "Número de participantes en cada encuentro",
+     "total": 10.0,
+     "p": [
+      2.0,
+      4.0,
+      4.0
+     ],
+     "aliados": "Universidades / Ministerio de Cultura",
+     "responsable": "Secretaria de Educación / CORCUMVI / Despacho de Alcaldía Municipal"
+    },
+    {
+     "eje": "Eje transversal No. 1 \"Conocimiento Vivo: Patrimonio que se Investiga y se comparte\"",
+     "accion": "Desarrollo e implementación de sistemas de información y gestión documental sobre patrimonio cultural.",
+     "meta": "Crear e implementar un micrositio donde se consolide la información del patrimonio cultural de Villavicencio, garantizando el acceso libre para consulta.",
+     "base": "0",
+     "indicador": "1 micrositio institucional creado y en funcionamiento",
+     "resultado": "% de usuarios (internos y externos) que acceden y consultan información patrimonial",
+     "total": 1.0,
+     "p": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "aliados": "CORCUMVI / Archivo General del Municipio / Secretaría de Cultura Departamental / Universidades",
+     "responsable": "CORCUMVI"
+    },
+    {
+     "eje": "Eje transversal No. 1 \"Conocimiento Vivo: Patrimonio que se Investiga y se comparte\"",
+     "accion": "Actualizar el documento \"Fichas de inventario de bienes culturales inmuebles, centro fundacional de Villavicencio\".",
+     "meta": "Actualización del documento \"Fichas de inventario de bienes culturales inmuebles, centro fundacional de Villavicencio\".",
+     "base": "1",
+     "indicador": "2 actualizaciones del documento",
+     "resultado": "% de actualizaciones del documento",
+     "total": 2.0,
+     "p": [
+      0.0,
+      1.0,
+      1.0
+     ],
+     "aliados": "Universidades / Alcaldía municipal",
+     "responsable": "CORCUMVI"
+    },
+    {
+     "eje": "Eje transversal No. 1 \"Conocimiento Vivo: Patrimonio que se Investiga y se comparte\"",
+     "accion": "Implementar acciones de mantenimiento periódico de monumentos y esculturas de atractivo turístico.",
+     "meta": "Mantenimiento de monumentos y esculturas en la ciudad de Villavicencio.",
+     "base": "13",
+     "indicador": "Número de monumentos intervenidos",
+     "resultado": "Número de monumentos con mantenimiento implementado",
+     "total": 13.0,
+     "p": [
+      2.0,
+      5.0,
+      6.0
+     ],
+     "aliados": "CORCUMVI / Alcaldía de Villavicencio",
+     "responsable": "Instituto de Turismo de Villavicencio / Secretaría de Catastro y espacio público"
+    },
+    {
+     "eje": "Eje Transversal No. 2 \"Guardianes del patrimonio cultural\"",
+     "accion": "Fortalecer los museos comunitarios existentes en el municipio de Villavicencio.",
+     "meta": "Fortalecimiento de los museos comunitarios existentes en el municipio.",
+     "base": "9",
+     "indicador": "Museos fortalecidos",
+     "resultado": "Número de visitantes al museo por año",
+     "total": 9.0,
+     "p": [
+      1.0,
+      4.0,
+      4.0
+     ],
+     "aliados": "Ministerio de Cultura / Universidades",
+     "responsable": "Instituto de Turismo de Villavicencio / CORCUMVI"
+    },
+    {
+     "eje": "Eje Transversal No. 2 \"Guardianes del patrimonio cultural\"",
+     "accion": "Intervenir espacios de Villavicencio artísticamente con temática patrimonial.",
+     "meta": "Espacios intervenidos artísticamente con temática patrimonial.",
+     "base": "28",
+     "indicador": "Número de intervenciones realizadas",
+     "resultado": "% de espacios intervenidos",
+     "total": 28.0,
+     "p": [
+      6.0,
+      11.0,
+      11.0
+     ],
+     "aliados": "Planeación Municipal / Propietarios",
+     "responsable": "Instituto de Turismo de Villavicencio / CORCUMVI"
+    },
+    {
+     "eje": "Eje Transversal No. 3 “Pedagogía del patrimonio\"",
+     "accion": "Diseñar e implementar cursos de formación para Vigías del Patrimonio en alianza con universidades, colegios, Ministerio de Cultura y agrupaciones y colectivos sociales.",
+     "meta": "Vigías formados al 2035.",
+     "base": "4",
+     "indicador": "Número de vigías formados",
+     "resultado": "% de vigías activos",
+     "total": 100.0,
+     "p": [
+      20.0,
+      40.0,
+      40.0
+     ],
+     "aliados": "Ministerio de Cultura / Universidades / Colegios públicos y privados",
+     "responsable": "CORCUMVI / Secretaria de Educación / Instituto de Turismo de Villavicencio"
+    },
+    {
+     "eje": "Eje Transversal No. 3 “Pedagogía del patrimonio\"",
+     "accion": "Fortalecer las rutas de turismo cultural patrimonial guiadas por estudiantes y vigías, vinculando colegios públicos y privados.",
+     "meta": "Rutas de turismo cultural patrimonial fortalecidas.",
+     "base": "5",
+     "indicador": "Número de rutas de turismo cultural patrimonial fortalecidas",
+     "resultado": "Número de participantes en rutas de turismo cultural patrimonial",
+     "total": 5.0,
+     "p": [
+      3.0,
+      1.0,
+      1.0
+     ],
+     "aliados": "Instituto de Turismo de Villavicencio / Colegios públicos y privados",
+     "responsable": "CORCUMVI / Secretaria de Educación"
+    },
+    {
+     "eje": "Eje Transversal No. 3 “Pedagogía del patrimonio\"",
+     "accion": "Desarrollar cursos cortos orientados a actores del turismo cultural y líderes comunitarios.",
+     "meta": "Cursos del turismo cultural y líderes comunitario ofrecidos.",
+     "base": "5",
+     "indicador": "Número de cursos implementados",
+     "resultado": "Número de personas capacitadas",
+     "total": 80.0,
+     "p": [
+      16.0,
+      32.0,
+      32.0
+     ],
+     "aliados": "SENA / Cámara de Comercio / Instituto de Turismo de Villavicencio / Secretaría TICS",
+     "responsable": "CORCUMVI / Instituto de Turismo de Villavicencio"
+    },
+    {
+     "eje": "Eje Transversal No. 4 \"Voces del patrimonio: comunicación e identidad\"",
+     "accion": "Fortalecer proceso de valoración y divulgación del patrimonio cultural.",
+     "meta": "Diseñar estrategias transmedia para fortalecer la valoración social del patrimonio cultural material e inmaterial.",
+     "base": "0",
+     "indicador": "Número de estrategias transmedia diseñadas e implementadas",
+     "resultado": "Audiencia que visualiza el contenido",
+     "total": 10.0,
+     "p": [
+      2.0,
+      4.0,
+      4.0
+     ],
+     "aliados": "Medios de comunicación comunitarios y públicos regional, productoras audiovisuales del territorio, alianzas con influencers, youtubers u otros",
+     "responsable": "CORCUMVI"
+    },
+    {
+     "eje": "Eje Transversal No. 4 \"Voces del patrimonio: comunicación e identidad\"",
+     "accion": "Desarrollar una agenda de actividades, convocatorias u eventos (concursos, jornadas, festivales, eventos culturales u otros) para la promoción y apropiación del patrimonio cultural.",
+     "meta": "Eventos desarrollados por año.",
+     "base": "4",
+     "indicador": "Número de actividades realizadas con énfasis en la promoción y apropiación del patrimonio cultual material e inmaterial",
+     "resultado": "Número de participantes",
+     "total": 40.0,
+     "p": [
+      8.0,
+      16.0,
+      16.0
+     ],
+     "aliados": "Instituto de Turismo / Policía comunitaria y turismo / Instituciones educativas / Medios de comunicación",
+     "responsable": "CORCUMVI"
+    }
+   ]
+  },
+  {
+   "id": "cultura",
+   "nombre": "Política Pública de Cultura Ciudadana 2026–2035",
+   "estado": "En formulación (versión 2, noviembre de 2025)",
+   "nivel": 1,
+   "lider": "CORCUMVI con secretarías corresponsables",
+   "periodos": [
+    [
+     "Corto plazo",
+     2026,
+     2027
+    ],
+    [
+     "Mediano plazo",
+     2028,
+     2031
+    ],
+    [
+     "Largo plazo",
+     2032,
+     2035
+    ]
+   ],
+   "claves": [
+    "cultura ciudadana",
+    "convivencia",
+    "civic",
+    "comportamiento"
+   ],
+   "fuente": "Plan de acción de la política (borrador)",
+   "acciones": [
+    {
+     "eje": "EJE ESTRATÉGICO No1: ¡Pilotos del Cambio! (La Vía es de Todos)",
+     "objetivo": "Lograr la internalización de normas viales por convicción.",
+     "linea": "1.1. Conducción Cívica y Autorregulación.",
+     "accion": "Diseñar e implementar el programa \"Motociclista por la Vida\" (para jóvenes moteros) con enfoque en corresponsabilidad, respeto y normas viales, utilizando humor y estrategias disruptivas.",
+     "base": "1",
+     "indicador": "Nº de jóvenes motociclistas formados y certificados.",
+     "resultado": "% de reducción de infracciones y siniestralidad de motociclistas",
+     "total": 500.0,
+     "p": [
+      100.0,
+      200.0,
+      200.0
+     ],
+     "responsable": "Secretaría de Movilidad, Medios Digitales, Colectivos Juveniles. CORCUMVI"
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No1: ¡Pilotos del Cambio! (La Vía es de Todos)",
+     "objetivo": "Lograr la internalización de normas viales por convicción.",
+     "linea": "1.1. Conducción Cívica y Autorregulación.",
+     "accion": "Diseñar e implementar el programa \"Motociclista por la Vida\" (para jóvenes moteros) con enfoque en corresponsabilidad, respeto y normas viales, utilizando humor y estrategias disruptivas.",
+     "base": "1",
+     "indicador": "Nº de sesiones/talleres pedagógicos realizados.",
+     "resultado": "% de reducción de infracciones y siniestralidad de motociclistas",
+     "total": 50.0,
+     "p": [
+      10.0,
+      20.0,
+      20.0
+     ],
+     "responsable": "Secretaría de Movilidad, Medios Digitales, Colectivos Juveniles. CORCUMVI"
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No1: ¡Pilotos del Cambio! (La Vía es de Todos)",
+     "objetivo": "Lograr la internalización de normas viales por convicción.",
+     "linea": "1.1. Conducción Cívica y Autorregulación.",
+     "accion": "Diseñar e implementar el programa \"Motociclista por la Vida\" (para jóvenes moteros) con enfoque en corresponsabilidad, respeto y normas viales, utilizando humor y estrategias disruptivas.",
+     "base": "",
+     "indicador": "Nº de contenidos pedagógicos humorísticos creados (videos, sketches, memes educativos).",
+     "resultado": "% de reducción de infracciones y siniestralidad de motociclistas",
+     "total": 120.0,
+     "p": [
+      24.0,
+      48.0,
+      48.0
+     ],
+     "responsable": "Secretaría de Movilidad, Medios Digitales, Colectivos Juveniles. CORCUMVI"
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No1: ¡Pilotos del Cambio! (La Vía es de Todos)",
+     "objetivo": "Fortalecer la cohesión social mediante la confianza institucional.",
+     "linea": "1.2. Intervenciones de Convivencia Urbana.",
+     "accion": "Implementar la estrategia \"El Semáforo Ético\" (Mockusiana) en cruces de alto riesgo, donde la sanción es social y se fomenta la autorregulación.",
+     "base": "",
+     "indicador": "Nº de intersecciones/ cruces intervenidos con el Semáforo Ético.",
+     "resultado": "Nivel de percepción ciudadana sobre el respeto de normas de tránsito (aumento del promedio 3.93).",
+     "total": 50.0,
+     "p": [
+      10.0,
+      20.0,
+      20.0
+     ],
+     "responsable": "Secretaría de Movilidad, Policía de Tránsito, JAC. CORCUMVI"
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No1: ¡Pilotos del Cambio! (La Vía es de Todos)",
+     "objetivo": "Fortalecer la cohesión social mediante la confianza institucional.",
+     "linea": "1.2. Intervenciones de Convivencia Urbana.",
+     "accion": "Implementar la estrategia \"El Semáforo Ético\" (Mockusiana) en cruces de alto riesgo, donde la sanción es social y se fomenta la autorregulación.",
+     "base": "1",
+     "indicador": "Nº de jornadas de sanción social pedagógica realizadas.",
+     "resultado": "Nivel de percepción ciudadana sobre el respeto de normas de tránsito (aumento del promedio 3.93).",
+     "total": 60.0,
+     "p": [
+      12.0,
+      24.0,
+      24.0
+     ],
+     "responsable": "Secretaría de Movilidad, Policía de Tránsito, JAC. CORCUMVI"
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No1: ¡Pilotos del Cambio! (La Vía es de Todos)",
+     "objetivo": "Fortalecer la cohesión social mediante la confianza institucional.",
+     "linea": "1.2. Intervenciones de Convivencia Urbana.",
+     "accion": "Implementar la estrategia \"El Semáforo Ético\" (Mockusiana) en cruces de alto riesgo, donde la sanción es social y se fomenta la autorregulación.",
+     "base": "1",
+     "indicador": "Nº de mimos/ mediadores cívicos capacitados y desplegados.",
+     "resultado": "Nivel de percepción ciudadana sobre el respeto de normas de tránsito (aumento del promedio 3.93).",
+     "total": 38.0,
+     "p": [
+      6.0,
+      16.0,
+      16.0
+     ],
+     "responsable": "Secretaría de Movilidad, Policía de Tránsito, JAC. CORCUMVI"
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No1: ¡Pilotos del Cambio! (La Vía es de Todos)",
+     "objetivo": "Promover una cultura de respeto y empatía en la vía.",
+     "linea": "1.3. Movilidad Incluyente y Peatonal.",
+     "accion": "Lanzar la campaña \"El Andén No es Tuyo, es de Todos\" y \"Villavicencio Camina Contigo\" centrada en accesibilidad y el respeto a personas con discapacidad.",
+     "base": "",
+     "indicador": "Nº de campañas comunicacionales lanzadas y difundidas.",
+     "resultado": "% de ciudadanía que percibe aumento de empatía en la vía.",
+     "total": 10.0,
+     "p": [
+      2.0,
+      4.0,
+      4.0
+     ],
+     "responsable": "Secretaría de Gobierno, Discapacidad, Medios de Comunicación, vendedores informales."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No1: ¡Pilotos del Cambio! (La Vía es de Todos)",
+     "objetivo": "Promover una cultura de respeto y empatía en la vía.",
+     "linea": "1.3. Movilidad Incluyente y Peatonal.",
+     "accion": "Lanzar la campaña \"El Andén No es Tuyo, es de Todos\" y \"Villavicencio Camina Contigo\" centrada en accesibilidad y el respeto a personas con discapacidad.",
+     "base": "",
+     "indicador": "Nº de andenes y zonas peatonales señalizadas con mensajes ciudadanos.",
+     "resultado": "% de ciudadanía que percibe aumento de empatía en la vía.",
+     "total": 50.0,
+     "p": [
+      10.0,
+      20.0,
+      20.0
+     ],
+     "responsable": "Secretaría de Gobierno, Discapacidad, Medios de Comunicación, vendedores informales."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No2:Mi Llano, Mi Casa: Yo No Ensució Aquí",
+     "objetivo": "Aumentar el sentido de pertenencia hacia los ecosistemas locales.",
+     "linea": "2.1. Identidad Llanera y Ecosistema.",
+     "accion": "Crear el programa \"Padrinos del Patrimonio Hídrico\" conectando el orgullo llanero con el cuidado de fuentes hídricas y zonas verdes.",
+     "base": "1",
+     "indicador": "Nº de fuentes hídricas o zonas verdes apadrinadas por comunidad.",
+     "resultado": "Nivel de sentido de pertenencia ambiental (aumento en la valoración del patrimonio natural).",
+     "total": 20.0,
+     "p": [
+      4.0,
+      8.0,
+      8.0
+     ],
+     "responsable": "Secretaría de Ambiente, JAC, Colectivos Ambientales."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No2:Mi Llano, Mi Casa: Yo No Ensució Aquí",
+     "objetivo": "Aumentar el sentido de pertenencia hacia los ecosistemas locales.",
+     "linea": "2.1. Identidad Llanera y Ecosistema.",
+     "accion": "Crear el programa \"Padrinos del Patrimonio Hídrico\" conectando el orgullo llanero con el cuidado de fuentes hídricas y zonas verdes.",
+     "base": "",
+     "indicador": "Nº de padrinos (instituciones, colegios, JAC, ONGs, empresas) vinculados.",
+     "resultado": "Nivel de sentido de pertenencia ambiental (aumento en la valoración del patrimonio natural).",
+     "total": 50.0,
+     "p": [
+      10.0,
+      20.0,
+      20.0
+     ],
+     "responsable": "Secretaría de Ambiente, JAC, Colectivos Ambientales."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No2:Mi Llano, Mi Casa: Yo No Ensució Aquí",
+     "objetivo": "Aumentar el sentido de pertenencia hacia los ecosistemas locales.",
+     "linea": "2.1. Identidad Llanera y Ecosistema.",
+     "accion": "Crear el programa \"Padrinos del Patrimonio Hídrico\" conectando el orgullo llanero con el cuidado de fuentes hídricas y zonas verdes.",
+     "base": "",
+     "indicador": "Nº de jornadas de limpieza, siembra y apropiación realizadas.",
+     "resultado": "Nivel de sentido de pertenencia ambiental (aumento en la valoración del patrimonio natural).",
+     "total": 100.0,
+     "p": [
+      20.0,
+      40.0,
+      40.0
+     ],
+     "responsable": "Secretaría de Ambiente, JAC, Colectivos Ambientales."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No2:Mi Llano, Mi Casa: Yo No Ensució Aquí",
+     "objetivo": "Fortalecer la Internalización de Normas de gestión de residuos.",
+     "linea": "2.2. Pedagogía de Reciclaje y Sanción Social.",
+     "accion": "Implementar el \"Plan Basura Cero: El Llanero Recicla Bien o No Vuelve\", con pedagogía comunitaria continua y sanción social. Porque un lugar limpio es un lugar Seguro.",
+     "base": "",
+     "indicador": "Nº de talleres de pedagogía comunitaria sobre separación en la fuente.",
+     "resultado": "% de aumento de hogares que separan residuos y reducción de puntos críticos de basuras.",
+     "total": 24.0,
+     "p": [
+      4.0,
+      10.0,
+      10.0
+     ],
+     "responsable": "Servicios Públicos, JAC, Medios de Comunicación."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No2:Mi Llano, Mi Casa: Yo No Ensució Aquí",
+     "objetivo": "Fortalecer la Internalización de Normas de gestión de residuos.",
+     "linea": "2.2. Pedagogía de Reciclaje y Sanción Social.",
+     "accion": "Implementar el \"Plan Basura Cero: El Llanero Recicla Bien o No Vuelve\", con pedagogía comunitaria continua y sanción social. Porque un lugar limpio es un lugar Seguro.",
+     "base": "",
+     "indicador": "Nº de puntos limpios instalados y operativos.",
+     "resultado": "% de aumento de hogares que separan residuos y reducción de puntos críticos de basuras.",
+     "total": 100.0,
+     "p": [
+      20.0,
+      40.0,
+      40.0
+     ],
+     "responsable": "Servicios Públicos, JAC, Medios de Comunicación."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No2:Mi Llano, Mi Casa: Yo No Ensució Aquí",
+     "objetivo": "Fortalecer la Internalización de Normas de gestión de residuos.",
+     "linea": "2.2. Pedagogía de Reciclaje y Sanción Social.",
+     "accion": "Implementar el \"Plan Basura Cero: El Llanero Recicla Bien o No Vuelve\", con pedagogía comunitaria continua y sanción social. Porque un lugar limpio es un lugar Seguro.",
+     "base": "",
+     "indicador": "Nº de sanciones sociales pedagógicas aplicadas (no punitivas).",
+     "resultado": "% de aumento de hogares que separan residuos y reducción de puntos críticos de basuras.",
+     "total": 90.0,
+     "p": [
+      30.0,
+      60.0,
+      60.0
+     ],
+     "responsable": "Servicios Públicos, JAC, Medios de Comunicación."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No3 :#VillavoEnModoON (El Chisme Cívico) Hablemos bien de la Ciudad!",
+     "objetivo": "Reconstruir la Confianza Institucional a través de la comunicación.",
+     "linea": "3.1. Narrativas de Confianza y Ejemplo Cívico.",
+     "accion": "Crear el \"Laboratorio de Comunicación Cívica\" en alianza con influencers para producir contenido humorístico y positivo.",
+     "base": "",
+     "indicador": "Nº de influencers, creadores de contenido y medios aliados al laboratorio.",
+     "resultado": "Índice de percepción ciudadana sobre la confianza en autoridades locales (aumento).",
+     "total": 20.0,
+     "p": [
+      4.0,
+      8.0,
+      8.0
+     ],
+     "responsable": "Medios de Comunicación, Actores Digitales, Secretaría de Gobierno."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No3 :#VillavoEnModoON (El Chisme Cívico) Hablemos bien de la Ciudad!",
+     "objetivo": "Reconstruir la Confianza Institucional a través de la comunicación.",
+     "linea": "3.1. Narrativas de Confianza y Ejemplo Cívico.",
+     "accion": "Crear el \"Laboratorio de Comunicación Cívica\" en alianza con influencers para producir contenido humorístico y positivo.",
+     "base": "",
+     "indicador": "Nº de contenidos positivos, humorísticos y virales producidos.",
+     "resultado": "Índice de percepción ciudadana sobre la confianza en autoridades locales (aumento).",
+     "total": 50.0,
+     "p": [
+      10.0,
+      20.0,
+      20.0
+     ],
+     "responsable": "Medios de Comunicación, Actores Digitales, Secretaría de Gobierno."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No3 :#VillavoEnModoON (El Chisme Cívico) Hablemos bien de la Ciudad!",
+     "objetivo": "Reconstruir la Confianza Institucional a través de la comunicación.",
+     "linea": "3.1. Narrativas de Confianza y Ejemplo Cívico.",
+     "accion": "Crear el \"Laboratorio de Comunicación Cívica\" en alianza con influencers para producir contenido humorístico y positivo.",
+     "base": "",
+     "indicador": "Nº de campañas narrativas lanzadas desde el laboratorio o sesiones creativas (co-creación) con jóvenes y comunidad.",
+     "resultado": "Índice de percepción ciudadana sobre la confianza en autoridades locales (aumento).",
+     "total": 50.0,
+     "p": [
+      10.0,
+      20.0,
+      20.0
+     ],
+     "responsable": "Medios de Comunicación, Actores Digitales, Secretaría de Gobierno."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No3 :#VillavoEnModoON (El Chisme Cívico) Hablemos bien de la Ciudad!",
+     "objetivo": "Fortalecer el Sentido de Pertenencia y la cohesión social.",
+     "linea": "3.2. Activación del Capital Moral Colectivo.",
+     "accion": "Lanzar el \"Pacto Cívico por Villavicencio: La Palabra del Llanero Vale\" como campaña sombrilla de compromiso ciudadano.",
+     "base": "",
+     "indicador": "Nº de organizaciones, colegios y empresas adheridas al pacto.",
+     "resultado": "% de ciudadanos que se sienten \"orgullosos de lo villavicense\" y lo traducen en acción cívica.",
+     "total": 60.0,
+     "p": [
+      12.0,
+      24.0,
+      24.0
+     ],
+     "responsable": "Corcumvi, Periodistas, Alcaldía."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No3 :#VillavoEnModoON (El Chisme Cívico) Hablemos bien de la Ciudad!",
+     "objetivo": "Fortalecer el Sentido de Pertenencia y la cohesión social.",
+     "linea": "3.2. Activación del Capital Moral Colectivo.",
+     "accion": "Lanzar el \"Pacto Cívico por Villavicencio: La Palabra del Llanero Vale\" como campaña sombrilla de compromiso ciudadano.",
+     "base": "",
+     "indicador": "Nº de eventos públicos de firma colectiva del pacto realizados.",
+     "resultado": "% de ciudadanos que se sienten \"orgullosos de lo villavicense\" y lo traducen en acción cívica.",
+     "total": 60.0,
+     "p": [
+      12.0,
+      24.0,
+      24.0
+     ],
+     "responsable": "Corcumvi, Periodistas, Alcaldía."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No3 :#VillavoEnModoON (El Chisme Cívico) Hablemos bien de la Ciudad!",
+     "objetivo": "Fortalecer el Sentido de Pertenencia y la cohesión social.",
+     "linea": "3.2. Activación del Capital Moral Colectivo.",
+     "accion": "Lanzar el \"Pacto Cívico por Villavicencio: La Palabra del Llanero Vale\" como campaña sombrilla de compromiso ciudadano.",
+     "base": "",
+     "indicador": "Nº de piezas simbólicas entregadas (ej: “credencial del llanero cumplido”).",
+     "resultado": "% de ciudadanos que se sienten \"orgullosos de lo villavicense\" y lo traducen en acción cívica.",
+     "total": 50.0,
+     "p": [
+      100.0,
+      200.0,
+      200.0
+     ],
+     "responsable": "Corcumvi, Periodistas, Alcaldía."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No 4: Villavicencio 3.0: Código Cívico Actualizado La Clase es en la Calle!",
+     "objetivo": "Consolidar la Pedagogía Ciudadana desde la primera infancia.",
+     "linea": "4.1. Formación Cívica Estructurada.",
+     "accion": "Implementar la \"La Cátedra del Parche\" (Cívica y Cultural)\" en I.E. y Universidades, priorizando la articulación norma-práctica.",
+     "base": "",
+     "indicador": "Nº de I.E. y universidades que incorporan la Cátedra en su plan educativo.",
+     "resultado": "% de participación y representación de grupos diferenciales en la comunicación de la política.",
+     "total": 28.0,
+     "p": [
+      4.0,
+      12.0,
+      12.0
+     ],
+     "responsable": "Secretaría de Educación, I.E., Universidades."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No 4: Villavicencio 3.0: Código Cívico Actualizado La Clase es en la Calle!",
+     "objetivo": "Consolidar la Pedagogía Ciudadana desde la primera infancia.",
+     "linea": "4.1. Formación Cívica Estructurada.",
+     "accion": "Implementar la \"La Cátedra del Parche\" (Cívica y Cultural)\" en I.E. y Universidades, priorizando la articulación norma-práctica.",
+     "base": "",
+     "indicador": "Nº de módulos, guías, recursos y contenidos pedagógicos desarrollados.",
+     "resultado": "% de participación y representación de grupos diferenciales en la comunicación de la política.",
+     "total": 32.0,
+     "p": [
+      8.0,
+      12.0,
+      12.0
+     ],
+     "responsable": "Secretaría de Educación, I.E., Universidades."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No 4: Villavicencio 3.0: Código Cívico Actualizado La Clase es en la Calle!",
+     "objetivo": "Consolidar la Pedagogía Ciudadana desde la primera infancia.",
+     "linea": "4.1. Formación Cívica Estructurada.",
+     "accion": "Implementar la \"La Cátedra del Parche\" (Cívica y Cultural)\" en I.E. y Universidades, priorizando la articulación norma-práctica.",
+     "base": "",
+     "indicador": "Nº de horas de formación impartidas a estudiantes.",
+     "resultado": "% de participación y representación de grupos diferenciales en la comunicación de la política.",
+     "total": 500.0,
+     "p": [
+      100.0,
+      200.0,
+      200.0
+     ],
+     "responsable": "Secretaría de Educación, I.E., Universidades."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No 4: Villavicencio 3.0: Código Cívico Actualizado La Clase es en la Calle!",
+     "objetivo": "Activar el rol protagónico de jóvenes y mujeres.",
+     "linea": "4.2. Laboratorios de Liderazgo y Participación Juvenil.",
+     "accion": "Establecer \"Llanero 360: Identidad Sin Filtros\" como un espacio de liderazgo y participación juvenil incidente.",
+     "base": "",
+     "indicador": "Nº de jóvenes vinculados y formados en liderazgo cívico-cultural.",
+     "resultado": "% de I.E. que implementan la Cátedra de forma continua.",
+     "total": 100.0,
+     "p": [
+      20.0,
+      40.0,
+      40.0
+     ],
+     "responsable": "Colectivos Juveniles, Mujeres, Secretaría de Desarrollo Social."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No 4: Villavicencio 3.0: Código Cívico Actualizado La Clase es en la Calle!",
+     "objetivo": "Activar el rol protagónico de jóvenes y mujeres.",
+     "linea": "4.2. Laboratorios de Liderazgo y Participación Juvenil.",
+     "accion": "Establecer \"Llanero 360: Identidad Sin Filtros\" como un espacio de liderazgo y participación juvenil incidente.",
+     "base": "",
+     "indicador": "Nº de alianzas con colectivos jóvenes y culturales.",
+     "resultado": "% de I.E. que implementan la Cátedra de forma continua.",
+     "total": 20.0,
+     "p": [
+      4.0,
+      8.0,
+      8.0
+     ],
+     "responsable": "Colectivos Juveniles, Mujeres, Secretaría de Desarrollo Social."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No 4: Villavicencio 3.0: Código Cívico Actualizado La Clase es en la Calle!",
+     "objetivo": "Fortalecer el Tejido Social y la Corresponsabilidad Barrial.",
+     "linea": "4.3. Redes Comunitarias de Cultura Ciudadana.",
+     "accion": "Apoyar la creación de \"Comités de Cultura Ciudadana\" barriales o grupos organizados para la acción colectiva y la apropiación de \"Mi Espacio Vale\".",
+     "base": "",
+     "indicador": "Nº de Comités de Cultura Ciudadana creados y formalizados.",
+     "resultado": "Aumento en el promedio de percepción sobre la participación juvenil y en procesos comunitarios",
+     "total": 10.0,
+     "p": [
+      2.0,
+      4.0,
+      4.0
+     ],
+     "responsable": "JAC, Secretaría de Gobierno."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No 4: Villavicencio 3.0: Código Cívico Actualizado La Clase es en la Calle!",
+     "objetivo": "Fortalecer el Tejido Social y la Corresponsabilidad Barrial.",
+     "linea": "4.3. Redes Comunitarias de Cultura Ciudadana.",
+     "accion": "Apoyar la creación de \"Comités de Cultura Ciudadana\" barriales o grupos organizados para la acción colectiva y la apropiación de \"Mi Espacio Vale\".",
+     "base": "",
+     "indicador": "Nº de acciones comunitarias de cuidado del espacio público ejecutadas.",
+     "resultado": "Aumento en el promedio de percepción sobre la participación juvenil y en procesos comunitarios",
+     "total": 50.0,
+     "p": [
+      10.0,
+      20.0,
+      20.0
+     ],
+     "responsable": "JAC, Secretaría de Gobierno."
+    },
+    {
+     "eje": "EJE ESTRATÉGICO No 4: Villavicencio 3.0: Código Cívico Actualizado La Clase es en la Calle!",
+     "objetivo": "Fortalecer el Tejido Social y la Corresponsabilidad Barrial.",
+     "linea": "4.3. Redes Comunitarias de Cultura Ciudadana.",
+     "accion": "Apoyar la creación de \"Comités de Cultura Ciudadana\" barriales o grupos organizados para la acción colectiva y la apropiación de \"Mi Espacio Vale\".",
+     "base": "",
+     "indicador": "Nº de líderes formados en corresponsabilidad ciudadana.",
+     "resultado": "Aumento en el promedio de percepción sobre la participación juvenil y en procesos comunitarios",
+     "total": 20.0,
+     "p": [
+      4.0,
+      8.0,
+      8.0
+     ],
+     "responsable": "JAC, Secretaría de Gobierno."
+    }
+   ]
+  }
+ ]
+}
