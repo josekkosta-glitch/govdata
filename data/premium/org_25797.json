@@ -1,0 +1,257 @@
+{
+ "fuente": "Sitio oficial https://www.tena-cundinamarca.gov.co/alcaldia/organigrama (entregado por el usuario el 2026-12-17)",
+ "direccion": "Casa de Gobierno, Diagonal 3 No. 3-15, Tena, Cundinamarca",
+ "dependencias": [
+  {
+   "nombre": "Despacho del Alcalde",
+   "cargo": "Alcaldesa",
+   "titular": "Carolina Niño Ardila",
+   "correo": "alcaldia@tena-cundinamarca.gov.co",
+   "celular": "310 6988511",
+   "piso": "segundo piso",
+   "depende": null,
+   "claves": [
+    "despacho",
+    "alcald"
+   ]
+  },
+  {
+   "nombre": "Oficina de Control Interno",
+   "cargo": "Jefe",
+   "titular": "Cristina Elizabeth Leaño Roa",
+   "correo": "controlinterno@tena-cundinamarca.gov.co",
+   "celular": "310 6988511",
+   "piso": "primer piso",
+   "depende": "Despacho del Alcalde",
+   "claves": [
+    "control interno"
+   ]
+  },
+  {
+   "nombre": "Secretaría Administrativa y de Gobierno",
+   "cargo": "Secretaria",
+   "titular": "Diana Yanira Nieto Rueda",
+   "correo": "gobierno@tena-cundinamarca.gov.co",
+   "celular": "324 5591069",
+   "piso": "segundo piso",
+   "depende": "Despacho del Alcalde",
+   "claves": [
+    "gobierno",
+    "administrativ",
+    "talento humano",
+    "seguridad",
+    "convivencia",
+    "sistemas",
+    "tic",
+    "comunicaci",
+    "prensa",
+    "juridic"
+   ]
+  },
+  {
+   "nombre": "Oficina de Contratación",
+   "cargo": "Jefe",
+   "titular": "Tatiana Hernández",
+   "correo": "contratacion@tena-cundinamarca.gov.co",
+   "celular": "324 5591069",
+   "piso": "segundo piso",
+   "depende": "Secretaría Administrativa y de Gobierno",
+   "claves": [
+    "contrataci",
+    "contractual"
+   ]
+  },
+  {
+   "nombre": "Oficina de Archivo y Almacén",
+   "cargo": "Jefe",
+   "titular": "Yolima Castañeda Leguizamo",
+   "correo": "archivo@tena-cundinamarca.gov.co",
+   "celular": "324 5591069",
+   "piso": "primer piso",
+   "depende": "Secretaría Administrativa y de Gobierno",
+   "claves": [
+    "archivo",
+    "almac",
+    "document"
+   ]
+  },
+  {
+   "nombre": "Inspección de Convivencia y Paz",
+   "cargo": "Inspector",
+   "titular": "Juan Camilo Ruiz Navarrete",
+   "correo": "inspeccion@tena-cundinamarca.gov.co",
+   "celular": "324 5591067",
+   "piso": "segundo piso",
+   "depende": "Secretaría Administrativa y de Gobierno",
+   "claves": [
+    "inspecci",
+    "polic"
+   ]
+  },
+  {
+   "nombre": "Comisaría de Familia",
+   "cargo": "Comisaria",
+   "titular": "María del Pilar Guerrero",
+   "correo": "comisaria@tena-cundinamarca.gov.co",
+   "celular": "311 5146370",
+   "piso": "primer piso",
+   "depende": "Secretaría Administrativa y de Gobierno",
+   "claves": [
+    "comisar",
+    "familia",
+    "violencia intrafamiliar"
+   ]
+  },
+  {
+   "nombre": "Secretaría de Planeación e Infraestructura",
+   "cargo": "Secretario",
+   "titular": "Julio Roberto Machado",
+   "correo": "planeacion@tena-cundinamarca.gov.co",
+   "celular": "311 5146367",
+   "piso": "primer piso",
+   "depende": "Despacho del Alcalde",
+   "claves": [
+    "planeaci",
+    "infraestructura",
+    "obra",
+    "via",
+    "vial",
+    "sisben",
+    "urban",
+    "catastr",
+    "maquinaria",
+    "acueducto",
+    "alcantarillado",
+    "servicios publicos",
+    "interventor",
+    "topograf",
+    "ingenier"
+   ]
+  },
+  {
+   "nombre": "Oficina de Apoyo Técnico Profesional",
+   "cargo": "Jefe",
+   "titular": "",
+   "correo": "planeacion@tena-cundinamarca.gov.co",
+   "celular": "311 5146367",
+   "piso": "primer piso",
+   "depende": "Secretaría de Planeación e Infraestructura",
+   "claves": [
+    "apoyo tecnico"
+   ]
+  },
+  {
+   "nombre": "Secretaría de Hacienda",
+   "cargo": "Secretaria",
+   "titular": "Angelica Barrera",
+   "correo": "tesoreria@tena-cundinamarca.gov.co",
+   "celular": "310 6662596",
+   "piso": "primer piso",
+   "depende": "Despacho del Alcalde",
+   "claves": [
+    "hacienda",
+    "tesorer",
+    "contab",
+    "impuesto",
+    "predial",
+    "rentas",
+    "financier",
+    "cobro"
+   ]
+  },
+  {
+   "nombre": "Oficina de Presupuesto",
+   "cargo": "Jefe",
+   "titular": "Yenny Rodríguez Herrera",
+   "correo": "presupuesto@tena-cundinamarca.gov.co",
+   "celular": "310 6662596",
+   "piso": "primer piso",
+   "depende": "Secretaría de Hacienda",
+   "claves": [
+    "presupuest"
+   ]
+  },
+  {
+   "nombre": "Secretaría de Desarrollo Social",
+   "cargo": "Secretario",
+   "titular": "Víctor Fabián Garzón Rincón",
+   "correo": "desarrollosocial@tena-cundinamarca.gov.co",
+   "celular": "311 5146364",
+   "piso": "primer piso",
+   "depende": "Despacho del Alcalde",
+   "claves": [
+    "desarrollo social",
+    "adulto mayor",
+    "discapacidad",
+    "infancia",
+    "juventud",
+    "mujer",
+    "victima",
+    "educaci",
+    "social",
+    "familias en accion",
+    "pae",
+    "alimentaci"
+   ]
+  },
+  {
+   "nombre": "Oficina de Salud",
+   "cargo": "Jefe",
+   "titular": "Sandra Liliana García Arevalo",
+   "correo": "pic@tena-cundinamarca.gov.co",
+   "celular": "311 5146364",
+   "piso": "primer piso",
+   "depende": "Secretaría de Desarrollo Social",
+   "claves": [
+    "salud",
+    "pic",
+    "vacun",
+    "enfermer",
+    "medic",
+    "psicolog"
+   ]
+  },
+  {
+   "nombre": "Oficina de Deporte, Cultura y Turismo",
+   "cargo": "Jefe",
+   "titular": "Luz Miryam Vento Galviz",
+   "correo": "decultur@tena-cundinamarca.gov.co",
+   "celular": "311 5146364",
+   "piso": "primer piso",
+   "depende": "Secretaría de Desarrollo Social",
+   "claves": [
+    "deporte",
+    "cultura",
+    "turismo",
+    "escuela de formacion",
+    "musica",
+    "danza",
+    "patinaje",
+    "futbol",
+    "recreaci",
+    "biblioteca",
+    "instructor"
+   ]
+  },
+  {
+   "nombre": "Secretaría de Agricultura, Medio Ambiente y Desarrollo Económico",
+   "cargo": "Secretaria",
+   "titular": "Luz Helena Soto",
+   "correo": "agricultura@tena-cundinamarca.gov.co",
+   "celular": "310 8191703",
+   "piso": "primer piso",
+   "depende": "Despacho del Alcalde",
+   "claves": [
+    "agricult",
+    "agropecuar",
+    "ambient",
+    "desarrollo economico",
+    "rural",
+    "campesin",
+    "veterinar",
+    "umata",
+    "emprend"
+   ]
+  }
+ ]
+}

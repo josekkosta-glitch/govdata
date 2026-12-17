@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from secop_municipios import es_alcaldia, norm
 
 DANE = sys.argv[1]
-PER = sys.argv[2] if len(sys.argv) > 2 else "20260901"
+PER = next((a for a in sys.argv[2:] if a.isdigit()), "20260901")
 HOY = datetime.date.today()
 SISPT = "https://sispt.dnp.gov.co/api/pu"
 
@@ -117,6 +117,47 @@ def plan():
             "sectores": [{k: v for k, v in x.items() if not k.startswith(("numero", "registros"))} for x in sec]}
 
 
+def ingresos(chip):
+    """CUIPO ingresos: presupuesto (22ah-ddsj, columnas corridas en la fuente) y recaudo (9axr-9gnb), hasta 4 niveles."""
+    nivel = lambda c: True  # todas las cuentas, desagregado completo
+    prog = {}
+    for x in soda("22ah-ddsj", **{"$where": f"codigo_entidad='{chip}' AND periodo='{PER}' AND starts_with(ambito_codigo,'1')"}):
+        c = x.get("ambito_codigo") or ""
+        if nivel(c): prog[c] = [x.get("ambito_nombre"), f(x.get("cod_detalle_sectorial")), f(x.get("nom_detalle_sectorial"))]
+    rec = {}
+    for x in soda("9axr-9gnb", **{"$select": "cuenta,nombre_cuenta,sum(total_recaudo::number) as r", "$group": "cuenta,nombre_cuenta",
+                                 "$where": f"codigo_entidad='{chip}' AND periodo='{PER}'"}):
+        c = x.get("cuenta") or ""
+        if nivel(c): rec[c] = [x.get("nombre_cuenta"), f(x.get("r"))]
+    filas = []
+    for c in sorted(set(prog) | set(rec), key=lambda c: [int(p) if p.isdigit() else 0 for p in c.split(".")]):
+        n = (prog.get(c) or rec.get(c))[0]
+        filas.append({"cuenta": c, "nombre": n, "inicial": prog.get(c, [0, 0, 0])[1], "definitivo": prog.get(c, [0, 0, 0])[2], "recaudo": rec.get(c, [0, 0])[1]})
+    return {"periodo": PER, "cuentas": filas}
+
+
+def proyectos(dane, dep):
+    """Proyectos de inversión (DNP, BPIN) localizados en el municipio: xikz-44ja + cf9k-55fw.
+    nivel: municipio (lo formula la alcaldía), departamento (gobernación o región) o nación."""
+    loc = soda("xikz-44ja", **{"$where": f"codigomunicipio='{dane}'"})
+    bp = sorted({x["bpin"] for x in loc if x.get("bpin")})
+    det = []
+    for i in range(0, len(bp), 150):
+        det += soda("cf9k-55fw", **{"$where": "bpin in (" + ",".join(f"'{b}'" for b in bp[i:i + 150]) + ")"})
+    nd = norm(dep).replace(" ", "")
+    out = []
+    for x in det:
+        e = x.get("entidadresponsable") or ""
+        ne = norm(e).replace(" ", "")
+        nivel = "municipio" if ne.endswith(nd) and len(ne) > len(nd) else "departamento" if ne == nd or ne.startswith("region") else "nacion"
+        out.append({"bpin": x.get("bpin"), "nombre": x.get("nombreproyecto"), "estado": x.get("estadoproyecto"), "horizonte": x.get("horizonte"),
+                    "sector": x.get("sector"), "entidad": e, "tipo": (x.get("tipoproyecto") or "").upper(), "nivel": nivel,
+                    "valor": f(x.get("valortotalproyecto")), "vigente": f(x.get("valorvigenteproyecto")),
+                    "obligado": f(x.get("valorobligacionproyecto")), "pagado": f(x.get("valorpagoproyecto"))})
+    out.sort(key=lambda x: (x["horizonte"] or "")[-4:], reverse=True)
+    return {"corte": HOY.isoformat(), "lista": out}
+
+
 def main():
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     mu = json.load(open(os.path.join(raiz, "site/municipios.json"), encoding="utf-8"))
@@ -124,14 +165,42 @@ def main():
     tal = json.load(open(os.path.join(raiz, "data/talento_municipios.json"), encoding="utf-8"))
     chip = next(x["codigo_entidad"] for x in get("https://www.datos.gov.co/resource/d9mu-h6ar.json?" + urllib.parse.urlencode(
         {"$select": "codigo_entidad", "$where": f"periodo='{PER}' AND ambito_codigo='A439' AND codigo_entidad like '%{DANE}'", "$group": "codigo_entidad"})))
+    if "--solo-ingresos" in sys.argv:
+        ruta = os.path.join(raiz, f"data/premium/{DANE}.json")
+        paq = json.load(open(ruta, encoding="utf-8"))
+        paq["ingresos"] = ingresos(chip)
+        paq["proyectos"] = proyectos(DANE, r["dep"])
+        paq["fuentes"]["proyectos"] = "DNP banco de proyectos BPIN (datos.gov.co xikz-44ja y cf9k-55fw)"
+        paq["fuentes"]["ingresos"] = "CUIPO ingresos (datos.gov.co 22ah-ddsj y 9axr-9gnb), periodo " + PER
+        return guardar(raiz, paq, r)
     cts, brutos = contratos(r["dep"], r["m"])
     paq = {"dane": DANE, "municipio": r["m"], "departamento": r["dep"], "generado": HOY.isoformat(),
-           "resumen": r, "presupuesto": presupuesto(chip), "plan": plan(), "contratos": cts,
+           "resumen": r, "presupuesto": presupuesto(chip), "ingresos": ingresos(chip), "proyectos": proyectos(DANE, r["dep"]), "plan": plan(), "contratos": cts,
            "talento": {"corte": tal["corte"], **tal["municipios"].get(DANE, {})},
            "fuentes": {"presupuesto": "CUIPO (datos.gov.co d9mu-h6ar y 4f7r-epif), periodo " + PER,
                        "contratos": f"SECOP Integrado (datos.gov.co rpmr-utcd), {len(cts)} procesos únicos de {brutos} registros, desde {HOY.year - 2}",
+                       "ingresos": "CUIPO ingresos (datos.gov.co 22ah-ddsj y 9axr-9gnb), periodo " + PER,
+                       "proyectos": "DNP banco de proyectos BPIN (datos.gov.co xikz-44ja y cf9k-55fw)",
                        "plan": "DNP SisPT", "talento": "Función Pública, SIGEP II (h8rs-jxum, 2jzx-383z)"}}
+    guardar(raiz, paq, r)
+
+
+def guardar(raiz, paq, r):
     os.makedirs(os.path.join(raiz, "data/premium"), exist_ok=True)
+    # Conserva lo que agregan otros scripts (premium_seguimiento.py y el organigrama oficial)
+    prev = os.path.join(raiz, f"data/premium/{DANE}.json")
+    if os.path.exists(prev):
+        viejo = json.load(open(prev, encoding="utf-8"))
+        for k in ("seguimiento", "organigrama", "politicas", "documentos_plan"):
+            if k in viejo and k not in paq:
+                paq[k] = viejo[k]
+    org = os.path.join(raiz, f"data/premium/org_{DANE}.json")
+    if "organigrama" not in paq and os.path.exists(org):
+        paq["organigrama"] = json.load(open(org, encoding="utf-8"))
+    pol = os.path.join(raiz, f"data/premium/politicas_{DANE}.json")
+    if os.path.exists(pol):
+        pp = json.load(open(pol, encoding="utf-8"))
+        paq["politicas"], paq["documentos_plan"] = pp["politicas"], pp["documentos_plan"]
     s = json.dumps(paq, ensure_ascii=False)
     open(os.path.join(raiz, f"data/premium/{DANE}.json"), "w", encoding="utf-8").write(s)
     tag = "$govdata$"
@@ -141,7 +210,7 @@ def main():
         f"insert into public.paquetes_premium (alcaldia_id, datos, actualizado)\n"
         f"select id, {tag}{s}{tag}::jsonb, now() from public.alcaldias where codigo_dane = '{DANE}'\n"
         f"on conflict (alcaldia_id) do update set datos = excluded.datos, actualizado = now();\n")
-    print(f"{r['m']}: {len(cts)} contratos, {len(paq['plan']['indicadores'])} indicadores, presupuesto {paq['presupuesto']['definitiva']:,.0f}")
+    print(f"{r['m']}: {len(paq['contratos'])} contratos, {len(paq['plan']['indicadores'])} indicadores, presupuesto {paq['presupuesto']['definitiva']:,.0f}")
 
 
 if __name__ == "__main__":
