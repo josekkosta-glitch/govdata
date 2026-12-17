@@ -141,6 +141,30 @@ h1{font-size:40px}.brand img{height:28px!important}.card{padding:16px;border-rad
 .asesor span{display:flex;flex-direction:column;gap:2px}.asesor small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a6410;font-weight:700}.asesor b{font-family:Manrope,Inter,system-ui,sans-serif;font-size:17px}.asesor i{font-style:normal;font-weight:800;color:#0a3a6b}
 @keyframes asesorpulso{0%,100%{box-shadow:0 0 0 0 #e2b23c80}50%{box-shadow:0 0 0 8px #e2b23c00}}
 @media (prefers-reduced-motion:reduce){.asesor img{animation:none}}
+.ash{background:radial-gradient(120% 140% at 100% 0,#1889d6 0,#0a3a6b 55%,#06264a 100%);color:#fff;border-radius:22px;padding:24px;box-shadow:0 14px 40px #0a3a6b40;position:relative;overflow:hidden}
+.ash:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(#f2c04a55,transparent 70%)}
+.ash-hd{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end;position:relative;z-index:1}
+.ash-hd small{color:#f2c04a;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}.ash-hd h2{color:#fff;margin:.15em 0;font-size:clamp(28px,4vw,40px)}.ash-hd p{margin:0;color:#cfe6ff;font-size:14px}
+.ash-big{background:#ffffff14;border:1px solid #ffffff2b;border-radius:16px;padding:12px 18px;backdrop-filter:blur(6px)}.ash-big span,.ash-big small{display:block;color:#cfe6ff;font-size:13px;text-transform:none;letter-spacing:0;font-weight:400}.ash-big b{font-family:Manrope,Inter,system-ui,sans-serif;font-size:28px;color:#f2c04a}
+.ash-rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px;position:relative;z-index:1}
+.kt{display:flex;align-items:center;gap:12px;background:#ffffff10;border-radius:16px;padding:12px}.kt span{display:block;font-weight:700}.kt small{color:#cfe6ff}
+.ring{width:76px;height:76px;flex:none;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#ffffff22 0);display:grid;place-items:center;position:relative}
+.ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#0b3563}.ring b{position:relative;font-family:Manrope,Inter,system-ui,sans-serif;font-size:18px}
+.tls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.tls4{grid-template-columns:repeat(4,1fr)}@media (max-width:1100px){.tls4{grid-template-columns:repeat(2,1fr)}}@media (max-width:640px){.tls,.tls4{grid-template-columns:repeat(2,1fr)}.tl b{font-size:24px}.ash{padding:18px}}
+.tl{border-radius:18px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:2px;box-shadow:0 8px 22px #0a3a6b22;min-height:128px}
+.tl i{font-style:normal;font-size:22px;width:40px;height:40px;border-radius:12px;background:#ffffff26;display:grid;place-items:center;margin-bottom:6px}
+.tl b{font-family:Manrope,Inter,system-ui,sans-serif;font-size:28px;line-height:1.1}.tl span{font-weight:700}.tl small{opacity:.85}
+.t1{background:linear-gradient(135deg,#0a3a6b,#1889d6)}.t2{background:linear-gradient(135deg,#7a5200,#e2b23c)}.t3{background:linear-gradient(135deg,#0f5a4a,#2bb58a)}.t4{background:linear-gradient(135deg,#4b2a7b,#8f63d6)}.t5{background:linear-gradient(135deg,#8a2d3b,#e0647a)}.t6{background:linear-gradient(135deg,#1c3b57,#4a7fa8)}
+.dpto{margin-top:18px;border-radius:22px;padding:20px;background:linear-gradient(135deg,light-dark(#fffaf0,#2a2410),light-dark(#fff1cc,#33290c));border:1px solid #e2c36b}
+.dpto-hd{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}.dpto-hd small{color:#8a6410;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}.dpto-hd h3{margin:.1em 0 0}
+.d1{background:linear-gradient(135deg,#0a3a6b,#2f6fae)}.d2{background:linear-gradient(135deg,#7a5200,#d9a72a)}.d3{background:linear-gradient(135deg,#0f5a4a,#2bb58a)}.d4{background:linear-gradient(135deg,#4b2a7b,#8f63d6)}
+.pjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.pj{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}.pj b{font-size:14px;line-height:1.35}
+.pjbar{height:8px;border-radius:9px;background:light-dark(#e7eef7,#22324a);overflow:hidden}.pjbar i{display:block;height:100%;background:linear-gradient(90deg,#e2b23c,#2bb58a)}
+.als{margin-top:18px;background:var(--card);border-radius:18px;padding:16px;border:1px solid var(--line)}.als h3{margin-top:0}.als>div{display:flex;flex-wrap:wrap;gap:8px}
+.al{padding:8px 12px;border-radius:12px;font-weight:600;font-size:14px}.al-r{background:#ffe3e3;color:#8a1c1c}.al-y{background:#fff3cd;color:#7a5200}.al-b{background:#e3f0ff;color:#0a3a6b}
+.ash-go{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:18px}
+.ash-go button{all:unset;cursor:pointer;text-align:center;padding:14px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:700}.ash-go button i{display:block;font-style:normal;font-size:24px;margin-bottom:4px}.ash-go button:hover{border-color:#e2b23c;box-shadow:0 6px 18px #e2b23c33}.ash-go button:focus-visible{outline:2px solid #1889d6}
 .prem-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px solid #e2c36b;background:linear-gradient(135deg,light-dark(#fffaf0,#2a2410),light-dark(#fff3d6,#33290c));border-radius:16px;padding:18px 20px;margin:16px 0}
 .prem-cta b{font-family:Manrope,Inter,system-ui,sans-serif;font-size:18px}
 .split{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--bg3);margin:8px 0}.split span{display:block;height:100%}
@@ -671,6 +695,7 @@ const PROC=[
 [/barrio|formalizaci|vivienda/,'Misional','Vivienda y hábitat',['Mejoramiento de vivienda','Legalización de barrios','Subsidios de vivienda']],
 [/operativa|apoyo a la gestion|administrativa/,'Apoyo','Recursos físicos',['Bienes, almacén e inventarios','Servicios generales','Mantenimiento de sedes']]];
 const procDe=n=>{const k=nrm(n);return PROC.find(x=>x[0].test(k))||['', 'Apoyo','Por definir con la alcaldía',['Validar con el manual de procesos y procedimientos']]};
+const ALCALDES={'25797':{n:'Carolina',t:'Alcaldesa'},'50001':{n:'Alexander',t:'Alcalde'}};
 let MK=null,PSEC='resumen';const MUESTRAS=['Tena','Villavicencio'];
 const PSECS=[['resumen','Resumen'],['ingresos','Ingresos (CUIPO)'],['gastos','Gastos e inversión (CUIPO)'],['contratos','Contratos (SECOP)'],['plan','Plan de desarrollo (SisPT)'],['proyectos','Proyectos de inversión (BPIN)'],['equipo','Equipo y organigrama']];
 const abrirMuestra=async(u,k)=>{
@@ -777,8 +802,36 @@ const pintaPrem=P=>{
  const tps={};cy.forEach(x=>{tps[x.tipo||'Sin tipo']=(tps[x.tipo||'Sin tipo']||0)+1});const tp1=Object.entries(tps).sort((a,b)=>b[1]-a[1])[0];
  const f1=`Al corte de ${fdate(b.periodo)}, ${P.municipio} tiene un presupuesto de ${pesos(b.definitiva)}: ha comprometido el ${pct(b.compromisos,b.definitiva)}% y pagado el ${pct(b.pagos,b.definitiva)}%${it.definitivo?`, y ha recaudado el ${pct(it.recaudo,it.definitivo)}% de sus ingresos (${pesos(it.recaudo)})`:''}. En el plan de desarrollo "${(P.plan.nombre||'').replace(/^plan de desarrollo( municipal)?\s*/i,'').replace(/"/g,'')}" la eficacia DNP es ${r.ef!=null?nf(r.ef):'—'}${r.rk?` (puesto ${r.rk} del país)`:''}; ${rep.length} de ${ind.length} metas tienen avance reportado${avp!=null?`, con promedio de ${avp}%`:''}. En ${Y} firmó ${cy.length.toLocaleString('es-CO')} contratos${tp1?`, la mayoría de ${tp1[0].toLowerCase()} (${tp1[1]})`:''}, y la alcaldía tiene ${mun.length} proyectos en el banco BPIN, ${munE.length} en ejecución.`;
  const dS=dep.filter(solo),dSE=dS.filter(ejec),sS=sgr.filter(solo);const f2=dep.length||sgr.length?`La gobernación de ${P.departamento} registra ${dep.length} proyectos con ejecución en ${P.municipio} (${depE.length} en ejecución). De ellos, ${dS.length} son propios del municipio por ${pesos(dS.reduce((a,x)=>a+x.valor,0))}, ${dSE.length} en ejecución; los demás cubren varios municipios (por ejemplo alimentación escolar u hospitales de la red). Con regalías (SGR) hay ${sgr.length} proyectos entre alcaldía y gobernación, ${sS.length} propios del municipio por ${pesos(sS.reduce((a,x)=>a+x.valor,0))}.${dSE.length?' En ejecución: '+dSE.slice(0,3).map(x=>{const n=x.nombre.replace(/\s+/g,' ');return n.length>95?n.slice(0,n.lastIndexOf(' ',95))+'…':n}).join('; ').replace(/…?$/,'.'):''}`:`No hay proyectos departamentales registrados en el banco BPIN para ${P.municipio}.`;
- $('#pres').insertAdjacentHTML('afterbegin',`<div class="card" style="margin-bottom:16px;border-left:4px solid #d4a12a"><h3>Así va ${esc(P.municipio)}</h3><p style="margin:0;line-height:1.6">${esc(f1)}</p></div><div class="card" style="margin-bottom:16px;border-left:4px solid #1889d6"><h3>Proyectos del departamento y regalías en ${esc(P.municipio)}</h3><p style="margin:0;line-height:1.6">${esc(f2)}</p><button class="ghost" type="button" data-ir="proyectos" style="margin-top:10px">Ver proyectos →</button></div>`);
- document.querySelectorAll('#pres [data-ir="proyectos"]').forEach(x=>x.onclick=()=>document.querySelector('#pnav [data-s="proyectos"]').click());
+ const AL=ALCALDES[P.dane]||{},tit=AL.t||'Alcalde',nom=AL.n||'';
+ const pcomp=pct(b.compromisos,b.definitiva),ppag=pct(b.pagos,b.definitiva),prec=it.definitivo?pct(it.recaudo,it.definitivo):0,prep=ind.length?pct(rep.length,ind.length):0;
+ const ring=(v,c,t,sub)=>`<div class="kt"><div class="ring" style="--p:${Math.min(100,v)};--c:${c}"><b>${v}%</b></div><div><span>${t}</span><small>${sub}</small></div></div>`;
+ const tile=(ico,v,t,sub,cl)=>`<div class="tl ${cl||''}"><i aria-hidden="true">${ico}</i><b>${v}</b><span>${t}</span><small>${sub}</small></div>`;
+ const al=[rojos?['r',`${rojos} programas de inversión con menos de 40% comprometido`]:null,sinr?['y',`${sinr} de ${ind.length} metas sin avance reportado en SisPT`]:null,it.definitivo&&it.recaudo/it.definitivo<.7?['y',`Recaudo en ${prec}% del presupuesto de ingresos`]:null,cy.length&&dir/cy.length>.8?['b',`${pct(dir,cy.length)}% de los contratos de ${Y} por contratación directa`]:null].filter(Boolean);
+ const topE=dSE.slice(0,3);
+ $('#pres').innerHTML=`<div class="ash">
+  <div class="ash-hd"><div><small>${esc(tit)} de ${esc(P.municipio)} · ${esc(P.departamento)}</small><h2>Así vamos${nom?', '+esc(nom):''}</h2><p>Corte de presupuesto ${fdate(b.periodo)} · plan de desarrollo ${esc((P.plan.nombre||'').replace(/^plan( de desarrollo)?( municipal)?( de desarrollo)?\s*/i,'').replace(/"/g,'')||'municipal')}</p></div><div class="ash-big"><span>Presupuesto ${Y}</span><b>${pesos(b.definitiva)}</b><small>aprobado por el concejo: ${pesos(b.inicial)}</small></div></div>
+  <div class="ash-rings">${ring(pcomp,'#f2c04a','Comprometido',pesos(b.compromisos))}${ring(ppag,'#5fd4a0','Pagado',pesos(b.pagos))}${it.definitivo?ring(prec,'#7cc4ff','Ingresos recaudados',pesos(it.recaudo)):''}${ring(prep,'#ff9f7a','Metas con reporte',rep.length+' de '+ind.length)}</div>
+ </div>
+ <div class="tls">
+  ${tile('📈',r.ef!=null?nf(r.ef):'—','Eficacia del plan',r.rk?'puesto '+r.rk+' del país':'índice DNP','t1')}
+  ${tile('🎯',avp!=null?avp+'%':'—','Avance promedio de metas',rep.length+' metas reportadas','t2')}
+  ${tile('📝',cy.length.toLocaleString('es-CO'),'Contratos '+Y,pesos(cy.reduce((a,x)=>a+x.valor,0)),'t3')}
+  ${tile('🧾',tp1?tp1[1].toLocaleString('es-CO'):'—',tp1?tp1[0]:'Tipo principal',cy.length&&tp1?pct(tp1[1],cy.length)+'% de los contratos':'','t4')}
+  ${tile('🏗️',mun.length.toLocaleString('es-CO'),'Proyectos de la alcaldía',munE.length+' en ejecución (BPIN)','t5')}
+  ${tile('👥',t.pl!=null?t.pl.toLocaleString('es-CO'):'—','Servidores de planta',Object.keys(t.org||{}).length+' dependencias','t6')}
+ </div>
+ <div class="dpto"><div class="dpto-hd"><div><small>Aliados de la gestión</small><h3>Departamento y regalías en ${esc(P.municipio)}</h3></div><button class="ghost" type="button" data-ir="proyectos">Ver todos los proyectos →</button></div>
+  <div class="tls tls4">
+   ${tile('🏛️',dep.length,'Proyectos de la gobernación',depE.length+' en ejecución','d1')}
+   ${tile('📍',dS.length,'Propios de '+P.municipio,'valor total '+pesos(dS.reduce((a,x)=>a+x.valor,0)),'d2')}
+   ${tile('💎',sgr.length,'Con regalías (SGR)','alcaldía y gobernación','d3')}
+   ${tile('✨',sS.length,'Regalías propias del municipio','valor total '+pesos(sS.reduce((a,x)=>a+x.valor,0)),'d4')}
+  </div>
+  ${topE.length?`<div class="pjs">${topE.map(x=>{const q=x.valor?Math.min(100,Math.round(x.pagado/x.valor*100)):0;return`<div class="pj"><span class="chip">${x.tipo==='SGR'?'Regalías':'Gobernación'} · en ejecución</span><b>${esc(x.nombre.replace(/\s+/g,' ').slice(0,120))}${x.nombre.length>120?'…':''}</b><div class="pjbar"><i style="width:${q}%"></i></div><small>${pesos(x.valor)} · pagado ${q}%</small></div>`}).join('')}</div>`:''}
+ </div>
+ ${al.length?`<div class="als"><h3>Para revisar esta semana</h3><div>${al.map(([c,x])=>`<span class="al al-${c}">${esc(x)}</span>`).join('')}</div><p class="small">Lecturas automáticas sobre datos oficiales para priorizar; no son un juicio sobre la gestión.</p></div>`:''}
+ <div class="ash-go">${[['ingresos','💰','Ingresos'],['gastos','📊','Gastos'],['contratos','📝','Contratos'],['plan','🎯','Plan'],['proyectos','🏗️','Proyectos'],['equipo','👥','Equipo']].map(([k,i,t])=>`<button type="button" data-ir="${k}"><i>${i}</i>${t}</button>`).join('')}</div>`;
+ document.querySelectorAll('#pres [data-ir]').forEach(x=>x.onclick=()=>document.querySelector(`#pnav [data-s="${x.dataset.ir}"]`).click());
  sel(PSECS.some(x=>x[0]===PSEC)?PSEC:'resumen');
  let piN=15,pcN=20;const mas=(n,tot,id)=>tot>n?`<button class="ghost" id="${id}" style="margin-top:10px">Ver ${Math.min(tot-n,50)} más (de ${tot})</button>`:'';
  const pi=()=>{const s=$('#pisec').value,pg=$('#pipro').value,ls=P.plan.indicadores.filter(x=>!s||x.nombreSector===s),progs=[...new Set(ls.map(x=>x.nombrePrograma||'Sin programa'))].sort();if(!progs.includes(pg))$('#pipro').value='';$('#pipro').innerHTML='<option value="">Todos los programas ('+progs.length+')</option>'+progs.map(x=>`<option${x===pg?' selected':''}>${esc(x)}</option>`).join('');const l0=ls.filter(x=>!$('#pipro').value||(x.nombrePrograma||'Sin programa')===$('#pipro').value);
