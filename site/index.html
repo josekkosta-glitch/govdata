@@ -80,7 +80,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .msg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:15px;white-space:pre-line;color:#0b2540}
 .msg.b{background:#fff;align-self:flex-start}.msg.u{background:#cdf3dc;align-self:flex-end}
 .phone input{background:#fff;color:#0b2540}
-.cert{background:#fff;color:#1a1a1a;border-radius:8px;padding:36px;font:15px/1.7 Georgia,serif;white-space:pre-line;border:1px solid var(--line)}
+.cert{background:#fff;color:#1a1a1a;border-radius:8px;padding:40px 44px;font:14px/1.65 Helvetica,Arial,sans-serif;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(10,30,60,.35)}
 .steps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .steps div{flex:1 1 180px;background:var(--bg3);border-radius:12px;padding:14px;border-top:3px solid var(--sky)}
 .note{border-left:3px solid var(--sky);padding:6px 12px;margin:14px 0;color:var(--mut);font-size:14px;background:var(--bg2);border-radius:0 10px 10px 0}
@@ -89,7 +89,6 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .track{grid-column:1/-1;order:3}}
 footer{background:var(--deep);color:#cfe6ff;padding:32px 16px;margin-top:40px}footer a{color:#fff}footer .in{max-width:1240px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.share a,.share button{font-size:14px;min-height:40px}
-@media print{nav,footer,section:not(#certificados),#certificados>*:not(.grid),#certificados .card,.no-print{display:none!important}#certificados{display:block!important}#certificados .grid{display:block}.cert{border:0;padding:0}body{background:#fff}main{padding:0}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .6s}}
 .brand{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 0!important;background:none!important}.brand img{border-radius:8px;display:block}.brand b{padding:0!important}
 #tabs{display:none}
@@ -265,12 +264,52 @@ dialog.prem .hd{background:linear-gradient(135deg,#0b2540,#123f75);color:#fff;pa
 dialog.prem .bd{padding:18px 20px}
 #premium .band{background:linear-gradient(135deg,#0b2540,#123f75 70%,#1a4f8a)}#premium .band .big{color:#f2c04a}
 table.dat td,table.dat th{font-size:14px}
+
+/* Comunicaciones */
+.rdl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:12px 0}
+.rd{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;color:var(--ink);min-height:56px}
+.rd svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--mut)}
+.rd span{display:flex;flex-direction:column}.rd small{font-size:12px;color:var(--mut)}.rd.ok{border-color:#c9930f;background:light-dark(#fffaf0,#1a2c44)}.rd.ok svg{color:#9c6d00}
+.rd:hover,.rd:focus-visible{border-color:var(--blue);outline:none}
+.ktx{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}.ktx p{margin:6px 0 0;font-size:14px;line-height:1.55}
+.kchk{margin:8px 0 0;padding-left:20px;line-height:1.6}.kchk li{margin:4px 0}
+/* Políticas técnico */
+.pcy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:12px;counter-reset:c}
+.pcy article{position:relative;padding:18px;border-radius:16px;background:linear-gradient(160deg,#0f2f52,#0b2540);color:#e6eef8}
+.pcy span{font:700 28px/1 'Cormorant Garamond',Georgia,serif;color:#f2c04a}.pcy h4{margin:6px 0;color:#fff;font-size:17px}.pcy p{margin:0;font-size:13.5px;line-height:1.55;color:#c3d3e6}
+.ptd{border-top:3px solid #c9930f}.ptd h4{margin:0 0 6px;font-size:16px}.ptd p{margin:0;font-size:14px;color:var(--mut);line-height:1.55}
+/* Geografía */
+.geo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}@media (max-width:900px){.geo{grid-template-columns:1fr}}
+.geo-map{position:relative}.gmap{margin-top:10px;border-radius:14px;background:light-dark(#eef4fa,#0a2038);min-height:240px;display:grid;place-items:center;overflow:hidden}
+.gmap svg{width:100%;height:auto;display:block}.gmap path{cursor:pointer;transition:fill-opacity .15s}.gmap path:hover,.gmap path:focus{fill-opacity:.95;outline:none;stroke:#0b2540;stroke-width:2.2}
+.glb{font:600 10px Inter,Arial,sans-serif;fill:#0b2540;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+.gtip{position:absolute;top:60px;right:24px;background:#0b2540;color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.25);pointer-events:none}
+.gflag{border-left:5px solid #d64545}.gfh{display:flex;gap:12px;align-items:center}.gfh svg{width:40px;height:40px;flex:none;padding:8px;border-radius:12px;background:#d64545;color:#fff;fill:#fff;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.gft{font:800 26px/1.15 Manrope,Inter,sans-serif;margin:12px 0 6px;color:light-dark(#9b1c1c,#ff8a8a)}
+.gvs{display:flex;flex-wrap:wrap;gap:6px}.gvs span{padding:4px 10px;border-radius:999px;background:var(--bg3);font-size:13px}.gvs span.hot{background:#fde8e8;color:#9b1c1c;font-weight:700}.gvs small{color:var(--mut)}
+.gcm{border-bottom:1px solid var(--line)}.gcm summary{display:flex;justify-content:space-between;cursor:pointer;padding:8px 0;min-height:40px;align-items:center}.gcm p{font-size:13px;line-height:1.6;margin:0 0 10px;color:var(--mut)}
+/* Certificaciones */
+.crt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}@media (max-width:980px){.crt{grid-template-columns:1fr}}
+.crt fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 16px 16px;margin:14px 0 0}.crt legend{font-weight:700;padding:0 6px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.ctab{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}.ctab button{border-radius:999px;background:transparent;color:var(--ink);box-shadow:none;min-height:40px}.ctab button[aria-selected=true]{background:var(--deep);color:#fff}
+.cert .ch{text-align:center;font-weight:700;font-size:16px;margin:0}.cert .cc{text-align:center;margin:0 0 14px}.cert .chc{text-align:center;font-weight:700;margin:6px 0}
+.cert p{text-align:justify;margin:0 0 10px}.cert dl{display:grid;grid-template-columns:12em 1fr;gap:4px 12px;margin:4px 0 12px}.cert dt{font-weight:700}.cert dd{margin:0}
+.cert ol{margin:0 0 10px;padding-left:24px}.csg{display:flex;flex-direction:column;margin-top:42px}.csg span{width:240px;border-top:1px solid #333;margin-bottom:6px}.cert .cft{text-align:center;font-size:11px;color:#555;border-top:2px solid #c9930f;padding-top:6px;margin-top:24px}
+/* MIPG */
+.mpd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.mpd article{border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.mpd header{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--c);color:#fff}.mpd header span{font:700 26px/1 'Cormorant Garamond',Georgia,serif;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.mpd h4{margin:0;font-size:16px;color:#fff}.mpd ol{margin:12px 0 14px;padding-left:44px;font-size:14px;line-height:1.6}
+.mnv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mnv span{padding:10px 8px;border-radius:12px;background:var(--bg3);text-align:center;font-weight:700;font-size:14px;display:flex;flex-direction:column}.mnv small{font-weight:400;font-size:11px;color:var(--mut)}.mnv .on{background:var(--deep);color:#fff}.mnv .on small{color:#cfe0f2}
+.mpa{padding:14px 0;border-bottom:1px solid var(--line)}.mpr{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;flex-wrap:wrap;font-size:14px}
+.mps{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}.mps button{min-height:34px;padding:4px 10px;font-size:12px;border-radius:999px;background:transparent;color:var(--ink);box-shadow:none}.mps button[aria-checked=true]{background:var(--c);color:#fff}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <!--seo--><link rel="canonical" href="https://govdata.netlify.app/"><meta property="og:url" content="https://govdata.netlify.app/"><meta property="og:image" content="https://govdata.netlify.app/icon-512.png"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "GovData", "url": "https://govdata.netlify.app/", "logo": "https://govdata.netlify.app/icon-512.png", "@id": "https://govdata.netlify.app/#org", "description": "Plataforma colombiana de datos públicos municipales: presupuesto, contratación y plan de desarrollo de cada alcaldía.", "areaServed": "CO", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+57-320-436-4411", "availableLanguage": "es"}}, {"@type": "WebSite", "name": "GovData", "url": "https://govdata.netlify.app/", "inLanguage": "es-CO", "publisher": {"@id": "https://govdata.netlify.app/#org"}}]}</script><!--/seo-->
 </head>
 <body>
 <nav id="nav"><a href="#inicio" class="brand" aria-label="GovData, inicio"><img src="marca/govdata-dorado.svg" alt="GovData" height="34" style="height:34px;width:auto;border-radius:0"></a><a href="#ingresar" id="ingnav" class="ingpill" aria-label="Ingreso para alcaldías"><img src="marca/avatar-gafas.svg" alt="" width="30" height="30">Mi alcaldía</a>
-<a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#municipio">¿Cómo va mi municipio?</a><a href="#plan">Plan de desarrollo</a><a href="#contratistas">Radar de contratistas</a><a href="#verdad">Datos vs. noticias</a><a href="#whatsapp">Bot WhatsApp</a><a href="#politicas">Políticas públicas</a><a href="https://claude.ai/artifact/GqsCxpx4aDavB7aNcyYRX2" target="_blank" rel="noopener">Visor de políticas ↗</a><a href="#certificados">Certificados</a><a href="#fuentes">Fuentes</a>
+<a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#municipio">¿Cómo va mi municipio?</a><a href="#plan">Plan de desarrollo</a><a href="#geografia">Geografía</a><a href="#contratistas">Radar de contratistas</a><a href="#verdad">Comunicaciones</a><a href="#whatsapp">Bot WhatsApp</a><a href="#politicas">Políticas públicas</a><a href="#certificados">Certificaciones</a><a href="#mipg">MIPG</a><a href="#fuentes">Fuentes</a>
 </nav>
 <main>
 
@@ -408,6 +447,17 @@ table.dat td,table.dat th{font-size:14px}
 <p class="small">Por ahora el detalle por sector está para Villavicencio. Para los demás municipios se mostrará cuando el servidor actualice SisPT a diario.</p>
 </section>
 
+<section id="geografia">
+<div class="shead"><span class="eyebrow">Geografía</span>
+<h2 id="gh">El territorio del municipio</h2>
+<p class="lead">El mapa con la división en veredas, corregimientos, comunas o barrios, y la bandera de la problemática más vigente según los reportes oficiales.</p></div>
+<div class="geo">
+<div class="card geo-map"><div class="row" style="justify-content:space-between"><h3 style="margin:0" id="gmh">Mapa</h3><span class="small" id="gms"></span></div><div id="gmap" class="gmap" role="img" aria-label="Mapa veredal del municipio"><p class="mut">Cargando…</p></div><div id="gtip" class="gtip" hidden></div><p class="small" id="gfu"></p></div>
+<div><div class="card gflag" id="gflag"><p class="mut">Buscando reportes…</p></div>
+<div class="card" style="margin-top:16px"><h3 id="gdh">División territorial</h3><div id="gdiv"></div></div></div>
+</div>
+</section>
+
 <section id="contratistas">
 <div class="shead"><span class="eyebrow">Contratación pública</span>
 <h2>Radar de contratistas</h2>
@@ -421,9 +471,22 @@ table.dat td,table.dat th{font-size:14px}
 <div id="cres" style="margin-top:16px"></div>
 </section>
 <section id="verdad">
-<div class="shead"><span class="eyebrow">Verificación</span>
-<h2>Datos vs. noticias</h2>
-<p class="lead">Pega un titular o una afirmación de un medio o de redes sociales. GovData identifica el tema y lo contrasta con las cifras oficiales del municipio que elijas.</p></div>
+<div class="shead"><span class="eyebrow">Comunicaciones</span>
+<h2>Comunicación con datos para la alcaldía</h2>
+<p class="lead">Las redes oficiales del municipio y un kit para el equipo de comunicaciones: piezas con cifras oficiales listas para descargar, textos para publicar y una verificación rápida de lo que se dice en medios y redes.</p></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+<div class="card"><h3 id="rdh">Redes oficiales</h3><p class="small" id="rds">Elige el municipio en "¿Cómo va mi municipio?".</p><div class="rdl" id="rdl"></div>
+<p class="small">Solo enlazamos cuentas oficiales verificadas. Si no tenemos la cuenta verificada, el botón abre la búsqueda en la red social.</p></div>
+<div class="card"><h3>Pieza "dato del día"</h3><p class="small">Imagen cuadrada para Facebook, Instagram o WhatsApp, con la cifra, la fuente y la fecha de corte.</p>
+<div class="row"><div style="flex:1 1 200px"><label for="kdm">Cifra</label><select id="kdm"><option value="pf">Presupuesto del año</option><option value="inv">Parte para inversión</option><option value="ef">Eficacia del plan de desarrollo</option><option value="ct">Contratos firmados en el año</option></select></div><button id="kdl" type="button">Descargar imagen</button></div>
+<canvas id="kcv" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;margin-top:14px;border-radius:14px;display:block" aria-label="Vista previa de la pieza"></canvas></div>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin-top:16px">
+<div class="card"><h3>Textos listos para publicar</h3><p class="small">Con la cifra oficial y su fuente. Revísalos antes de publicar.</p><div id="ktx"></div></div>
+<div class="card"><h3>Antes de publicar una cifra</h3><ol class="kchk"><li><b>Fuente oficial</b> nombrada (CUIPO, SECOP, DNP, DANE).</li><li><b>Fecha de corte</b> visible: una cifra sin fecha envejece mal.</li><li><b>Unidad clara</b>: pesos, porcentaje, número de contratos.</li><li><b>Comparación justa</b>: mismo año y mismo tipo de dato.</li><li><b>Enlace</b> a la fuente para quien quiera verificar.</li><li><b>Lenguaje claro</b> y sin adjetivos que la cifra no sostiene.</li></ol>
+<h3 style="margin-top:18px">Fechas que el equipo no puede perder</h3><ul class="kchk"><li>Rendición de cuentas: al menos una audiencia pública al año (Ley 1757 de 2015).</li><li>Informe de gestión al concejo en cada periodo de sesiones.</li><li>Publicación de contratos en SECOP dentro de los 3 días siguientes a su expedición (Decreto 1082 de 2015).</li><li>Sección de transparencia del sitio web al día (Ley 1712 de 2014).</li></ul></div>
+</div>
+<h3 style="margin-top:28px">Datos vs. noticias</h3>
 <div class="card">
 <label for="claim">Afirmación o titular</label>
 <textarea id="claim" rows="2">"La alcaldía ya ejecutó casi todo el presupuesto de salud"</textarea>
@@ -453,14 +516,30 @@ table.dat td,table.dat th{font-size:14px}
 </section>
 
 <section id="politicas">
-<div class="shead"><span class="eyebrow">Portafolio</span>
-<h2>Políticas públicas formuladas</h2>
-<p class="lead">Políticas formuladas o acompañadas por el equipo de GovData, con su objetivo, sus ejes estratégicos y las metas del plan de acción. Fuente: documentos finales de cada política.</p></div>
-<div id="pol"></div>
-<h3 style="margin-top:28px">Metas clave del plan de acción · Patrimonio Cultural 2026–2035</h3>
-<p class="small">Meta total a 2035 y lo previsto para el primer tramo (2026–2027). El avance se llenará con los reportes de seguimiento de CORCUMVI.</p>
-<div class="card"><div id="pmeta"></div></div>
-<details class="card" style="margin-top:16px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Agregar otra política</summary>
+<div class="shead"><span class="eyebrow">Políticas públicas</span>
+<h2>Lo técnico de las políticas públicas municipales</h2>
+<p class="lead">Cómo se construye una política pública que resista una revisión técnica, qué políticas pide la ley a los municipios, hacia dónde va la agenda del país y una matriz que cada municipio puede descargar para revisar las suyas.</p></div>
+<h3>El ciclo de la política pública</h3>
+<div class="pcy" id="pcy"></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:20px">
+<div class="card"><h3>Contenido técnico mínimo del documento</h3><ol class="kchk" id="pmin"></ol></div>
+<div class="card"><h3>Errores que más se repiten</h3><ul class="kchk"><li>Diagnóstico sin cifras ni fuente, o copiado de otro municipio.</li><li>Objetivos que no se pueden medir.</li><li>Plan de acción sin responsables, sin costos o sin fuente de recursos.</li><li>Política adoptada por decreto cuando el tema exige acuerdo del concejo, o al revés.</li><li>Ninguna articulación con el plan de desarrollo ni con el presupuesto anual.</li><li>Sin informes de seguimiento publicados.</li></ul>
+<p class="small">GovData revisa estos puntos en cada política y señala los textos copiados de otros municipios.</p></div>
+</div>
+<h3 style="margin-top:28px">Lo que la ley pide o promueve en lo municipal</h3>
+<p class="small">Normas nacionales que llevan a los municipios a formular, adoptar o ajustar políticas, o a incluir el tema en su plan de desarrollo. Hay que verificar la norma vigente antes de citarla.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tema</th><th>Norma base</th><th>Qué implica para el municipio</th></tr></thead><tbody id="pley"></tbody></table></div>
+<h3 style="margin-top:28px">Tendencias de la agenda 2024–2026</h3>
+<div class="grid" id="ptend" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"></div>
+<div class="card" style="margin-top:24px"><h3 id="pdh">Matriz de políticas para tu municipio</h3><p class="mut" id="pds" style="margin:0 0 12px">Descarga la matriz con los temas que la ley pide o promueve, para marcar si el municipio ya tiene la política, con qué acto y en qué estado. También puedes bajar la ficha técnica vacía.</p>
+<div class="row"><button id="pdx" type="button">Descargar matriz (CSV para Excel)</button><button id="pdf2" class="ghost" type="button">Descargar ficha técnica (CSV)</button></div>
+<p class="small">En el plan premium la matriz viene llena con las políticas que encontramos en el sitio oficial de la alcaldía, sus acuerdos y los planes de acción.</p></div>
+<details class="card" style="margin-top:20px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">Políticas formuladas por el equipo GovData</summary>
+<div id="pol" style="margin-top:12px"></div>
+<h3 style="margin-top:20px">Metas clave del plan de acción · Patrimonio Cultural 2026–2035</h3>
+<p class="small">Meta total a 2035 y lo previsto para el primer tramo (2026–2027).</p>
+<div id="pmeta"></div>
+<h3 style="margin-top:20px">Agregar otra política</h3>
 <div class="grid"><div><label for="pn">Nombre de la política</label><input id="pn"></div><div><label for="pt">Territorio / entidad</label><input id="pt"></div><div><label for="py">Año</label><input id="py" inputmode="numeric"></div><div><label for="pa">Acto administrativo</label><input id="pa"></div></div>
 <label for="pr">Tu rol y resultado principal</label><textarea id="pr" rows="2"></textarea>
 <div class="row" style="margin-top:10px"><button id="padd">Agregar política</button></div>
@@ -468,29 +547,70 @@ table.dat td,table.dat th{font-size:14px}
 </section>
 
 <section id="certificados">
-<div class="shead"><span class="eyebrow">Gestión interna</span>
-<h2>Certificados laborales</h2>
-<p class="lead">Expide certificados laborales o de prestación de servicios para el personal y los contratistas de GovData. El valor se escribe en letras y el documento se imprime o se guarda en PDF.</p></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<div class="shead"><span class="eyebrow">Talento humano y contratación</span>
+<h2>Certificaciones laborales y contractuales</h2>
+<p class="lead">El equipo de talento humano o de contratación de la alcaldía expide aquí la certificación de un servidor público o de un contratista y la descarga en PDF, lista para firmar. El formato sigue lo que exige el Decreto 1083 de 2015 y lo que revisa la CNSC en los concursos.</p></div>
+<div class="crt">
 <div class="card">
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
-<div><label for="c1">Empresa</label><input id="c1" value="GovData Consultores S.A.S."></div>
-<div><label for="c2">NIT</label><input id="c2"></div>
-<div><label for="c3">Nombre del trabajador</label><input id="c3"></div>
-<div><label for="c4">Cédula</label><input id="c4"></div>
-<div><label for="c5">Cargo u objeto</label><input id="c5"></div>
-<div><label for="c6">Tipo de vínculo</label><select id="c6"><option>contrato de prestación de servicios</option><option>contrato laboral a término fijo</option><option>contrato laboral a término indefinido</option><option>contrato de obra o labor</option></select></div>
-<div><label for="c7">Fecha de inicio</label><input id="c7" type="date"></div>
-<div><label for="c8">Fecha de terminación</label><input id="c8" type="date"></div>
-<div><label for="c9">Honorarios / salario mensual</label><input id="c9" inputmode="numeric"></div>
-<div><label for="c10">Firma (nombre y cargo)</label><input id="c10" value="Representante legal, GovData"></div>
-<div><label for="c11">Ciudad</label><input id="c11"></div>
+<div class="ctab" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="pl">Servidor público</button><button type="button" role="tab" aria-selected="false" data-t="ct">Contratista</button></div>
+<fieldset><legend>Entidad que certifica</legend><div class="cg">
+<div><label for="ce1">Entidad</label><input id="ce1" placeholder="Alcaldía Municipal de …"></div>
+<div><label for="ce2">NIT</label><input id="ce2" inputmode="numeric"></div>
+<div><label for="ce3">Dirección</label><input id="ce3"></div>
+<div><label for="ce4">Teléfono y correo</label><input id="ce4"></div>
+<div><label for="ce5">Ciudad de expedición</label><input id="ce5"></div>
+<div><label for="ce6">Fecha de expedición</label><input id="ce6" type="date"></div></div></fieldset>
+<fieldset><legend>Persona</legend><div class="cg">
+<div><label for="cp1">Nombre completo</label><input id="cp1"></div>
+<div><label for="cp2">Tipo de documento</label><select id="cp2"><option>cédula de ciudadanía</option><option>cédula de extranjería</option><option>pasaporte</option><option>permiso por protección temporal</option></select></div>
+<div><label for="cp3">Número de documento</label><input id="cp3" inputmode="numeric" autocomplete="off"></div></div></fieldset>
+<fieldset data-v="pl"><legend>Vinculación</legend><div class="cg">
+<div><label for="cl1">Cargo</label><input id="cl1" placeholder="Profesional universitario"></div>
+<div><label for="cl2">Código y grado</label><input id="cl2" placeholder="219-01"></div>
+<div><label for="cl3">Dependencia</label><input id="cl3"></div>
+<div><label for="cl4">Tipo de nombramiento</label><select id="cl4"><option>carrera administrativa</option><option>libre nombramiento y remoción</option><option>provisionalidad</option><option>empleo temporal</option><option>periodo fijo</option></select></div>
+<div><label for="cl5">Desde (posesión)</label><input id="cl5" type="date"></div>
+<div><label for="cl6">Hasta (vacío si sigue)</label><input id="cl6" type="date"></div>
+<div><label for="cl7">Jornada</label><select id="cl7"><option>tiempo completo</option><option>medio tiempo</option></select></div>
+<div><label for="cl8">Asignación básica mensual (opcional)</label><input id="cl8" inputmode="numeric"></div></div>
+<label for="cl9">Funciones del empleo (una por línea, según el manual de funciones)</label><textarea id="cl9" rows="5"></textarea></fieldset>
+<fieldset data-v="ct" hidden><legend>Contrato</legend>
+<div class="row" style="align-items:end"><div style="flex:1 1 220px"><label for="cs0">Traer de SECOP II (número del contrato)</label><input id="cs0" placeholder="CO1.PCCNTR.1234567" autocomplete="off"></div><button type="button" class="ghost" id="csg">Traer datos</button></div><p class="small" id="csm"></p>
+<div class="cg">
+<div><label for="cc1">Número del contrato</label><input id="cc1"></div>
+<div><label for="cc2">Tipo de contrato</label><select id="cc2"><option>prestación de servicios profesionales</option><option>prestación de servicios de apoyo a la gestión</option><option>consultoría</option><option>otro</option></select></div>
+<div><label for="cc3">Fecha de inicio</label><input id="cc3" type="date"></div>
+<div><label for="cc4">Fecha de terminación</label><input id="cc4" type="date"></div>
+<div><label for="cc5">Valor total</label><input id="cc5" inputmode="numeric"></div>
+<div><label for="cc6">Estado</label><select id="cc6"><option>ejecutado y terminado</option><option>en ejecución</option><option>liquidado</option></select></div>
+<div><label for="cc7">Supervisor</label><input id="cc7"></div>
+<div><label for="cc8">Cumplimiento</label><select id="cc8"><option>a satisfacción</option><option>sin observación</option></select></div></div>
+<label for="cc9">Objeto del contrato</label><textarea id="cc9" rows="3"></textarea>
+<label for="cc10">Obligaciones específicas (una por línea, según el contrato)</label><textarea id="cc10" rows="5"></textarea></fieldset>
+<fieldset><legend>Firma</legend><div class="cg">
+<div><label for="cf1">Nombre de quien firma</label><input id="cf1"></div>
+<div><label for="cf2">Cargo de quien firma</label><input id="cf2" placeholder="Jefe de Talento Humano"></div>
+<div><label for="cf3">Proyectó / elaboró</label><input id="cf3"></div></div></fieldset>
+<div class="row" style="margin-top:14px"><button id="cdl" type="button">Descargar PDF para firmar</button><span id="cmsg" class="small"></span></div>
 </div>
-<div class="row" style="margin-top:12px"><button id="ccopy">Copiar texto</button><button id="cprint" class="ghost">Imprimir o guardar PDF</button><span id="cmsg" class="small"></span></div>
+<div><div class="cert" id="cert" aria-live="polite"></div>
+<div class="note"><b>Qué contiene y por qué.</b> El Decreto 1083 de 2015 (art. 2.2.2.3.8) pide que la certificación de experiencia diga el nombre o razón social de la entidad, el tiempo de servicio con fechas exactas y la relación de funciones desempeñadas. La CNSC, al validar requisitos en sus convocatorias, revisa además la jornada, el cargo y las fechas de inicio y retiro (día, mes y año). Para contratistas se certifican el objeto, las obligaciones, el plazo y el valor. El documento no se guarda en GovData: se arma en tu navegador.</div></div>
 </div>
-<div class="cert" id="cert"></div>
+</section>
+
+<section id="mipg">
+<div class="shead"><span class="eyebrow">Gestión institucional</span>
+<h2>MIPG actualizado: versión 7</h2>
+<p class="lead">El Modelo Integrado de Planeación y Gestión pasó a 6 dimensiones y 20 políticas con el Manual Operativo versión 7 de Función Pública (28 de agosto de 2026). Aquí está la estructura nueva, lo que cambió y un autodiagnóstico para la alcaldía.</p></div>
+<div class="grid" id="mpk" style="margin-bottom:18px"></div>
+<div class="mpd" id="mpd"></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:20px">
+<div class="card"><h3>Qué cambió frente a la versión anterior</h3><ul class="kchk" id="mpc"></ul></div>
+<div class="card"><h3 id="mnh">Nivel de capacidad</h3><p class="mut" id="mnl" style="margin:0 0 10px"></p><div id="mnv"></div><p class="small">Los criterios diferenciales asignan a cada entidad un nivel (mínimo, básico, intermedio o avanzado) según su tipología DNP y el tamaño de su planta. La lectura de GovData es orientativa: el nivel oficial lo define el Manual Operativo.</p></div>
 </div>
-<p class="small">Solo para vínculos reales con GovData. Los certificados de entidades públicas los expide cada entidad.</p>
+<div class="card" style="margin-top:20px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Autodiagnóstico de la alcaldía</h3><div class="row"><button type="button" class="ghost" id="mpx">Descargar (CSV)</button><button type="button" class="ghost" id="mpr">Reiniciar</button></div></div>
+<p class="small">Marca el estado de cada política. Se guarda solo en este navegador.</p><div id="mpa"></div></div>
+<p class="small">Fuente: Función Pública, <a href="https://www.funcionpublica.gov.co/documents/20119/1885374/2026-08-28_Manual_operativo_mipg_version7.pdf/333440ff-40aa-23cd-2b2a-7cf52e8e31c7" target="_blank" rel="noopener">Manual Operativo MIPG versión 7 (28-ago-2026)</a>. La medición del desempeño institucional sigue con el FURAG.</p>
 </section>
 
 <section id="premium">
@@ -572,7 +692,7 @@ const showM=()=>{if(!MU.length)return;const q=nrm($('#ms').value);const r=MU.fin
  const txt=`${r.m} (${r.dep}): presupuesto ${r.pf?mm(r.pf):'sin reporte'}, eficacia del plan ${r.ef!=null?nf(r.ef)+'/100 (puesto '+r.rk+')':'sin dato'}, ${c[0].toLocaleString('es-CO')} contratos en ${Y}${c[1]&&!bad?' por '+mm(c[1]):''}. Datos oficiales en GovData.`;
  $('#mshare').innerHTML=shareBtns(txt);
  $('#psel').innerHTML=`<h3>${esc(r.m)} (${esc(r.dep)})</h3><p class="mut" style="margin:0">${r.pd?'Plan: '+esc(r.pd)+'. ':''}Eficacia 2025: <b>${r.ef!=null?nf(r.ef)+' de 100':'sin reporte'}</b>${r.rk?', puesto '+r.rk+' de '+MUn.toLocaleString('es-CO'):''}. Mediana de ${esc(r.dep)}: ${dm!=null?nf(dm):'—'}.</p><p class="small">Cambia el municipio en "¿Cómo va mi municipio?".</p>`;
- $('#vmun').textContent='Municipio seleccionado: '+r.m+' ('+r.dep+'). Las comparaciones entre sectores usan su presupuesto; la ejecución por sector está disponible para Villavicencio.';
+ $('#vmun').textContent='Municipio seleccionado: '+r.m+' ('+r.dep+'). Las comparaciones entre sectores usan su presupuesto; la ejecución por sector está disponible para Villavicencio.';MUNH.forEach(f=>{try{f(r)}catch(e){console.error(e)}});
  $('#mtop').innerHTML='Consulta en vivo los 10 contratos de mayor valor de la alcaldía de '+esc(r.m)+' este año y los contratistas con más plata.';
  tableros(r);
  try{localStorage.setItem('gd-mun',key(r))}catch(e){}if(window.Consola)Consola.consulta(key(r));
@@ -672,23 +792,139 @@ const letras=n=>{const U=['','uno','dos','tres','cuatro','cinco','seis','siete',
  const g=(x,one,many)=>x===0?'':x===1?one:c3(x).replace(/uno$/,'un')+' '+many;
  if(!n)return 'cero';const mill=Math.floor(n/1e6),mil=Math.floor(n%1e6/1e3),u=n%1e3;
  return [mill?(mill===1?'un millón':(mill<1000?c3(mill):letras(mill)).replace(/uno$/,'un')+' millones'):'',g(mil,'mil','mil'),c3(u)].filter(Boolean).join(' ')+(mill&&!mil&&!u?' de':'')};
-const cert=()=>{const sal=$('#c9').value.replace(/\D/g,'');const fin=$('#c8').value;
- $('#cert').textContent=`${v(1)}
-NIT ${v(2)}
+// ===== Pestañas nuevas: comunicaciones, políticas (técnico), geografía, certificaciones, MIPG v7
+const MUNH=[];const saveBlob=(data,name,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+const csvOf=rows=>'\ufeff'+rows.map(r=>r.map(c=>{c=String(c??'');return /[";\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')).join('\r\n');
+const slug=s=>nrm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// --- Comunicaciones
+const RED={'25797':{web:'https://www.tena-cundinamarca.gov.co',fb:'https://www.facebook.com/AlcaldiaMunicipalDeTena'},'50001':{web:'https://www.villavicencio.gov.co',fb:'https://www.facebook.com/villavoalcaldia'}};
+const RIC={web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',fb:'<path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',x:'<path d="M4 4l16 16M20 4L4 20"/>',yt:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>',tk:'<path d="M14 3v11a4 4 0 11-4-4M14 3c1 3 3 4.5 6 4.5"/>'};
+const rlink=(k,lab,href,ok)=>`<a class="rd${ok?' ok':''}" href="${esc(href)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${RIC[k]}</svg><span><b>${esc(lab)}</b><small>${ok?'Cuenta oficial verificada':'Buscar la cuenta oficial'}</small></span></a>`;
+const kVal=(r,k)=>{const c=r.c||[0,0];return k==='pf'?[r.pf?mm(r.pf):'Sin reporte','es el presupuesto definitivo de '+r.m+' en '+(COR.cuipo||'').slice(0,4),'CUIPO, corte '+fdate(COR.cuipo)]:k==='inv'?[r.pf?Math.round(r.if/r.pf*100)+'%':'—','del presupuesto de '+r.m+' va a inversión','CUIPO, corte '+fdate(COR.cuipo)]:k==='ef'?[r.ef!=null?nf(r.ef)+'/100':'—','es la eficacia del plan de desarrollo de '+r.m+(r.rk?' (puesto '+r.rk+' de '+MUn+')':''),'DNP, SisPT, '+fdate(COR.eficacia)]:[c[0].toLocaleString('es-CO'),'contratos ha firmado la alcaldía de '+r.m+' en '+YR,'SECOP Integrado, corte '+fdate(COR.secop)]};
+const kDraw=()=>{const r=CUR;const cv=$('#kcv');if(!r||!cv)return;const x=cv.getContext('2d'),W=1080;const[v,t,f]=kVal(r,$('#kdm').value);
+ const g=x.createLinearGradient(0,0,W,W);g.addColorStop(0,'#07182c');g.addColorStop(.5,'#0b2540');g.addColorStop(1,'#123f75');x.fillStyle=g;x.fillRect(0,0,W,W);
+ const au=x.createLinearGradient(0,0,0,W);au.addColorStop(0,'#f7dc83');au.addColorStop(.5,'#d9a21b');au.addColorStop(1,'#f3d06a');
+ x.fillStyle=au;x.fillRect(0,W-14,W,14);x.textAlign='left';x.fillStyle='#f2c04a';x.font='700 34px Inter,Arial,sans-serif';x.fillText('DATO DEL DÍA · '+r.m.toUpperCase(),80,130);
+ x.fillStyle='#cfe0f2';x.font='500 30px Inter,Arial,sans-serif';x.fillText(r.dep,80,178);
+ let fs=v.length>12?150:v.length>8?190:230;x.font=`800 ${fs}px Manrope,Inter,Arial,sans-serif`;while(x.measureText(v).width>W-160&&fs>60){fs-=10;x.font=`800 ${fs}px Manrope,Inter,Arial,sans-serif`}
+ x.fillStyle=au;x.fillText(v,80,470);
+ x.fillStyle='#ffffff';x.font='600 52px Inter,Arial,sans-serif';const words=t.split(' ');let line='',y=600;for(const w of words){const tt=line?line+' '+w:w;if(x.measureText(tt).width>W-160){x.fillText(line,80,y);y+=68;line=w}else line=tt}x.fillText(line,80,y);
+ x.fillStyle='#9fbbd8';x.font='500 30px Inter,Arial,sans-serif';x.fillText('Fuente: '+f,80,W-120);x.fillStyle='#f2c04a';x.font='700 34px Cinzel,Georgia,serif';x.textAlign='right';x.fillText('GOVDATA',W-80,W-120)};
+const kTexts=r=>{const c=r.c||[0,0];const L=[['Facebook',`📊 ${r.m} en cifras oficiales: presupuesto ${r.pf?mm(r.pf):'sin reporte'} en ${(COR.cuipo||'').slice(0,4)}, ${r.pf?Math.round(r.if/r.pf*100)+'% para inversión':''}. Eficacia del plan de desarrollo: ${r.ef!=null?nf(r.ef)+' de 100':'sin dato'} (DNP). Fuentes: CUIPO y SisPT, con su fecha de corte.`],['X',`${r.m}: ${c[0].toLocaleString('es-CO')} contratos firmados en ${YR} según SECOP. Presupuesto ${r.pf?mm(r.pf):'sin reporte'} (CUIPO). Datos abiertos y verificables.`],['WhatsApp',`Hola. Así va ${r.m} con datos oficiales: presupuesto ${r.pf?mm(r.pf):'sin reporte'}, eficacia del plan ${r.ef!=null?nf(r.ef)+'/100':'sin dato'}, ${c[0].toLocaleString('es-CO')} contratos en ${YR}. Consulta las fuentes en GovData.`]];
+ return L.map((l,i)=>`<div class="ktx"><div class="row" style="justify-content:space-between"><b>${l[0]}</b><button type="button" class="ghost kcp" data-i="${i}">Copiar</button></div><p>${esc(l[1])}</p></div>`).join('')};
+MUNH.push(r=>{const k=RED[r.d]||{},q=encodeURIComponent('Alcaldía de '+r.m+' '+r.dep);
+ $('#rdh').textContent='Redes oficiales de '+r.m;$('#rds').textContent=k.fb?'Cuentas verificadas por GovData y búsqueda en las demás redes.':'Aún no hemos verificado las cuentas de '+r.m+'. Estos botones abren la búsqueda en cada red.';
+ $('#rdl').innerHTML=[k.web?rlink('web','Sitio web oficial',k.web,1):rlink('web','Sitio web (.gov.co)','https://www.google.com/search?q='+encodeURIComponent('alcaldía '+r.m+' '+r.dep+' site:gov.co'),0),k.fb?rlink('fb','Facebook',k.fb,1):rlink('fb','Facebook','https://www.facebook.com/search/pages/?q='+q,0),rlink('ig','Instagram','https://www.google.com/search?q='+encodeURIComponent('instagram alcaldía '+r.m+' '+r.dep),0),rlink('x','X (Twitter)','https://x.com/search?q='+q+'&f=user',0),rlink('yt','YouTube','https://www.youtube.com/results?search_query='+q+'&sp=EgIQAg%253D%253D',0),rlink('tk','TikTok','https://www.tiktok.com/search/user?q='+q,0)].join('');
+ $('#ktx').innerHTML=kTexts(r);const T=[...$('#ktx').querySelectorAll('.ktx p')].map(p=>p.textContent);$('#ktx').querySelectorAll('.kcp').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(T[+b.dataset.i]).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)})});
+ kDraw()});
+$('#kdm').onchange=kDraw;$('#kdl').onclick=()=>{if(!CUR)return;$('#kcv').toBlob(b=>saveBlob(b,`dato-del-dia-${slug(CUR.m)}-${$('#kdm').value}.png`,'image/png'),'image/png')};
+// --- Políticas: lo técnico
+const PCY=[['Agenda','El problema entra a la agenda pública con evidencia: diagnóstico con cifras, fuente y comparación con municipios parecidos.'],['Formulación','Árbol de problemas, enfoque (derechos, diferencial, territorial), objetivos medibles, alternativas y participación de la población afectada.'],['Adopción','Acto administrativo (acuerdo del concejo o decreto) con vigencia, responsables, instancia de coordinación y fuente de financiación.'],['Implementación','Plan de acción con metas anuales, responsables, costos y articulación con el plan de desarrollo, el plan indicativo y el presupuesto.'],['Seguimiento','Batería de indicadores (línea base, meta, fórmula, periodicidad) e informes públicos de avance, al menos una vez al año.'],['Evaluación','Evaluación de resultados e impacto a mitad y al final de la vigencia para ajustar o cerrar la política.']];
+const PMIN=['Diagnóstico con datos oficiales y fecha de corte','Árbol de problemas y de objetivos','Marco normativo y de competencias municipales','Enfoques: derechos, diferencial, género y territorial','Objetivo general y objetivos específicos medibles','Ejes o líneas estratégicas','Plan de acción: actividades, metas, responsables, costos, plazos','Fuentes de financiación y articulación presupuestal','Indicadores con línea base, meta y fórmula','Instancia de coordinación y mecanismo de seguimiento','Memoria de la participación ciudadana','Acto de adopción y vigencia'];
+const PLEY=[['Primera infancia, infancia y adolescencia','Ley 1098 de 2006 y Ley 1804 de 2016','Política territorial e inclusión obligatoria en el plan de desarrollo; rendición pública de cuentas sobre la garantía de derechos.'],['Juventud','Ley 1622 de 2013 y Ley 1885 de 2018','Política pública de juventud, consejo municipal de juventud y plataforma de juventudes.'],['Personas con discapacidad','Ley 1618 de 2013','Política o plan municipal de discapacidad y comité territorial.'],['Envejecimiento y vejez','Ley 1251 de 2008 y Ley 1276 de 2009','Política para personas mayores; uso de la estampilla para centros vida y de bienestar.'],['Mujer y equidad de género','Ley 1257 de 2008','Medidas de prevención y atención de violencias; políticas de equidad de género en el territorio.'],['Víctimas del conflicto','Ley 1448 de 2011','Plan de acción territorial (PAT) y comité de justicia transicional.'],['Salud mental','Ley 1616 de 2013','Acciones de promoción y prevención y adopción territorial de la política de salud mental.'],['Protección y bienestar animal','Ley 1774 de 2016 y Ley 2054 de 2020','Atención de animales domésticos abandonados y programas de bienestar animal.'],['Familia','Ley 1361 de 2009','Política pública de apoyo y fortalecimiento a la familia.'],['Libertad religiosa','Decreto 437 de 2018','Política de libertad religiosa y de cultos en el territorio.'],['Diversidad sexual y de género','Decreto 762 de 2018','Medidas para la garantía de derechos de personas LGBTIQ+.'],['Gestión del riesgo de desastres','Ley 1523 de 2012','Plan municipal de gestión del riesgo, consejo municipal y fondo municipal.'],['Cambio climático','Ley 1931 de 2018 y Ley 2169 de 2021','Incorporar la gestión del cambio climático en el plan de desarrollo y el ordenamiento territorial.'],['Participación ciudadana','Ley 1757 de 2015','Rendición de cuentas y promoción de la participación; consejos y espacios de participación.']];
+const PTEND=[['Cuidado','Sistemas locales de cuidado y reconocimiento del trabajo de cuidado no remunerado.'],['Salud mental','Políticas territoriales con rutas de atención y prevención del suicidio, en especial para jóvenes.'],['Acción climática','Adaptación, gestión del agua y del riesgo, y transición energética local.'],['Seguridad alimentaria','Derecho humano a la alimentación, compras públicas locales y agricultura campesina.'],['Paz territorial','Implementación en municipios PDET y ZOMAC, reincorporación y reconciliación.'],['Gobierno digital y datos','Datos abiertos, trámites en línea, interoperabilidad y uso de evidencia para decidir.'],['Enfoque diferencial e interseccional','Mujeres, étnico, discapacidad, población migrante y campesinado como sujetos de derechos.'],['Seguimiento con evidencia','Planes de acción con indicadores medibles y reportes públicos, cruzados con SisPT y TerriData.']];
+$('#pcy').innerHTML=PCY.map((p,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><h4>${p[0]}</h4><p>${p[1]}</p></article>`).join('');
+$('#pmin').innerHTML=PMIN.map(x=>`<li>${esc(x)}</li>`).join('');
+$('#pley').innerHTML=PLEY.map(r=>`<tr><td data-l="Tema"><b>${esc(r[0])}</b></td><td data-l="Norma">${esc(r[1])}</td><td data-l="Implica">${esc(r[2])}</td></tr>`).join('');
+$('#ptend').innerHTML=PTEND.map(t=>`<div class="card ptd"><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></div>`).join('');
+MUNH.push(r=>{$('#pdh').textContent='Matriz de políticas para '+r.m});
+$('#pdx').onclick=()=>{const r=CUR||{m:'municipio',dep:'',d:''};saveBlob(csvOf([['Municipio','Departamento','Código DANE','Tema','Norma base','Qué implica','¿Tiene política? (sí/no)','Acto de adopción','Año','Estado (formulación/adoptada/en implementación/evaluada)','Plan de acción vigente (sí/no)','Último informe de seguimiento','Observaciones'],...PLEY.map(p=>[r.m,r.dep,r.d,p[0],p[1],p[2],'','','','','','',''])]),`matriz-politicas-${slug(r.m)}.csv`,'text/csv;charset=utf-8')};
+$('#pdf2').onclick=()=>{saveBlob(csvOf([['Campo','Contenido'],...PMIN.map(x=>[x,''])]),'ficha-tecnica-politica-publica.csv','text/csv;charset=utf-8')};
+// --- Geografía
+const GEOL=['25797','50001'];let GEO={};
+const gproj=fc=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const each=(g,f)=>{const P=g.type==='Polygon'?[g.coordinates]:g.coordinates;P.forEach(p=>p.forEach(r=>r.forEach(f)))};fc.features.forEach(ft=>each(ft.geometry,([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}));
+ const k=Math.cos((y0+y1)/2*Math.PI/180),W=800,s=Math.min((W-40)/((x1-x0)*k),(W-40)/(y1-y0)),H=(y1-y0)*s+40;return{W,H,p:([x,y])=>[20+(x-x0)*k*s,20+(y1-y)*s],each}};
+const GCOL=['#1f6fb2','#2a8f7a','#b07a12','#8e3b62','#3d5a99','#5b8c2a','#a2522b','#2d7f9a','#6b4fa0','#8a6d1c'];
+const gdraw=(d,flagV)=>{const fc=d.veredas;if(!fc||!fc.features.length){$('#gmap').innerHTML='<p class="mut">Sin cartografía veredal disponible para este municipio.</p>';return}
+ const P=gproj(fc);let svg=`<svg viewBox="0 0 ${P.W} ${Math.round(P.H)}" xmlns="http://www.w3.org/2000/svg">`;const cen=[];
+ fc.features.forEach((ft,i)=>{const g=ft.geometry,polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;let sx=0,sy=0,n=0;
+  const dd=polys.map(p=>p.map(r=>r.map((c,j)=>{const q=P.p(c);sx+=q[0];sy+=q[1];n++;return(j?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('')+'Z').join('')).join('');
+  const q=ft.properties.q||0,col=q>100?'#d64545':q>10?'#e2a21c':GCOL[i%GCOL.length];cen.push([sx/n,sy/n,ft.properties.n,ft.properties.ha||0]);
+  svg+=`<path d="${dd}" fill="${col}" fill-opacity="${q>10?.85:.55}" stroke="#fff" stroke-width="1.4" data-i="${i}" tabindex="0"><title>${esc(ft.properties.n)}</title></path>`});
+ const big=fc.features.length>20?[...cen].sort((a,b)=>b[3]-a[3])[Math.min(cen.length-1,17)][3]:0;cen.forEach(c=>{if(c[3]<big)return;svg+=`<text x="${c[0].toFixed(0)}" y="${c[1].toFixed(0)}" class="glb">${esc(c[2])}</text>`});
+ const fi=flagV?cen.findIndex(c=>nrm(c[2])===nrm(flagV)):-1;const fc2=fi>=0?cen[fi]:null;
+ if(fc2)svg+=`<g class="gfl" transform="translate(${fc2[0].toFixed(0)},${fc2[1].toFixed(0)})"><circle r="16" fill="#d64545" fill-opacity=".25"/><path d="M0 0V-46" stroke="#0b2540" stroke-width="3"/><path d="M0 -46h30l-8 9 8 9H0z" fill="#d64545" stroke="#0b2540" stroke-width="1.5"/></g>`;
+ svg+='</svg>';$('#gmap').innerHTML=svg;const tip=$('#gtip');
+ $('#gmap').querySelectorAll('path[data-i]').forEach(p=>{const f=fc.features[+p.dataset.i].properties;const s=()=>{tip.hidden=false;tip.innerHTML=`<b>${esc(f.n)}</b><br>${f.ha?nf(f.ha)+' ha':''}${f.q?`<br>Área quemada 2024–2026: ${nf(f.q)} ha`:''}`};p.onmouseenter=s;p.onfocus=s;p.onmouseleave=p.onblur=()=>tip.hidden=true})};
+const gdiv=(r,d)=>{const V=(d.veredas&&d.veredas.features||[]).map(f=>f.properties).sort((a,b)=>a.n.localeCompare(b.n));let h='';
+ if(d.comunas){h+=`<p class="small">${d.comunas.reduce((a,c)=>a+c.n,0)} barrios y sectores en ${d.comunas.filter(c=>/\d/.test(c.c)&&!/COMUNA 0$/.test(c.c)).length} comunas · ${esc(d.comunas_fuente)}</p>`+d.comunas.map(c=>`<details class="gcm"><summary><b>${esc(/COMUNA 0$/.test(c.c)?'Zona rural y sin comuna':c.c.replace(/COMUNA ?/,'Comuna '))}</b><span>${c.n}</span></summary><p>${c.b.map(esc).join(' · ')}</p></details>`).join('')}
+ h+=`<h4 style="margin:16px 0 8px">${V.length} veredas</h4><div class="gvs">${V.map(v=>`<span${v.q>10?' class="hot"':''}>${esc(v.n)}${v.ha?` <small>${nf(Math.round(v.ha))} ha</small>`:''}</span>`).join('')}</div>`;$('#gdiv').innerHTML=h};
+const gUngrd=r=>fetch(`https://www.datos.gov.co/resource/2343-nuqp.json?codificaci_n_segun_divipola=${r.d}&$select=fecha,evento,personas,familias,viv_aver,vias&$limit=500`).then(x=>x.json());
+const gFlag=(r,E,d)=>{const by={};(Array.isArray(E)?E:[]).forEach(e=>{const k=(e.evento||'').trim();if(!k)return;const o=by[k]=by[k]||{n:0,p:0,f:0,v:0,u:''};o.n++;o.p+=+e.personas||0;o.f+=+e.familias||0;o.v+=+e.viv_aver||0;if(e.fecha>o.u)o.u=e.fecha});
+ const L=Object.entries(by).sort((a,b)=>b[1].p-a[1].p||b[1].n-a[1].n);const hot=(d&&d.veredas?d.veredas.features.map(f=>f.properties).filter(p=>p.q>10).sort((a,b)=>b.q-a.q):[]);
+ const ACC={INUNDACION:'Inundación','CRECIENTE SUBITA':'Creciente súbita','AVENIDA TORRENCIAL':'Avenida torrencial','ACCIDENTE TRANSPORTE AEREO':'Accidente de transporte aéreo',EROSION:'Erosión',SEQUIA:'Sequía','EXPLOSION':'Explosión','ERUPCION VOLCANICA':'Erupción volcánica','INCENDIO ESTRUCTURAL':'Incendio estructural','DESABASTECIMIENTO DE AGUA':'Desabastecimiento de agua'};const cap=s=>ACC[s]||s.charAt(0)+s.slice(1).toLowerCase();let h='<div class="gfh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3M5 4h12l-3 4 3 4H5"/></svg><div><span class="eyebrow" style="margin:0">Bandera del territorio</span><h3 style="margin:2px 0 0">Problemática más vigente</h3></div></div>';
+ if(L.length){const[k,o]=L[0];h+=`<p class="gft">${esc(cap(k))}</p><p class="mut" style="margin:0">${o.n} evento${o.n>1?'s':''} reportado${o.n>1?'s':''} a la UNGRD en el último año disponible${o.p?`, con ${o.p.toLocaleString('es-CO')} personas afectadas`:''}${o.v?` y ${o.v} vivienda${o.v>1?'s':''} averiada${o.v>1?'s':''}`:''}. Último reporte: ${fdate(o.u.slice(0,10))}.</p>`;
+  if(L.length>1)h+=`<p class="small" style="margin-top:10px">Otros eventos: ${L.slice(1,5).map(([k2,o2])=>`${esc(cap(k2))} (${o2.n})`).join(' · ')}</p>`}
+ else h+='<p class="mut">La UNGRD no tiene eventos reportados para este municipio en el último año disponible.</p>';
+ if(hot.length)h+=`<p class="small" style="margin-top:10px"><b>Incendios de la cobertura vegetal 2024–2026:</b> ${hot.slice(0,3).map(v=>`${esc(v.n)} ${nf(v.q)} ha`).join(' · ')} (IDEAM, NASA/UMD). La bandera del mapa marca la vereda más afectada.</p>`;
+ h+='<p class="small">Fuente: UNGRD, Emergencias V2 en datos.gov.co. Es el registro oficial de emergencias, no una evaluación de la gestión del municipio.</p>';$('#gflag').innerHTML=h;return hot[0]&&hot[0].n};
+MUNH.push(r=>{$('#gh').textContent='El territorio de '+r.m;$('#gmh').textContent='Mapa veredal de '+r.m;$('#gmap').innerHTML='<p class="mut">Cargando mapa…</p>';$('#gdiv').innerHTML='';$('#gfu').textContent='';$('#gflag').innerHTML='<p class="mut">Buscando reportes oficiales…</p>';
+ const dg=GEOL.includes(r.d)?(GEO[r.d]?Promise.resolve(GEO[r.d]):fetch('geo/'+r.d+'.json').then(x=>x.json()).then(j=>GEO[r.d]=j)):fetch(`https://geoportal.superservicios.gov.co/server/rest/services/Divipola/Division_politico_administrativa/FeatureServer/2/query?where=DPTOMPIO%3D%27${r.d}%27&outFields=NOMBRE_VER,AREA_HA&outSR=4326&maxAllowableOffset=0.0005&geometryPrecision=4&f=geojson`).then(x=>x.json()).then(j=>({veredas:{type:'FeatureCollection',features:(j.features||[]).map(f=>({...f,properties:{n:(f.properties.NOMBRE_VER||'').replace(/\b\w+/g,w=>w.charAt(0)+w.slice(1).toLowerCase()),ha:+f.properties.AREA_HA||0}}))},fuente:'Veredas: DANE e IGAC, servicio de la División político-administrativa (Superservicios).'}));
+ Promise.allSettled([dg,gUngrd(r)]).then(([a,b])=>{if(CUR!==r)return;const d=a.status==='fulfilled'?a.value:null;const fv=gFlag(r,b.status==='fulfilled'?b.value:[],d);
+  if(d&&d.veredas&&d.veredas.features.length){gdraw(d,fv);gdiv(r,d);$('#gfu').textContent=d.fuente||'';$('#gms').textContent=d.veredas.features.length+' veredas'}
+  else{$('#gmap').innerHTML=`<p class="mut">El servicio oficial de cartografía veredal no respondió para ${esc(r.m)}. Hoy el mapa está garantizado para Tena y Villavicencio; para los demás municipios se carga del servicio de DANE e IGAC cuando está disponible.</p>`;$('#gms').textContent=''}})});
+// --- Certificaciones laborales y contractuales (PDF propio, sin librerías)
+let CTT='pl';const cv_=id=>($('#'+id).value||'').trim();const fdx=s=>s?s.split('-').reverse().join('/'):'__/__/____';
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const pesosL=n=>{n=+String(n).replace(/\D/g,'')||0;return n?`${letras(n).toUpperCase()} PESOS M/CTE ($${n.toLocaleString('es-CO')})`:'____'};
+const cBody=()=>{const E=cv_('ce1')||'____',fe=cv_('ce6')||today(),[y,m,d]=fe.split('-');const P=cv_('cp1')||'____',doc=`${$('#cp2').value} No. ${cv_('cp3')||'____'}`;
+ const fc=cv_('cf2')||'____';const B=[];B.push(['h',E.toUpperCase()]);B.push(['c','NIT '+(cv_('ce2')||'____')]);B.push(['sp']);B.push(['hc',`EL SUSCRITO ${fc.toUpperCase()}`]);B.push(['hc','CERTIFICA:']);B.push(['sp']);
+ if(CTT==='pl'){const h=cv_('cl6');B.push(['p',`Que ${P}, identificado(a) con ${doc}, ${h?'prestó':'presta'} sus servicios en ${E} así:`]);
+  B.push(['kv',[['Cargo',cv_('cl1')],['Código y grado',cv_('cl2')],['Dependencia',cv_('cl3')],['Tipo de nombramiento',$('#cl4').value],['Fecha de inicio (posesión)',fdx(cv_('cl5'))],['Fecha de retiro',h?fdx(h):'Actualmente vinculado(a)'],['Jornada laboral',$('#cl7').value],...(cv_('cl8')?[['Asignación básica mensual',pesosL(cv_('cl8'))]]:[])]]);
+  const F=cv_('cl9').split('\n').map(s=>s.trim()).filter(Boolean);B.push(['p','Durante este tiempo desempeñó las siguientes funciones:']);B.push(['ol',F.length?F:['____']]);}
+ else{const st=$('#cc6').value;B.push(['p',`Que ${P}, identificado(a) con ${doc}, suscribió con ${E} el siguiente contrato:`]);
+  B.push(['kv',[['Contrato No.',cv_('cc1')],['Tipo',$('#cc2').value],['Fecha de inicio',fdx(cv_('cc3'))],['Fecha de terminación',fdx(cv_('cc4'))],['Valor total',pesosL(cv_('cc5'))],['Estado',st],['Supervisor',cv_('cc7')]]]);
+  B.push(['p','Objeto: '+(cv_('cc9')||'____')]);const O=cv_('cc10').split('\n').map(s=>s.trim()).filter(Boolean);if(O.length){B.push(['p','Obligaciones específicas:']);B.push(['ol',O])}
+  B.push(['p',`El contratista cumplió las obligaciones del contrato ${$('#cc8').value}, según el informe del supervisor.`])}
+ B.push(['sp']);B.push(['p',`La presente certificación se expide a solicitud del interesado(a) en ${cv_('ce5')||'____'}, a los ${letras(+d)} (${+d}) días del mes de ${MES[+m-1]} de ${y}.`]);
+ B.push(['sp']);B.push(['sp']);B.push(['sp']);B.push(['sig',cv_('cf1')||'____',fc]);if(cv_('cf3'))B.push(['s','Proyectó: '+cv_('cf3')]);
+ B.push(['foot',[cv_('ce3'),cv_('ce4')].filter(Boolean).join(' · ')]);return B};
+const cPrev=()=>{const B=cBody();$('#cert').innerHTML=B.map(b=>b[0]==='h'?`<p class="ch">${esc(b[1])}</p>`:b[0]==='c'?`<p class="cc">${esc(b[1])}</p>`:b[0]==='hc'?`<p class="chc">${esc(b[1])}</p>`:b[0]==='p'?`<p>${esc(b[1])}</p>`:b[0]==='kv'?`<dl>${b[1].map(k=>`<dt>${esc(k[0])}</dt><dd>${esc(k[1]||'____')}</dd>`).join('')}</dl>`:b[0]==='ol'?`<ol>${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:b[0]==='sig'?`<div class="csg"><span></span><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`:b[0]==='s'?`<p class="small">${esc(b[1])}</p>`:b[0]==='foot'?`<p class="cft">${esc(b[1])}</p>`:'<br>').join('')};
+const pdfMake=B=>{const cx=document.createElement('canvas').getContext('2d');const wd=(t,sz,b)=>{cx.font=`${b?'bold ':''}${sz}px Helvetica, Arial, sans-serif`;return cx.measureText(t).width};
+ const enc=s=>{let o='';for(const ch of s){const c=ch.charCodeAt(0);o+=c<128?ch:c<256?ch:ch==='–'||ch==='—'?'-':ch==='“'||ch==='”'?'"':ch==='‘'||ch==='’'?"'":ch==='…'?'...':'?'}return o.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')};
+ const W=612,H=792,M=72,LW=W-2*M;const pages=[];let ops=[],y=H-72;const np=()=>{pages.push(ops);ops=[];y=H-72};
+ const txt=(t,x,yy,sz,b)=>ops.push(`BT /${b?'F2':'F1'} ${sz} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td (${enc(t)}) Tj ET`);
+ const wrap=(t,sz,b,w)=>{const out=[];let line='';for(const wo of String(t).split(/\s+/)){const tt=line?line+' '+wo:wo;if(wd(tt,sz,b)>w&&line){out.push(line);line=wo}else line=tt}if(line)out.push(line);return out};
+ const need=h=>{if(y-h<90)np()};
+ const para=(t,sz=11,b=false,al='j',ind=0)=>{const L=wrap(t,sz,b,LW-ind);L.forEach((l,i)=>{need(sz*1.5);let x=M+ind;if(al==='c')x=(W-wd(l,sz,b))/2;
+   if(al==='j'&&i<L.length-1){const ws=l.split(' ');const gap=(LW-ind-wd(l.replace(/ /g,''),sz,b))/Math.max(1,ws.length-1);let xx=x;ws.forEach(w=>{txt(w,xx,y,sz,b);xx+=wd(w,sz,b)+gap})}else txt(l,x,y,sz,b);y-=sz*1.5});y-=4};
+ for(const b of B){if(b[0]==='h')para(b[1],13,true,'c');else if(b[0]==='c')para(b[1],10,false,'c');else if(b[0]==='hc')para(b[1],11.5,true,'c');else if(b[0]==='p')para(b[1]);else if(b[0]==='sp')y-=10;
+  else if(b[0]==='kv'){for(const[k,v]of b[1]){const L=wrap(v||'____',11,false,LW-170);need(L.length*16);txt(k+':',M,y,11,true);L.forEach((l,i)=>{txt(l,M+170,y-i*16,11,false)});y-=L.length*16+3}y-=6}
+  else if(b[0]==='ol'){b[1].forEach((t,i)=>{need(16);txt((i+1)+'.',M+8,y,11,false);para(t,11,false,'l',28);y+=2})}
+  else if(b[0]==='sig'){need(70);ops.push(`0.2 w ${M} ${y.toFixed(1)} m ${M+230} ${y.toFixed(1)} l S`);y-=15;txt(b[1],M,y,11,true);y-=15;txt(b[2],M,y,10.5,false);y-=20}
+  else if(b[0]==='s'){need(14);txt(b[1],M,y,8.5,false);y-=14}
+  else if(b[0]==='foot'&&b[1]){ops.push({foot:b[1]})}}
+ pages.push(ops);const foot=(pages.flat().find(o=>o&&o.foot)||{}).foot||'';
+ const objs=[];const add=s=>{objs.push(s);return objs.length};const f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ const pagesId=objs.length+1;add('');const kids=[];
+ pages.forEach((p,i)=>{let s=p.filter(o=>typeof o==='string').join('\n');s+=`\n0.6 0.47 0.04 RG 1.2 w ${M} 52 m ${W-M} 52 l S`;if(foot)s+=`\nBT /F1 8.5 Tf ${((W-wd(foot,8.5))/2).toFixed(1)} 38 Td (${enc(foot)}) Tj ET`;s+=`\nBT /F1 8 Tf ${W-M-40} 24 Td (Pág. ${i+1}/${pages.length}) Tj ET`;
+  const c=add(`<< /Length ${s.length} >>\nstream\n${s}\nendstream`);kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${c} 0 R >>`))});
+ objs[pagesId-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;const cat=add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
+ let out='%PDF-1.4\n';const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});const xr=out.length;
+ out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${xr}\n%%EOF`;
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u};
+document.querySelectorAll('#certificados .ctab button').forEach(b=>b.onclick=()=>{CTT=b.dataset.t;document.querySelectorAll('#certificados .ctab button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('#certificados fieldset[data-v]').forEach(f=>f.hidden=f.dataset.v!==CTT);if(!cv_('cf2'))$('#cf2').placeholder=CTT==='pl'?'Jefe de Talento Humano':'Jefe de la Oficina de Contratación';cPrev()});
+document.querySelectorAll('#certificados input,#certificados select,#certificados textarea').forEach(e=>e.addEventListener('input',cPrev));$('#ce6').value=today();cPrev();
+$('#cdl').onclick=()=>{if(!cv_('ce1')||!cv_('cp1')){$('#cmsg').textContent='Falta el nombre de la entidad o de la persona.';return}$('#cmsg').textContent='';saveBlob(pdfMake(cBody()),`certificacion-${slug(cv_('cp1'))}.pdf`,'application/pdf')};
+$('#csg').onclick=()=>{const id=cv_('cs0').toUpperCase();if(!/^CO1\.PCCNTR\.\d+$/.test(id)){$('#csm').textContent='Escribe el número como aparece en SECOP II, por ejemplo CO1.PCCNTR.1234567.';return}$('#csm').textContent='Consultando SECOP II…';
+ fetch(`https://www.datos.gov.co/resource/jbjy-vk9h.json?$where=${encodeURIComponent(`id_contrato='${id}' OR referencia_del_contrato='${id}'`)}&$limit=1`).then(x=>x.json()).then(j=>{const c=j&&j[0];if(!c){$('#csm').textContent='No encontramos ese contrato en SECOP II.';return}
+  const set=(i,v)=>{if(v!=null&&v!=='')$('#'+i).value=v};set('ce1',(c.nombre_entidad||'').toLowerCase().replace(/(^|\s)\S/g,s=>s.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y|E)(?= )/g,m=>m.toLowerCase()).replace(/Alcaldia/,'Alcaldía'));set('ce2',c.nit_entidad);set('cp1',c.proveedor_adjudicado);set('cp3',c.documento_proveedor);set('cc1',c.referencia_del_contrato||c.id_contrato);set('cc3',(c.fecha_de_inicio_del_contrato||'').slice(0,10));set('cc4',(c.fecha_de_fin_del_contrato||'').slice(0,10));set('cc5',c.valor_del_contrato);set('cc7',c.nombre_supervisor&&c.nombre_supervisor!=='No definido'?c.nombre_supervisor:'');set('cc9',c.objeto_del_contrato||c.descripcion_del_proceso);
+  $('#csm').textContent='Datos traídos de SECOP II. Revísalos y completa las obligaciones del contrato.';cPrev()}).catch(()=>{$('#csm').textContent='No se pudo consultar SECOP II en este momento.'})};
+// --- MIPG versión 7
+const MPD=[['Gestión del Talento Humano','#1f6fb2',['Gestión Estratégica del Talento Humano','Integridad']],['Direccionamiento Estratégico y Planeación','#2a8f7a',['Planeación institucional','Gestión presupuestal y eficiencia del gasto público','Compras y contratación pública','Gestión de la información estadística']],['Relación Estado–Ciudadanías','#b07a12',['Participación ciudadana en la gestión pública','Servicio a las ciudadanías','Transparencia, acceso a la información y lucha contra la corrupción','Simplificación, estandarización y racionalización de trámites','Gobierno Digital']],['Fortalecimiento Institucional','#8e3b62',['Fortalecimiento organizacional y simplificación de procesos','Seguridad Digital','Defensa Jurídica','Mejora Normativa','Gestión Ambiental institucional']],['Conocimiento, Innovación y Memoria Pública','#3d5a99',['Gestión del Conocimiento y la Innovación','Gestión Documental y de Archivos']],['Seguimiento, Evaluación y Control Integral','#a2522b',['Seguimiento y Evaluación','Control Interno']]];
+const MPC=['Pasa de 7 a 6 dimensiones.','Nace la dimensión Relación Estado–Ciudadanías, que reúne participación, servicio, transparencia, trámites y gobierno digital.','La antigua "Gestión con valores para resultados" se convierte en Fortalecimiento Institucional.','Nueva política de Gestión Ambiental institucional.','Gestión documental se une a conocimiento e innovación en una dimensión de memoria pública.','Seguimiento, evaluación y control interno quedan en una sola dimensión de control integral.','Los "atributos de calidad" se reemplazan por "resultados favorables de gestión".','Criterios diferenciales por nivel de capacidad (mínimo, básico, intermedio, avanzado) según tipologías del DNP.','Se actualizan la Medición del Desempeño Institucional (MDI) y el FURAG.'];
+$('#mpk').innerHTML=[['Dimensiones','6','antes 7'],['Políticas de gestión y desempeño','20','con Gestión Ambiental institucional nueva'],['Niveles de capacidad','4','mínimo, básico, intermedio y avanzado'],['Medición','FURAG','Medición del Desempeño Institucional']].map(card).join('');
+let mpn=0;$('#mpd').innerHTML=MPD.map((d,i)=>`<article style="--c:${d[1]}"><header><span>${i+1}</span><h4>${esc(d[0])}</h4></header><ol start="${(mpn+=0)+1}">${d[2].map(p=>`<li>${esc(p)}</li>`).join('')}</ol></article>`.replace(/start="\d+"/,`start="${(mpn+=d[2].length)-d[2].length+1}"`)).join('');
+$('#mpc').innerHTML=MPC.map(x=>`<li>${esc(x)}</li>`).join('');
+const MPS=['Sin iniciar','En curso','Implementada'];let MPV={};try{MPV=JSON.parse(localStorage.getItem('gd-mipg')||'{}')}catch(e){}
+const mpa=()=>{$('#mpa').innerHTML=MPD.map((d,i)=>{const sc=d[2].reduce((a,p)=>a+(+MPV[p]||0),0)/(d[2].length*2)*100;return`<div class="mpa" style="--c:${d[1]}"><div class="row" style="justify-content:space-between"><b>${esc(d[0])}</b><span class="small">${Math.round(sc)}%</span></div><div class="pg"><i style="width:${Math.round(sc)}%;background:${d[1]}"></i></div>${d[2].map(p=>`<div class="mpr"><span>${esc(p)}</span><div class="mps" role="radiogroup" aria-label="${esc(p)}">${MPS.map((s,k)=>`<button type="button" role="radio" aria-checked="${(+MPV[p]||0)===k}" data-p="${esc(p)}" data-k="${k}">${s}</button>`).join('')}</div></div>`).join('')}</div>`}).join('');
+ $('#mpa').querySelectorAll('.mps button').forEach(b=>b.onclick=()=>{MPV[b.dataset.p]=+b.dataset.k;try{localStorage.setItem('gd-mipg',JSON.stringify(MPV))}catch(e){}mpa()})};mpa();
+$('#mpr').onclick=()=>{MPV={};try{localStorage.removeItem('gd-mipg')}catch(e){}mpa()};
+$('#mpx').onclick=()=>{const r=CUR||{m:''};saveBlob(csvOf([['Municipio','Dimensión','Política','Estado'],...MPD.flatMap(d=>d[2].map(p=>[r.m,d[0],p,MPS[+MPV[p]||0]]))]),`autodiagnostico-mipg-${slug(r.m||'alcaldia')}.csv`,'text/csv;charset=utf-8')};
+MUNH.push(r=>{const pl=r.pl&&+r.pl[0];const lv=!pl?null:pl<=10?0:pl<=50?1:pl<=100?2:3;const N=['Mínimo','Básico','Intermedio','Avanzado'];$('#mnh').textContent='Nivel de capacidad de '+r.m;
+ $('#mnl').textContent=pl?`${r.m} tiene ${pl.toLocaleString('es-CO')} servidores de planta en SIGEP II. Solo por el tamaño de la planta, quedaría en el nivel ${N[lv].toLowerCase()}; la tipología DNP del municipio puede subirlo o bajarlo.`:`No hay planta registrada en SIGEP II para ${r.m}; el nivel depende de su tipología DNP.`;
+ $('#mnv').innerHTML=`<div class="mnv">${N.map((n,i)=>`<span${i===lv?' class="on"':''}>${n}<small>${['hasta 10','11 a 50','51 a 100','más de 100'][i]} servidores</small></span>`).join('')}</div>`});
 
-CERTIFICA QUE:
-
-${v(3)}, identificado(a) con cédula de ciudadanía No. ${v(4)}, ${fin?'estuvo vinculado(a)':'se encuentra vinculado(a)'} con esta empresa mediante ${$('#c6').value}, desempeñando el cargo u objeto de ${v(5)}, desde el ${fd($('#c7').value)}${fin?' hasta el '+fd(fin):' hasta la fecha'}${sal?', con una remuneración mensual de '+letras(+sal).toUpperCase()+' PESOS M/CTE ('+fmt(+sal)+')':''}.
-
-La presente certificación se expide a solicitud del interesado(a) en ${v(11)}, el ${fd(today())}.
-
-
-
-______________________________
-${v(10)}`};
-document.querySelectorAll('#certificados input,#certificados select').forEach(e=>e.oninput=cert);cert();
-$('#cprint').onclick=()=>{try{window.print()}catch(e){$('#cmsg').textContent='Tu navegador no permitió imprimir aquí; usa Copiar texto.'}};
-$('#ccopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cert').textContent);$('#cmsg').textContent='Copiado.'}catch(e){$('#cmsg').textContent='No se pudo copiar; selecciona el texto a mano.'}};
 
 
 // Radar de contratistas (SECOP Integrado, consulta 2026-12-12, depurado por proceso)
