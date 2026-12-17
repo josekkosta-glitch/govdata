@@ -119,7 +119,7 @@ def plan():
 
 def ingresos(chip):
     """CUIPO ingresos: presupuesto (22ah-ddsj, columnas corridas en la fuente) y recaudo (9axr-9gnb), hasta 4 niveles."""
-    nivel = lambda c: c.count(".") <= 3 or (c.startswith("1.1.01.") and c.count(".") == 4)
+    nivel = lambda c: True  # todas las cuentas, desagregado completo
     prog = {}
     for x in soda("22ah-ddsj", **{"$where": f"codigo_entidad='{chip}' AND periodo='{PER}' AND starts_with(ambito_codigo,'1')"}):
         c = x.get("ambito_codigo") or ""
@@ -136,6 +136,28 @@ def ingresos(chip):
     return {"periodo": PER, "cuentas": filas}
 
 
+def proyectos(dane, dep):
+    """Proyectos de inversión (DNP, BPIN) localizados en el municipio: xikz-44ja + cf9k-55fw.
+    nivel: municipio (lo formula la alcaldía), departamento (gobernación o región) o nación."""
+    loc = soda("xikz-44ja", **{"$where": f"codigomunicipio='{dane}'"})
+    bp = sorted({x["bpin"] for x in loc if x.get("bpin")})
+    det = []
+    for i in range(0, len(bp), 150):
+        det += soda("cf9k-55fw", **{"$where": "bpin in (" + ",".join(f"'{b}'" for b in bp[i:i + 150]) + ")"})
+    nd = norm(dep).replace(" ", "")
+    out = []
+    for x in det:
+        e = x.get("entidadresponsable") or ""
+        ne = norm(e).replace(" ", "")
+        nivel = "municipio" if ne.endswith(nd) and len(ne) > len(nd) else "departamento" if ne == nd or ne.startswith("region") else "nacion"
+        out.append({"bpin": x.get("bpin"), "nombre": x.get("nombreproyecto"), "estado": x.get("estadoproyecto"), "horizonte": x.get("horizonte"),
+                    "sector": x.get("sector"), "entidad": e, "tipo": (x.get("tipoproyecto") or "").upper(), "nivel": nivel,
+                    "valor": f(x.get("valortotalproyecto")), "vigente": f(x.get("valorvigenteproyecto")),
+                    "obligado": f(x.get("valorobligacionproyecto")), "pagado": f(x.get("valorpagoproyecto"))})
+    out.sort(key=lambda x: (x["horizonte"] or "")[-4:], reverse=True)
+    return {"corte": HOY.isoformat(), "lista": out}
+
+
 def main():
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     mu = json.load(open(os.path.join(raiz, "site/municipios.json"), encoding="utf-8"))
@@ -147,15 +169,18 @@ def main():
         ruta = os.path.join(raiz, f"data/premium/{DANE}.json")
         paq = json.load(open(ruta, encoding="utf-8"))
         paq["ingresos"] = ingresos(chip)
+        paq["proyectos"] = proyectos(DANE, r["dep"])
+        paq["fuentes"]["proyectos"] = "DNP banco de proyectos BPIN (datos.gov.co xikz-44ja y cf9k-55fw)"
         paq["fuentes"]["ingresos"] = "CUIPO ingresos (datos.gov.co 22ah-ddsj y 9axr-9gnb), periodo " + PER
         return guardar(raiz, paq, r)
     cts, brutos = contratos(r["dep"], r["m"])
     paq = {"dane": DANE, "municipio": r["m"], "departamento": r["dep"], "generado": HOY.isoformat(),
-           "resumen": r, "presupuesto": presupuesto(chip), "ingresos": ingresos(chip), "plan": plan(), "contratos": cts,
+           "resumen": r, "presupuesto": presupuesto(chip), "ingresos": ingresos(chip), "proyectos": proyectos(DANE, r["dep"]), "plan": plan(), "contratos": cts,
            "talento": {"corte": tal["corte"], **tal["municipios"].get(DANE, {})},
            "fuentes": {"presupuesto": "CUIPO (datos.gov.co d9mu-h6ar y 4f7r-epif), periodo " + PER,
                        "contratos": f"SECOP Integrado (datos.gov.co rpmr-utcd), {len(cts)} procesos únicos de {brutos} registros, desde {HOY.year - 2}",
                        "ingresos": "CUIPO ingresos (datos.gov.co 22ah-ddsj y 9axr-9gnb), periodo " + PER,
+                       "proyectos": "DNP banco de proyectos BPIN (datos.gov.co xikz-44ja y cf9k-55fw)",
                        "plan": "DNP SisPT", "talento": "Función Pública, SIGEP II (h8rs-jxum, 2jzx-383z)"}}
     guardar(raiz, paq, r)
 
