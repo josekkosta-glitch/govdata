@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f8fd",
+  "background_color": "#0b2540",
   "theme_color": "#0a3a6b",
   "categories": ["government", "news", "education"],
   "icons": [
