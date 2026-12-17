@@ -302,7 +302,10 @@
      "aliados": "Instituto de Turismo / Policía comunitaria y turismo / Instituciones educativas / Medios de comunicación",
      "responsable": "CORCUMVI"
     }
-   ]
+   ],
+   "url": null,
+   "inicio": 2026,
+   "fin": 2035
   },
   {
    "id": "cultura",
@@ -783,7 +786,321 @@
      ],
      "responsable": "JAC, Secretaría de Gobierno."
     }
-   ]
+   ],
+   "inicio": 2026,
+   "fin": 2035
+  },
+  {
+   "id": "pinfancia",
+   "nombre": "Política Pública de Primera Infancia 2025–2035",
+   "nivel": 3,
+   "estado": "Aprobada por el Concejo en segundo debate (noticia oficial). Número de acuerdo por confirmar",
+   "lider": "Secretaría de Gestión Social, Participación Ciudadana e Inclusión",
+   "claves": [
+    "primera infancia",
+    "niñ",
+    "cdi",
+    "desarrollo infantil"
+   ],
+   "url": "https://villavicencio.gov.co/despues-de-nueve-anos-villavicencio-tendra-politica-publica-de-primera-infancia/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2025,
+   "fin": 2035
+  },
+  {
+   "id": "infancia",
+   "nombre": "Política Pública para el Desarrollo Integral de la Infancia y la Adolescencia 2025–2035",
+   "nivel": 2,
+   "estado": "Proyecto de acuerdo radicado en el Concejo; ya sesionó su comité de seguimiento (noticias oficiales). Acuerdo por confirmar",
+   "lider": "Secretaría de Gestión Social, Participación Ciudadana e Inclusión",
+   "claves": [
+    "infancia",
+    "adolescen"
+   ],
+   "url": "https://villavicencio.gov.co/villavicencio-avanza-en-el-seguimiento-de-la-politica-publica-de-infancia-y-adolescencia/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticias oficiales de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2025,
+   "fin": 2035
+  },
+  {
+   "id": "mujer",
+   "nombre": "Política Pública de la Mujer",
+   "nivel": 3,
+   "estado": "Convertida en acuerdo por el Concejo, a 10 años (noticia oficial). Número de acuerdo por confirmar",
+   "lider": "Secretaría de la Mujer",
+   "claves": [
+    "mujer",
+    "genero",
+    "equidad"
+   ],
+   "url": "https://villavicencio.gov.co/la-politica-publica-de-la-mujer-convertida-en-acuerdo-inicia-su-puesta-en-marcha/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "turismo",
+   "nombre": "Política Pública de Turismo",
+   "nivel": 3,
+   "estado": "Aprobada por el Concejo (proyecto de acuerdo 020) y pasada a sanción, a 12 años (noticia oficial)",
+   "lider": "Instituto de Turismo de Villavicencio",
+   "claves": [
+    "turismo",
+    "turistic"
+   ],
+   "url": "https://villavicencio.gov.co/a-sancion-del-alcalde-felipe-harman-paso-la-politica-publica-de-turismo-de-villavicencio/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "artes",
+   "nombre": "Política Pública de las Artes y las Culturas 2023–2033",
+   "nivel": 3,
+   "estado": "Adoptada por el Acuerdo 012 de 2023 (noticia oficial)",
+   "lider": "Corporación Cultural Municipal (Corcumvi)",
+   "claves": [
+    "arte",
+    "cultura",
+    "cultural"
+   ],
+   "url": "https://villavicencio.gov.co/aprobada-la-politica-publica-de-las-artes-y-las-culturas-de-villavicencio/",
+   "acto": "Acuerdo 012 de 2023",
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2023,
+   "fin": 2033
+  },
+  {
+   "id": "juventud",
+   "nombre": "Política Pública de Juventudes",
+   "nivel": 3,
+   "estado": "Vigente por el Acuerdo 405 de 2019; su actualización está en formulación (noticia oficial)",
+   "lider": "Secretaría de Gestión Social",
+   "claves": [
+    "juventud",
+    "joven"
+   ],
+   "url": "https://villavicencio.gov.co/actualizacion-de-la-politica-publica-de-juventudes-sera-presentada-al-concejo/",
+   "acto": "Acuerdo 405 de 2019",
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": 2019,
+   "fin": null
+  },
+  {
+   "id": "agua",
+   "nombre": "Política Pública de Gestión Comunitaria del Agua",
+   "nivel": 1,
+   "estado": "Tiene comité técnico con juntas de acción comunal (noticia oficial). Acto de adopción por confirmar",
+   "lider": "Secretaría de Planeación (Dirección de Servicios Públicos)",
+   "claves": [
+    "agua",
+    "acueducto",
+    "comunitari"
+   ],
+   "url": "https://villavicencio.gov.co/abierta-convocatoria-para-conformar-el-comite-tecnico-de-la-politica-publica-de-gestion-comunitaria-del-agua/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "animal",
+   "nombre": "Política Pública de Bienestar Animal",
+   "nivel": 1,
+   "estado": "En actualización con gremios y fundaciones (noticia oficial). Acto vigente por confirmar",
+   "lider": "Secretaría de Gobierno y Posconflicto",
+   "claves": [
+    "animal",
+    "fauna",
+    "mascota",
+    "esteriliz"
+   ],
+   "url": "https://villavicencio.gov.co/gobierno-municipal-impulsa-actualizacion-de-la-politica-publica-de-bienestar-animal/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "discapacidad",
+   "nombre": "Política Pública de Discapacidad (nueva, a 10 años)",
+   "nivel": 1,
+   "estado": "En formulación (noticia oficial)",
+   "lider": "Secretaría de Gestión Social, Participación Ciudadana e Inclusión",
+   "claves": [
+    "discapacidad"
+   ],
+   "url": "https://villavicencio.gov.co/villavicencio-trabaja-en-la-construccion-de-su-politica-publica-de-discapacidad/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "san",
+   "nombre": "Política Pública de Seguridad Alimentaria y Nutricional",
+   "nivel": 1,
+   "estado": "En formulación con productores (noticia oficial)",
+   "lider": "Secretaría de Competitividad y Desarrollo",
+   "claves": [
+    "alimentari",
+    "nutric"
+   ],
+   "url": "https://villavicencio.gov.co/invitan-a-los-productores-de-villavicencio-a-construir-la-politica-publica-de-seguridad-alimentaria/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "participacion",
+   "nombre": "Política Pública de Participación Ciudadana 2023–2033",
+   "nivel": 1,
+   "estado": "En construcción (noticia oficial)",
+   "lider": "Secretaría de Gestión Social y Participación Ciudadana",
+   "claves": [
+    "participacion",
+    "comunal"
+   ],
+   "url": "https://villavicencio.gov.co/tras-7-anos-de-espera-ya-esta-en-construccion-la-politica-publica-de-participacion-ciudadana/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "ambiental",
+   "nombre": "Política Pública de Gestión Ambiental",
+   "nivel": 1,
+   "estado": "En construcción con mesas de trabajo (noticia oficial)",
+   "lider": "Secretaría de Medio Ambiente",
+   "claves": [
+    "ambient",
+    "residuo",
+    "arbol"
+   ],
+   "url": "https://villavicencio.gov.co/la-alcaldia-sigue-construyendo-el-documento-de-la-politica-publica-de-gestion-ambiental/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "competitividad",
+   "nombre": "Política Pública de Competitividad",
+   "nivel": 0,
+   "estado": "Inició el proceso participativo de construcción (noticia oficial)",
+   "lider": "Secretaría de Competitividad y Desarrollo",
+   "claves": [
+    "competitiv",
+    "emprend",
+    "empresa"
+   ],
+   "url": "https://villavicencio.gov.co/inicio-el-proceso-participativo-para-estructurar-la-politica-publica-de-competitividad-en-villavicencio/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "religiosa",
+   "nombre": "Política Pública de Libertad Religiosa, de Cultos y de Conciencia",
+   "nivel": 0,
+   "estado": "Firmado el pacto que servirá de base para construirla (noticia oficial)",
+   "lider": "Secretaría de Gobierno",
+   "claves": [
+    "religios",
+    "culto"
+   ],
+   "url": "https://villavicencio.gov.co/pacto-por-la-libertad-religiosa-abre-paso-a-una-politica-publica-sobre-cultos-y-conciencia-en-villavicencio/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "barrismo",
+   "nombre": "Política Pública de Barrismo Social",
+   "nivel": 0,
+   "estado": "En construcción con el comité de impulso (noticia oficial)",
+   "lider": "Secretaría de Gobierno e Imder",
+   "claves": [
+    "barrismo",
+    "barra"
+   ],
+   "url": "https://villavicencio.gov.co/avanzan-acciones-para-la-construccion-de-la-politica-publica-de-barrismo-social/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
+  },
+  {
+   "id": "alfabetizacion",
+   "nombre": "Política Pública de Alfabetización",
+   "nivel": 0,
+   "estado": "Inició la caracterización (noticia oficial)",
+   "lider": "Secretaría de Educación",
+   "claves": [
+    "alfabetiz"
+   ],
+   "url": "https://villavicencio.gov.co/inicio-caracterizacion-de-la-politica-publica-de-alfabetizacion-en-villavicencio/",
+   "acto": null,
+   "acto_url": null,
+   "fuente": "Noticia oficial de la Alcaldía de Villavicencio",
+   "acciones": [],
+   "periodos": [],
+   "inicio": null,
+   "fin": null
   }
- ]
+ ],
+ "fuente_inventario": "Revisión del sitio oficial villavicencio.gov.co (buscador \"política pública\", noticias oficiales) y documentos del proyecto, 17 de diciembre de 2026. El sitio no tiene un listado único de políticas: el estado de cada una sale de la noticia oficial enlazada y debe confirmarse con el acuerdo."
 }
