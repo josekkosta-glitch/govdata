@@ -1,0 +1,8 @@
+{
+  "name": "govdata",
+  "private": true,
+  "description": "GovData: sitio estático (site/) y funciones de Netlify (netlify/functions/)",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}
