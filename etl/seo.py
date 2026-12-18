@@ -14,7 +14,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = RAIZ / "site"
-BASE = (os.environ.get("URL") or os.environ.get("SITE_URL") or "https://govdata.netlify.app").rstrip("/")
+BASE = (os.environ.get("URL") or os.environ.get("SITE_URL") or "https://govdata.com.co").rstrip("/")
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 
 e = lambda s: html.escape(str(s or ""), quote=True)
