@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://govdata.netlify.app/sitemap.xml
+Sitemap: https://govdata.com.co/sitemap.xml
