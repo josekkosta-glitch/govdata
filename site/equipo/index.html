@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GovData Equipo</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<style>
+:root{--azul:#0a3a6b;--claro:#1889d6;--tinta:#0d1b2a;--gris:#4a5d70;--borde:#d6e3f0;--fondo:#f4f8fc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.45 Inter,system-ui,sans-serif;color:var(--tinta);background:#fff;height:100dvh;display:flex;flex-direction:column}
+header{background:var(--azul);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header h1{margin:0;font-size:19px;flex:1}
+header button{background:transparent;color:#dcecfb;border:1px solid #3d6a99;border-radius:10px;min-height:40px;padding:0 12px;font:inherit;font-size:14px}
+main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.pantalla{flex:1;overflow:auto;padding:16px}
+.oculto{display:none!important}
+label{display:block;font-size:14px;color:var(--gris);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1px solid var(--borde);border-radius:12px}
+button.prim{width:100%;margin-top:14px;min-height:48px;border:0;border-radius:12px;background:var(--claro);color:#fff;font:600 16px Inter,system-ui,sans-serif}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8cc4f0;outline-offset:1px}
+.aviso{font-size:14px;color:var(--gris);margin-top:12px}
+.error{color:#b3321e}
+nav.tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--borde)}
+nav.tabs button{min-height:54px;border:0;background:#fff;font:600 15px Inter,system-ui,sans-serif;color:var(--gris)}
+nav.tabs button[aria-selected=true]{color:var(--claro);box-shadow:inset 0 3px 0 var(--claro)}
+.lista button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;min-height:56px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--borde);border-radius:12px;background:#fff;font:inherit}
+.lista small{color:var(--gris)}
+#chat{display:flex;flex-direction:column;flex:1;overflow:hidden}
+#chatCab{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--borde)}
+#chatCab button{min-height:40px;border:0;background:none;color:var(--claro);font:600 15px Inter,sans-serif}
+#mensajes{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--fondo)}
+.msj{max-width:82%;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid var(--borde);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+.msj.mio{align-self:flex-end;background:var(--claro);color:#fff;border-color:var(--claro)}
+.msj b{display:block;font-size:12px;opacity:.8}
+.msj time{display:block;font-size:11px;opacity:.7;margin-top:2px}
+#escribir{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--borde)}
+#escribir textarea{min-height:46px;max-height:120px;resize:none}
+#escribir button{flex:none;width:72px;border:0;border-radius:12px;background:var(--claro);color:#fff;font:600 15px Inter,sans-serif}
+</style>
+</head>
+<body>
+<header><h1 id="titulo">GovData Equipo</h1><button id="salir" class="oculto" type="button">Salir</button></header>
+<main>
+  <!-- Entrar con el correo: Supabase envía un código de 6 dígitos y un enlace -->
+  <section id="entrar" class="pantalla oculto">
+    <h2>Entrar</h2>
+    <form id="fCorreo">
+      <label for="correo">Su correo institucional</label>
+      <input id="correo" type="email" autocomplete="email" required>
+      <button class="prim" type="submit">Enviarme el código</button>
+    </form>
+    <form id="fCodigo" class="oculto">
+      <label for="codigo">Código que llegó al correo</label>
+      <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
+      <button class="prim" type="submit">Entrar</button>
+    </form>
+    <p id="msgEntrar" class="aviso" role="status"></p>
+  </section>
+
+  <section id="sinInvitacion" class="pantalla oculto">
+    <h2>Su correo no está en ningún equipo</h2>
+    <p>Pídale al administrador de su alcaldía que lo invite con este mismo correo.</p>
+  </section>
+
+  <section id="vistaChats" class="pantalla oculto">
+    <div id="listaCanales" class="lista"></div>
+  </section>
+
+  <section id="chat" class="oculto">
+    <div id="chatCab"><button id="volver" type="button">‹ Volver</button><strong id="chatNombre"></strong></div>
+    <div id="mensajes" aria-live="polite"></div>
+    <form id="escribir">
+      <label for="texto" class="oculto">Mensaje</label>
+      <textarea id="texto" rows="1" placeholder="Escriba un mensaje" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <section id="vistaEquipo" class="pantalla oculto">
+    <div id="listaEquipo" class="lista"></div>
+    <form id="fInvitar" class="oculto">
+      <h2>Invitar a alguien</h2>
+      <label for="invNombre">Nombre</label><input id="invNombre" required>
+      <label for="invCorreo">Correo</label><input id="invCorreo" type="email" required>
+      <label for="invCargo">Cargo</label>
+      <select id="invCargo">
+        <option value="secretario">Secretario</option><option value="contratacion">Contratación</option>
+        <option value="proyectos">Proyectos</option><option value="maquinaria">Maquinaria</option><option value="otro">Otro</option>
+      </select>
+      <button class="prim" type="submit">Invitar</button>
+      <p id="msgInvitar" class="aviso" role="status"></p>
+    </form>
+  </section>
+</main>
+<nav id="tabs" class="tabs oculto">
+  <button type="button" id="tabChats" aria-selected="true">Chat</button>
+  <button type="button" id="tabEquipo" aria-selected="false">Equipo</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
