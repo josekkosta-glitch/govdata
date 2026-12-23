@@ -3,8 +3,11 @@
 // Variables de entorno en Netlify:
 //   WA_VERIFY_TOKEN  texto que inventas y pones también en Meta al registrar el webhook
 //   WA_TOKEN         token de acceso permanente de la app de Meta
+//   WA_APP_SECRET    "App Secret" de la app de Meta: comprueba que cada mensaje viene de Meta
 //   WA_PHONE_ID      id del número de WhatsApp (Phone number ID)
 //   SITE_URL         opcional; Netlify lo pone solo (URL del sitio)
+import { createHmac, timingSafeEqual } from "node:crypto";
+
 const GRAPH = "https://graph.facebook.com/v21.0";
 let CACHE = null;
 
@@ -67,15 +70,26 @@ async function enviar(to, body) {
   if (!r.ok) console.error("WhatsApp error", r.status, await r.text());
 }
 
+// Meta firma cada aviso con el App Secret. Sin firma válida, el mensaje es de un tercero y se descarta.
+export function firmaValida(crudo, firma, secreto) {
+  if (!secreto || !firma) return false;
+  const a = Buffer.from("sha256=" + createHmac("sha256", secreto).update(crudo).digest("hex"));
+  const b = Buffer.from(firma);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export default async (req) => {
   const url = new URL(req.url);
   if (req.method === "GET") {
-    const ok = url.searchParams.get("hub.mode") === "subscribe" && url.searchParams.get("hub.verify_token") === process.env.WA_VERIFY_TOKEN;
+    const ok = !!process.env.WA_VERIFY_TOKEN && url.searchParams.get("hub.mode") === "subscribe" && url.searchParams.get("hub.verify_token") === process.env.WA_VERIFY_TOKEN;
     return new Response(ok ? url.searchParams.get("hub.challenge") : "forbidden", { status: ok ? 200 : 403 });
   }
   if (req.method !== "POST") return new Response("method not allowed", { status: 405 });
+  if (!process.env.WA_APP_SECRET) return new Response("falta WA_APP_SECRET", { status: 503 });
+  const crudo = Buffer.from(await req.arrayBuffer());
+  if (!firmaValida(crudo, req.headers.get("x-hub-signature-256"), process.env.WA_APP_SECRET)) return new Response("forbidden", { status: 403 });
   let body;
-  try { body = await req.json(); } catch { return new Response("bad request", { status: 400 }); }
+  try { body = JSON.parse(crudo.toString("utf8")); } catch { return new Response("bad request", { status: 400 }); }
   const msgs = (body.entry || []).flatMap((e) => (e.changes || []).flatMap((c) => c.value?.messages || []));
   if (msgs.length) {
     const d = await datos(process.env.URL || url.origin);

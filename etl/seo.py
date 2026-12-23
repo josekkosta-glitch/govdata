@@ -8,13 +8,14 @@ Dirección del sitio: variable URL (la pone Netlify al publicar), o SITE_URL,
 o la que está por defecto abajo.
 Uso: python3 etl/seo.py
 """
-import html, json, os, re, shutil, unicodedata
+import base64, hashlib, html, json, os, re, shutil, unicodedata
 from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = RAIZ / "site"
 BASE = (os.environ.get("URL") or os.environ.get("SITE_URL") or "https://govdata.com.co").rstrip("/")
+SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/"
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 
 e = lambda s: html.escape(str(s or ""), quote=True)
@@ -65,8 +66,21 @@ def pagina(titulo, desc, url, cuerpo, ld, h1, sub):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><link rel="stylesheet" href="/municipio.css"></head>
 <body><header><div class="in"><a class="brand" href="/"><img src="/marca/govdata-dorado.svg" alt="GovData" height="34" style="height:34px;width:auto"></a>
 <h1>{e(h1)}</h1><p>{e(sub)}</p></div></header><main>{cuerpo}</main>
-<footer><div style="max-width:900px;margin:0 auto">GovData · Datos públicos de los municipios de Colombia · <a href="/municipios/">Todos los municipios</a> · <a href="/#nosotros">Quiénes somos</a></div></footer>
+<footer><div style="max-width:900px;margin:0 auto">GovData · Datos públicos de los municipios de Colombia · <a href="/municipios/">Todos los municipios</a> · <a href="/#nosotros">Quiénes somos</a> · <a href="/#soporte">Privacidad y fuentes</a></div></footer>
 </body></html>"""
+
+
+def csp(h):
+    """Lista blanca de programas: el navegador solo ejecuta los <script> cuya huella está aquí.
+
+    Se recalcula en cada publicación. Si alguien logra meter un <script> o un onclick en los datos, no corre.
+    Por eso index.html no puede llevar manejadores en línea (onclick="...", onload="...").
+    """
+    h = re.sub(r"<!--csp-->.*?<!--/csp-->\n?", "", h, flags=re.S)
+    cuerpos = [c for a, c in re.findall(r"<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", h, flags=re.S) if "ld+json" not in a]
+    huellas = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(c.encode("utf-8")).digest()).decode() + "'" for c in cuerpos)
+    meta = f'<!--csp--><meta http-equiv="Content-Security-Policy" content="script-src \'self\' {huellas} {SUPABASE_JS}; object-src \'none\'; base-uri \'self\'"><!--/csp-->'
+    return h.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + meta + "\n", 1)
 
 
 def main():
@@ -129,7 +143,7 @@ def main():
 
     (SITE / "municipio.css").write_text(CSS, encoding="utf-8")
     hoy = str(cor.get("secop") or date.today().isoformat())
-    sm = [BASE + "/", BASE + "/municipios/"] + urls
+    sm = [BASE + "/", BASE + "/municipios/", BASE + "/privacidad/", BASE + "/confidencialidad/"] + urls
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{hoy}</lastmod><changefreq>daily</changefreq></url>\n" for u in sm) + "</urlset>\n", encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
@@ -146,6 +160,7 @@ def main():
     h = re.sub(r"\n*<!--seo-->.*?<!--/seo-->\n*", "\n", h, flags=re.S)
     h = re.sub(r'<meta property="og:image" content="[^"]*">', "", h)
     h = h.replace("</head>", bloque + "\n</head>", 1)
+    h = csp(h)
     ix.write_text(h, encoding="utf-8")
     print(f"SEO listo para {BASE}: {len(urls)} páginas de municipio, sitemap con {len(sm)} direcciones")
 

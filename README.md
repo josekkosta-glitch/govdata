@@ -60,6 +60,13 @@ Responde con los mismos datos de `site/municipios.json`: presupuesto, contratos 
 2. En Netlify, Site configuration > Environment variables, crea:
    - `WA_VERIFY_TOKEN`: una palabra secreta que tú inventas.
    - `WA_TOKEN`: el token de acceso de WhatsApp (mejor uno permanente de usuario del sistema).
+   - `WA_APP_SECRET`: el App Secret (Meta > App settings > Basic). Sin él, el bot no recibe mensajes, para que nadie pueda hacerse pasar por Meta.
    - `WA_PHONE_ID`: el Phone number ID que muestra Meta.
 3. En Meta > WhatsApp > Configuration, webhook: `https://TU-SITIO.netlify.app/api/whatsapp`, con el mismo verify token, y suscribe el campo `messages`.
 4. Escríbele al número de prueba. El bot no guarda conversaciones ni datos de quien escribe.
+
+## Seguridad
+
+- `etl/seo.py` calcula en cada publicación la huella de cada `<script>` de `site/index.html` (política CSP). Los `onclick="..."` y `onload="..."` dentro del HTML no funcionan: use `elemento.onclick = ...` en el script. Después de cambiar un script, corra `python3 etl/seo.py`; Netlify también lo corre al publicar.
+- No guarde claves en el repositorio. Van en las variables de entorno de Netlify.
+- Textos legales: `site/privacidad/`, `site/confidencialidad/` y la sección `#soporte` ("Privacidad y fuentes"). Cuando la DNDA entregue el número de registro, cambie el estado en `#soporte` y en el pie.
