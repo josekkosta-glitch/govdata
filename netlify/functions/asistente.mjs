@@ -30,8 +30,14 @@ const TAREAS = {
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 
+// Solo atiende a la propia app: otra página no puede gastar los créditos de IA desde el navegador de un visitante.
+export const mismoSitio = (req) => {
+  try { return new URL(req.headers.get("origin")).host === new URL(req.url).host; } catch { return false; }
+};
+
 export default async (req) => {
   if (req.method !== "POST") return json(405, { error: "Use POST" });
+  if (!mismoSitio(req)) return json(403, { error: "Origen no permitido" });
   if (!process.env.ANTHROPIC_API_KEY) return json(503, { error: "sin_clave" });
   let b;
   try { b = await req.json(); } catch { return json(400, { error: "JSON inválido" }); }
@@ -65,4 +71,5 @@ export default async (req) => {
   }
 };
 
-export const config = { path: "/api/asistente" };
+// Máximo 10 solicitudes por minuto por conexión (lo aplica Netlify).
+export const config = { path: "/api/asistente", rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] } };

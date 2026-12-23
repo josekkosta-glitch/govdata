@@ -1,0 +1,25 @@
+/* Páginas legales de GovData: se leen en el celular y se imprimen o guardan en PDF. */
+:root{--ink:#0b2540;--mut:#4d6076;--line:#d9e2ec;--au:#835b00}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fc;color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#0a3a6b;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header div,main{max-width:760px;margin:0 auto}
+header div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header img{display:block;height:30px;width:auto}
+header a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+main{padding:24px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:19px;line-height:1.3;margin:30px 0 8px}
+p,li{overflow-wrap:anywhere}
+li{margin:.35em 0}
+a{color:#0b5cad}
+.lead,.fecha{color:var(--mut)}
+.fecha{font-size:14px;margin:0 0 20px}
+.aviso{border:1px solid #e5c97a;background:#fff8e4;border-radius:12px;padding:12px 14px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:9px 10px;background:#fff}
+th{width:32%}
+.firmas td{height:44px;width:50%}.firmas th{width:50%}
+button{font:600 16px/1 Inter,system-ui,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:12px;background:#0f5fae;color:#fff;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #f2c04a;outline-offset:2px}
+@media print{header,.nopr{display:none}body{background:#fff;font-size:11.5pt;line-height:1.5}main{max-width:none;padding:0}h2{break-after:avoid}tr,li{break-inside:avoid}a{color:inherit;text-decoration:none}}
