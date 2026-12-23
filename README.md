@@ -69,4 +69,4 @@ Responde con los mismos datos de `site/municipios.json`: presupuesto, contratos 
 
 - `etl/seo.py` calcula en cada publicación la huella de cada `<script>` de `site/index.html` (política CSP). Los `onclick="..."` y `onload="..."` dentro del HTML no funcionan: use `elemento.onclick = ...` en el script. Después de cambiar un script, corra `python3 etl/seo.py`; Netlify también lo corre al publicar.
 - No guarde claves en el repositorio. Van en las variables de entorno de Netlify.
-- Textos legales: `site/privacidad/`, `site/confidencialidad/` y la sección `#soporte`. Cuando la DNDA entregue el número de registro, cambie el estado en `#soporte` y en el pie.
+- Textos legales: `site/privacidad/`, `site/confidencialidad/` y la sección `#soporte` ("Privacidad y fuentes"). Cuando la DNDA entregue el número de registro, cambie el estado en `#soporte` y en el pie.

@@ -66,7 +66,7 @@ def pagina(titulo, desc, url, cuerpo, ld, h1, sub):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><link rel="stylesheet" href="/municipio.css"></head>
 <body><header><div class="in"><a class="brand" href="/"><img src="/marca/govdata-dorado.svg" alt="GovData" height="34" style="height:34px;width:auto"></a>
 <h1>{e(h1)}</h1><p>{e(sub)}</p></div></header><main>{cuerpo}</main>
-<footer><div style="max-width:900px;margin:0 auto">GovData · Datos públicos de los municipios de Colombia · <a href="/municipios/">Todos los municipios</a> · <a href="/#nosotros">Quiénes somos</a> · <a href="/#soporte">Soporte y privacidad</a></div></footer>
+<footer><div style="max-width:900px;margin:0 auto">GovData · Datos públicos de los municipios de Colombia · <a href="/municipios/">Todos los municipios</a> · <a href="/#nosotros">Quiénes somos</a> · <a href="/#soporte">Privacidad y fuentes</a></div></footer>
 </body></html>"""
 
 
