@@ -14,7 +14,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOY = datetime.date.today()
 ENT = {"25797": {"secop1": "225797011", "nit": "800004574"}, "50001": {"secop1": None, "nit": "892099324"},
        "25596": {"secop1": None, "nit": "899999431"}, "25245": {"secop1": None, "nit": "890680162"}, "25035": {"secop1": None, "nit": "890680097"},
-       "25269": {"secop1": None, "nit": "899999328"}, "25151": {"secop1": None, "nit": "899999462"}}
+       "25269": {"secop1": None, "nit": "899999328"}, "25151": {"secop1": None, "nit": "899999462"},
+       "25473": {"secop1": None, "nit": "899999342"}}
 
 
 def d(x):
