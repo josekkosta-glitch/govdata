@@ -5,10 +5,10 @@ import csv, datetime, json, sys, time, unicodedata, urllib.parse, urllib.request
 CORTE = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
 Y = int(CORTE[:4])
 BASE = "https://www.datos.gov.co/resource/rpmr-utcd.json"
-SEL = "nombre_de_la_entidad,departamento_entidad,municipio_entidad,count(*) as n,sum(valor_contrato::number) as v"
-GRP = "nombre_de_la_entidad,departamento_entidad,municipio_entidad"
-FILTROS = ["upper(nombre_de_la_entidad) like '%ALCALD%'",
-           "(upper(nombre_de_la_entidad) like 'MUNICIPIO DE%' OR upper(nombre_de_la_entidad) like '%DISTRITO%')"]
+GRP = "nombre_de_la_entidad,departamento_entidad,municipio_entidad,tipo_de_contrato,modalidad_de_contrataci_n"
+SEL = GRP + ",count(*) as n,sum(valor_contrato::number) as v"
+FILTRO = "(upper(nombre_de_la_entidad) like '%ALCALD%' OR upper(nombre_de_la_entidad) like 'MUNICIPIO DE%' OR upper(nombre_de_la_entidad) like '%DISTRITO%')"
+LIMITE = 50000
 
 def norm(s):
     s = unicodedata.normalize("NFD", s or ""); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
@@ -20,49 +20,51 @@ def es_alcaldia(nombre):
     if any(w in n for w in ("sena", "agencia", "hospital", "e.s.e", "empresa", "instituto", "personer", "concejo", "contralor")): return False
     return n.startswith("municipio de") or n.startswith("santiago de cali distrito") or n.startswith(("distrito especial", "distrito turistico", "distrito de "))
 
-def q(where, intentos=4, sel=SEL, grp=GRP):
-    url = BASE + "?" + urllib.parse.urlencode({"$select": sel, "$where": where, "$group": grp, "$limit": 50000})
+def q(where, intentos=5):
+    url = BASE + "?" + urllib.parse.urlencode({"$select": SEL, "$where": where, "$group": GRP, "$limit": LIMITE})
     for i in range(intentos):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "govdata-etl"}), timeout=600) as r:
-                return json.load(r)
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "govdata-etl"}), timeout=120) as r:
+                filas = json.load(r)
         except Exception as e:
-            print("reintento", i + 1, e, file=sys.stderr); time.sleep(30 * (i + 1))
+            print("reintento", i + 1, e, file=sys.stderr)
+            if i + 1 < intentos: time.sleep(30 * (i + 1))
+            continue
+        if len(filas) >= LIMITE: raise SystemExit("SECOP: respuesta incompleta, hay que partir más la consulta")
+        return filas
     raise SystemExit("SECOP no respondió")
 
+def meses(y):
+    """Un filtro de fechas por mes: la consulta del año completo agota el tiempo de espera de datos.gov.co."""
+    for i in range(1, 13):
+        ini = f"{y}-{i:02d}-01"
+        if ini > CORTE: return
+        fin = f"{y}-{i + 1:02d}-01" if i < 12 else f"{y + 1}-01-01"
+        hasta = f"<= '{CORTE}'" if CORTE < fin else f"< '{fin}'"
+        yield f"fecha_de_firma_del_contrato >= '{ini}' AND fecha_de_firma_del_contrato {hasta}"
+
 def main():
-    act = f"fecha_de_firma_del_contrato >= '{Y}-01-01' AND fecha_de_firma_del_contrato <= '{CORTE}'"
-    ant = f"fecha_de_firma_del_contrato >= '{Y-1}-01-01' AND fecha_de_firma_del_contrato < '{Y}-01-01'"
-    m, vistos = {}, set()
-    for f in FILTROS:
-        for col, w in ((0, act), (2, act + " AND modalidad_de_contrataci_n like '%irecta%'"), (4, ant)):
-            for r in q(f + " AND " + w):
+    m, t = {}, {}  # t: tipos de contrato del año en curso (prestación de servicios, obra, suministro, ...)
+    for y in (Y, Y - 1):
+        for fechas in meses(y):
+            for r in q(FILTRO + " AND " + fechas):
                 ent, dep, mu = r.get("nombre_de_la_entidad"), r.get("departamento_entidad"), r.get("municipio_entidad")
                 if not es_alcaldia(ent) or not dep or not mu or "no definido" in norm(dep + mu): continue
-                k = (ent, dep, mu, col)
-                if k in vistos: continue  # la misma entidad puede salir en ambos filtros
-                vistos.add(k)
                 if "bogot" in norm(dep): dep = mu = "Bogotá D.C."
+                n, v = int(r["n"]), float(r.get("v") or 0) / 1e6
                 x = m.setdefault((norm(dep), norm(mu)), [dep, mu, 0, 0.0, 0, 0.0, 0, 0.0])
-                x[2 + col] += int(r["n"]); x[3 + col] += float(r.get("v") or 0) / 1e6
+                cols = [4] if y < Y else [0]
+                if y == Y and "irecta" in (r.get("modalidad_de_contrataci_n") or ""): cols.append(2)
+                for col in cols: x[2 + col] += n; x[3 + col] += v
+                if y == Y:
+                    z = t.setdefault((dep, mu, r.get("tipo_de_contrato") or "Sin tipo"), [0, 0.0])
+                    z[0] += n; z[1] += v
     with open("data/secop_municipios.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, delimiter=";")
         w.writerow(["departamento", "municipio", f"contratos_{Y}", f"valor_{Y}_mill", f"contratos_directa_{Y}", f"valor_directa_{Y}_mill", f"contratos_{Y-1}", f"valor_{Y-1}_mill"])
         for x in sorted(m.values(), key=lambda x: (x[0], x[1])):
             if x[2] + x[6] == 0: continue
             w.writerow([x[0], x[1], x[2], round(x[3]), x[4], round(x[5]), x[6], round(x[7])])
-    # Tipos de contrato del año en curso (prestación de servicios, obra, suministro, ...)
-    t, vistos = {}, set()
-    for f in FILTROS:
-        for r in q(f + " AND " + act, sel=SEL.replace("count(*)", "tipo_de_contrato,count(*)"), grp=GRP + ",tipo_de_contrato"):
-            ent, dep, mu = r.get("nombre_de_la_entidad"), r.get("departamento_entidad"), r.get("municipio_entidad")
-            if not es_alcaldia(ent) or not dep or not mu or "no definido" in norm(dep + mu): continue
-            k = (ent, dep, mu, r.get("tipo_de_contrato"))
-            if k in vistos: continue
-            vistos.add(k)
-            if "bogot" in norm(dep): dep = mu = "Bogotá D.C."
-            x = t.setdefault((dep, mu, r.get("tipo_de_contrato") or "Sin tipo"), [0, 0.0])
-            x[0] += int(r["n"]); x[1] += float(r.get("v") or 0) / 1e6
     with open("data/secop_tipos_municipios.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, delimiter=";")
         w.writerow(["departamento", "municipio", "tipo_de_contrato", f"contratos_{Y}", f"valor_{Y}_mill"])
