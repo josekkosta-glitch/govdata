@@ -34,6 +34,9 @@ jobs:
         run: python3 etl/construir_municipios.py && python3 etl/seo.py
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+      - name: Entidades por rama del poder público (si la fuente falla, se conservan los datos anteriores)
+        continue-on-error: true
+        run: python3 etl/ramas.py
       - name: Guardar cambios
         run: |
           git config user.name "govdata-bot"

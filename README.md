@@ -8,6 +8,8 @@ Plataforma de gobierno abierto para seguir las alcaldías de Colombia: presupues
 |---|---|
 | `site/` | La app (HTML + JS sin servidor). Netlify publica esta carpeta. |
 | `site/municipios.json` | Datos de 1.100+ municipios que arma la tarea diaria. |
+| `site/estado.json`, `site/ramas.js` | Ramas del poder público y entes territoriales (`etl/ramas.py`: Función Pública + SECOP II, últimos 12 meses). |
+| `site/senador/` | Maqueta general del despacho digital de un senador, con registros de ejemplo. |
 | `etl/` | Scripts que descargan SECOP, CUIPO y DNP y construyen `municipios.json`. |
 | `data/` | CSV descargados (historial de cada actualización). |
 | `.github/workflows/actualizar-datos.yml` | Tarea diaria a las 6:00 a. m. (hora de Colombia). |
