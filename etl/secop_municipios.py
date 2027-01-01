@@ -2,7 +2,7 @@
 Uso: python3 etl/secop_municipios.py [fecha_corte=hoy]  -> data/secop_municipios.csv
 Año actual (1 ene hasta el corte), contratación directa del año actual y año anterior completo."""
 import csv, datetime, json, sys, time, unicodedata, urllib.parse, urllib.request
-CORTE = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
+CORTE = sys.argv[1] if len(sys.argv) > 1 else (lambda h: h.isoformat() if h.month > 2 else f"{h.year-1}-12-31")(datetime.date.today())  # enero y febrero: año anterior completo
 Y = int(CORTE[:4])
 BASE = "https://www.datos.gov.co/resource/rpmr-utcd.json"
 SEL = "nombre_de_la_entidad,departamento_entidad,municipio_entidad,count(*) as n,sum(valor_contrato::number) as v"
