@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#093a2c">
 <meta name="robots" content="noindex">
-<title>Despacho digital del senador (maqueta) · GovData</title>
-<meta name="description" content="Maqueta de GovData para senadores, representantes y unidades de trabajo legislativo.">
+<title>Despacho digital del congresista · GovData</title>
+<meta name="description" content="Demostración de GovData para senadores, representantes y unidades de trabajo legislativo, con información pública.">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="stylesheet" href="senador.css">
 </head>
-<body>
-<header id="top"><button type="button" id="mbtn" aria-controls="lado" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</button><div><b>Despacho del Senador</b><small>Maqueta con datos de ejemplo</small></div></header>
+<body class="elige">
+<header id="top"><button type="button" id="mbtn" aria-controls="lado" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</button><div><b id="tn">Soy congresista</b><small id="ts">Senado y Cámara, 2026–2030</small></div></header>
 <button type="button" id="velo" aria-label="Cerrar menú" tabindex="-1"></button>
-<aside id="lado"><img src="../marca/govdata-dorado.svg" alt="GovData" width="150" height="29"><div class="quien"><i aria-hidden="true">S</i><div><b>Nombre del senador</b><small>Partido · periodo 2026–2030</small></div></div><nav id="nav" aria-label="Módulos del despacho"></nav><a class="volver" href="../index.html#legislativa">Volver a GovData</a></aside>
-<main id="vista" tabindex="-1"></main>
+<aside id="lado" aria-label="Menú del despacho"><img src="../marca/govdata-dorado.svg" alt="GovData" width="150" height="29"><div class="quien"><i aria-hidden="true" id="qi"></i><div><b id="qn"></b><small id="qs"></small></div></div><nav id="nav" aria-label="Módulos del despacho"></nav><div class="pie"><a href="#elegir">Cambiar de congresista</a><a href="../index.html#legislativa">Volver a GovData</a></div></aside>
+<main id="vista" tabindex="-1"><p class="m" role="status">Cargando…</p></main>
 <dialog id="hoja" aria-labelledby="ht"><div class="hh"><h2 id="ht"></h2><button type="button" id="hx">Cerrar</button></div><div id="hb"></div></dialog>
+<p id="dice" role="status"></p>
+<noscript><p class="m">Esta página necesita JavaScript para mostrar el despacho.</p></noscript>
 <script src="senador.js" defer></script>
 </body>
 </html>
