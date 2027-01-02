@@ -10,6 +10,7 @@ Plataforma de gobierno abierto para seguir las alcaldías de Colombia: presupues
 | `site/municipios.json` | Datos de 1.100+ municipios que arma la tarea diaria. |
 | `site/estado.json`, `site/ramas.js` | Ramas del poder público y entes territoriales (`etl/ramas.py`: Función Pública + SECOP II, últimos 12 meses). |
 | `site/senador/` | Plantilla "Soy congresista": despacho digital que cambia según el congresista elegido (directorio y proyectos de `etl/congreso.py`), con registros de ejemplo. |
+| `site/katy-abogados/` | Cuenta de demostración de la firma Katy Abogados (rama judicial), con casos inventados; no guarda ni envía nada. |
 | `etl/` | Scripts que descargan SECOP, CUIPO y DNP y construyen `municipios.json`. |
 | `data/` | CSV descargados (historial de cada actualización). |
 | `.github/workflows/actualizar-datos.yml` | Tarea diaria a las 6:00 a. m. (hora de Colombia). |
