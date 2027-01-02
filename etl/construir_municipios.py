@@ -9,8 +9,16 @@ DEP={'05':'Antioquia','08':'Atlántico','11':'Bogotá D.C.','13':'Bolívar','15'
 def n(s):
     s=unicodedata.normalize('NFD',s or '');s=''.join(c for c in s if unicodedata.category(c)!='Mn').lower()
     s=re.sub(r'\(.*?\)','',s);s=s.split('/')[0];s=re.sub(r'[^a-z ]',' ',s);s=re.sub(r'\b(de|del|la|las|los|el|d c)\b',' ',s);return re.sub(r'\s+',' ',s).strip()
+# CUIPO trae dos municipios nuevos con un código que no es su DANE: Guachené (Cauca) y Nuevo Belén de Bajirá (Chocó)
+CHIP_DANE={'70346':'19300','73478':'27493'}
 def rd(f):
-    return list(csv.DictReader(open(D+f,encoding='utf-8-sig'),delimiter=';'))
+    L=list(csv.DictReader(open(D+f,encoding='utf-8-sig'),delimiter=';'))
+    for r in L:
+        if 'dane' in r: r['dane']=CHIP_DANE.get(r['dane'].strip(),r['dane'])
+    return L
+def corte_secop():
+    # En enero y febrero se conserva el año anterior completo: el año nuevo aún no tiene contratos que comparar
+    h=datetime.date.today();return h.isoformat() if h.month>2 else f'{h.year-1}-12-31'
 M={}
 for r in rd(ult('eficacia_municipios_*.csv')):
     d=r['dane'].strip()
@@ -30,7 +38,7 @@ for i,x in enumerate(ranked):x['rk']=i+1
 # secop join
 idx={}
 for x in M.values(): idx.setdefault((n(x['dep']),n(x['m'])),x)
-alias={('bogota','bogota'):'11001',('norte santander','cucuta'):'54001',('norte santander','san jose cucuta'):'54001',('valle cauca','cali'):'76001',('tolima','mariquita'):'73443',('sucre','toluviejo'):'70823',('sucre','tolu viejo'):'70823',('antioquia','don matias'):'05237',('guainia','barranco minas'):'94663',('guainia','barrancominas'):'94663'}
+alias={('bogota','bogota'):'11001',('norte santander','cucuta'):'54001',('norte santander','san jose cucuta'):'54001',('valle cauca','cali'):'76001',('tolima','mariquita'):'73443',('sucre','toluviejo'):'70823',('sucre','tolu viejo'):'70823',('antioquia','don matias'):'05237',('guainia','barranco minas'):'94663',('guainia','barrancominas'):'94663',('choco','belen bajira'):'27493'}
 def buscar(d0,m0):
     dep=n(d0);mu=n(m0)
     if dep.startswith('bogota'):dep='bogota';mu='bogota'
@@ -87,7 +95,7 @@ for k,x in list(M.items()):
             if f in x and f not in c[0]: c[0][f]=x[f]
         del M[k]
 out=sorted(M.values(),key=lambda x:(x['dep'],x['m']))
-cor={'secop':os.environ.get('CORTE_SECOP') or datetime.date.today().isoformat(),'cuipo':ult('presupuesto_municipios_*.csv')[-12:-4],'eficacia':ult('eficacia_municipios_*.csv')[-10:-4]}
+cor={'secop':os.environ.get('CORTE_SECOP') or corte_secop(),'cuipo':ult('presupuesto_municipios_*.csv')[-12:-4],'eficacia':ult('eficacia_municipios_*.csv')[-10:-4]}
 if TAL:cor['sigep']=TAL['corte']
 if ej:cor['ejecucion']=ej[-12:-4]
 json.dump({'corte':cor,'n':len(ranked),'rows':out},open('site/municipios.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
